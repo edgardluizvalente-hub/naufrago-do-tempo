@@ -5193,6 +5193,24 @@ ACOES.secok=id=>{const m=SECK[id];if(!m||!secPode(m))return;const e=secEst(id),p
   try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>aviso('Este navegador não deixou abrir em tela cheia.'))}catch(e){aviso('Este navegador não deixou abrir em tela cheia.')}};
  document.addEventListener('fullscreenchange',at);document.addEventListener('webkitfullscreenchange',at);at();document.getElementById('jogo').appendChild(b)})();
 
+/* ---------- construções das provações já erguidas nas ilhas ---------- */
+function exFixa(){if(!G||!G.obras)return;let mudou=0;
+ for(const e of EXCL){if(exTem(e))continue;const I=ILHAS[e.ilha],d=OBRAS[e.k];let pos=null;
+  busca:for(let r=0;r<=Math.max(I.rx,I.ry);r++)for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){if(Math.max(Math.abs(i),Math.abs(j))!==r)continue;const x=Math.round(I.cx-d.w/2)+i,y=Math.round(I.cy-d.h/2)+j;let err;try{err=valida(e.k,x,y)}catch(_){err='x'}if(!err){pos=[x,y];break busca}}
+  if(!pos)continue;const o={id:G.prox++,tipo:e.k,x:pos[0],y:pos[1],lvl:0,fixa:1};G.obras.push(o);reindexa();try{afastaRecursos(o)}catch(_){}mudou=1}
+ if(mudou){reindexa();try{suja(true)}catch(_){}}}
+{const c0=comeca;comeca=function(){const r=c0.apply(this,arguments);try{exFixa()}catch(err){console.warn(err)}return r}}
+/* não podem ser removidas (podem ser movidas dentro da própria ilha) */
+{const d0=demole;demole=function(o){if(o&&exDef(o.tipo)){aviso(OBRAS[o.tipo].n+' faz parte da ilha e não pode ser removida.');if(EDIT){EDIT.conf=0;try{editUI()}catch(_){}}return}return d0.apply(this,arguments)}}
+/* trancada até completar as missões da ilha */
+const exMisHtml=e=>{const L=MIS_ILHA[e.ilha]||[];return '<div class="provreq">'+L.map(m=>{const ok=G.feitas.includes(m.id),v=Math.min(m.alvo,m.v()|0);return `<span class="${ok?'ok':''}">${ok?'✓':'✗'} ${m.n}${ok?'':` (${v}/${m.alvo})${v>=m.alvo?' · resgate em Missões':''}`}</span>`}).join('')+'</div>'};
+{const j0=JAN.exclusiva;JAN.exclusiva=function(k){const e=exDef(k),pv=provEst();if(pv[k]||exLiberado(e))return j0.apply(this,arguments);const nome=OBRAS[k].n,I=ILHAS[e.ilha];
+ let h=linha(k,nome,e.lore);h+=`<h3>🔒 Porta trancada</h3><p>A entrada só se abre depois que você completar as missões da ${I.n}.</p>`;
+ if(G.era<I.era)h+=`<p style="font-size:12px;opacity:.85">As missões desta ilha aparecem a partir da era em que ela é liberada.</p>`;
+ h+=exMisHtml(e);return[nome,h+bt('Fechar','provfecha','','v')]}}
+{const p0=ACOES.proventra;ACOES.proventra=function(k){const e=exDef(k);if(e&&!exLiberado(e)){aviso('Complete as missões da '+ILHAS[e.ilha].n+' para entrar.');return}return p0.apply(this,arguments)}}
+{const r0=ACOES.resgatarilha;if(r0)ACOES.resgatarilha=function(id){const antes=EXCL.map(exLiberado);r0.apply(this,arguments);EXCL.forEach((e,i)=>{if(!antes[i]&&exLiberado(e)&&exTem(e))setTimeout(()=>aviso(`${OBRAS[e.k].n} destrancada! Vá até a ${ILHAS[e.ilha].n} e entre na provação.`),900)})}}
+
 </script>
 <style id="paisagem">
 .puz{display:contents}
