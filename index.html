@@ -5166,11 +5166,24 @@ ACOES.secok=id=>{const m=SECK[id];if(!m||!secPode(m))return;const e=secEst(id),p
 {const m0=JAN.missoes;JAN.missoes=function(a){const ab=abas(['Jornada','Secundárias']);if(aba==='Secundárias')return['Missões',ab+secHtml()];const r=m0.call(this,a);return[r[0],ab+r[1]]}}
 {const g0=garrafaTick;let sT=0;garrafaTick=function(dt){g0(dt);if(!G||!jogando)return;sT-=dt;if(sT>0)return;sT=2;for(const m of SEC)if(secVisivel(m)&&!secEst(m.id).f)secBase(m)}}
 
+/* ===== Botão de tela cheia (só em telas de toque com suporte) ===== */
+(function(){const el=document.documentElement,pode=document.fullscreenEnabled||document.webkitFullscreenEnabled;if(!pode||!matchMedia('(pointer:coarse)').matches)return;
+ const b=document.createElement('button');b.id='telacheia';b.className='btn s';
+ const ic=f=>`<svg viewBox="0 0 20 20" width="22" height="22" fill="none" stroke="#2d1a0e" stroke-width="3" stroke-linecap="square" style="pointer-events:none">${f?'<path d="M7 2v5H2M13 2v5h5M7 18v-5H2M13 18v-5h5"/>':'<path d="M2 7V2h5M18 7V2h-5M2 13v5h5M18 13v5h-5"/>'}</svg>`;
+ const est=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+ const at=()=>{b.innerHTML=ic(est());b.setAttribute('aria-label',est()?'Sair da tela cheia':'Tela cheia');b.title=b.getAttribute('aria-label')};
+ b.onclick=()=>{try{audio()}catch(e){}if(est()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
+  try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>aviso('Este navegador não deixou abrir em tela cheia.'))}catch(e){aviso('Este navegador não deixou abrir em tela cheia.')}};
+ document.addEventListener('fullscreenchange',at);document.addEventListener('webkitfullscreenchange',at);at();document.getElementById('jogo').appendChild(b)})();
+
 </script>
 <style id="paisagem">
 .puz{display:contents}
+#telacheia{position:absolute;top:calc(env(safe-area-inset-top,0px) + 50px);right:max(8px,env(safe-area-inset-right,0px));width:42px;height:42px;min-height:42px;padding:0;display:grid;place-items:center;z-index:4;opacity:.92}
+.emcena #telacheia{visibility:hidden}
 /* ===== Celular deitado: só telas de toque, deitadas e baixas (não afeta computador nem tablet) ===== */
 @media (pointer:coarse) and (orientation:landscape) and (max-height:540px){
+ #telacheia{top:max(8px,env(safe-area-inset-top,0px))!important}
  #hud{flex-direction:row!important;flex-wrap:nowrap!important;justify-content:center!important;align-items:center!important;gap:6px!important;padding-top:max(4px,env(safe-area-inset-top,0px))!important;zoom:.78}
  #hud .linha{flex-wrap:nowrap!important;gap:4px!important}
  #hud .linha:empty{display:none}
