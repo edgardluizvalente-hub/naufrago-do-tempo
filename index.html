@@ -5058,19 +5058,19 @@ JAN.colcofre=k=>{const c=COLK[k],s=colSt(k);s.d||=[0,0,0];const cod=colCod(c),vi
  return[c.ilha<0?'Baú trancado':'Porta da mina',h+'</div>'+bt('Abrir','colabre',k,'v')]};
 ACOES.coldial=v=>{const[k,i,d]=v.split(':'),s=colSt(k);s.d||=[0,0,0];s.d[+i]=(s.d[+i]+ +d)%6;nota(600+ +i*80,.05,'square',.08)};
 ACOES.colabre=k=>{const c=COLK[k],s=colSt(k);if((s.d||[]).join()===colCod(c).join()){fecha();som('obra');colAchou(c)}else{som('erro');aviso('Não abriu. Procure as três marcas nas pedras por perto.')}};
-JAN.colgelo=k=>{const s=colSt(k);s.g||=GELO_S.slice();s.mv||=0;let h=`<p>Algo grande está preso no fundo do lago congelado. Você desliza pelo gelo até bater numa pedra ou na borda. Pare em cima do <b>dente</b> para quebrar o gelo e pegá-lo.</p><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;max-width:300px;margin:8px auto;background:#5a8aa8;padding:4px;border-radius:8px">`;
+JAN.colgelo=k=>{const s=colSt(k);s.g||=GELO_S.slice();s.mv||=0;let h=`<div class="puz"><p class="puzt">Algo grande está preso no fundo do lago congelado. Você desliza pelo gelo até bater numa pedra ou na borda. Pare em cima do <b>dente</b> para quebrar o gelo e pegá-lo.</p><div class="puzg" style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;max-width:300px;margin:8px auto;background:#5a8aa8;padding:4px;border-radius:8px">`;
  for(let y=0;y<7;y++)for(let x=0;x<7;x++){const pd=GELO_N[y][x]==='#',eu=s.g[0]===x&&s.g[1]===y,go=GELO_G[0]===x&&GELO_G[1]===y;h+=`<div style="aspect-ratio:1;border-radius:4px;display:grid;place-items:center;font-size:20px;background:${pd?'#6a7078':'#cfeaf8'};box-shadow:inset 0 -3px ${pd?'#4a4f56':'#a8d4ee'}">${eu?img('pop','').replace('<img','<img style="width:80%"'):go?img('col_dente','').replace('<img','<img style="width:80%"'):''}</div>`}
- h+=`</div><div style="display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center"><span></span>${bt('▲','colgmv',k+':0','v')}<span></span>${bt('◀','colgmv',k+':2','v')}${bt('↺','colgmv',k+':r','s')}${bt('▶','colgmv',k+':3','v')}<span></span>${bt('▼','colgmv',k+':1','v')}<span></span></div><p style="text-align:center;font-size:13px">Movimentos: ${s.mv}</p>`;return['Lago congelado',h]};
+ h+=`</div><div class="puzc"><div style="display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center"><span></span>${bt('▲','colgmv',k+':0','v')}<span></span>${bt('◀','colgmv',k+':2','v')}${bt('↺','colgmv',k+':r','s')}${bt('▶','colgmv',k+':3','v')}<span></span>${bt('▼','colgmv',k+':1','v')}<span></span></div><p style="text-align:center;font-size:13px">Movimentos: ${s.mv}</p></div></div>`;return['Lago congelado',h]};
 ACOES.colgmv=v=>{const[k,d]=v.split(':'),s=colSt(k);if(d==='r'){s.g=GELO_S.slice();s.mv=0;return}const[dx,dy]=[[0,-1],[0,1],[-1,0],[1,0]][+d];let[x,y]=s.g;const x0=x,y0=y;while(x+dx>=0&&x+dx<7&&y+dy>=0&&y+dy<7&&GELO_N[y+dy][x+dx]!=='#'){x+=dx;y+=dy}if(x===x0&&y===y0){som('erro');return}s.g=[x,y];s.mv=(s.mv||0)+1;nota(300+x*30,.08,'sine',.1);if(x===GELO_G[0]&&y===GELO_G[1]){fecha();som('pedra');colAchou(COLK[k])}};
 const svgCano=(m,cor)=>{let p='';for(const[b,x2,y2]of[[1,20,0],[2,40,20],[4,20,40],[8,0,20]])if(m&b)p+=`<line x1="20" y1="20" x2="${x2}" y2="${y2}" stroke="#2a1a0a" stroke-width="13" stroke-linecap="square"/><line x1="20" y1="20" x2="${x2}" y2="${y2}" stroke="${cor}" stroke-width="7" stroke-linecap="square"/>`;return`<svg viewBox="0 0 40 40" width="100%" height="100%" style="display:block;pointer-events:none">${p}<circle cx="20" cy="20" r="7" fill="#2a1a0a"/><circle cx="20" cy="20" r="4" fill="${cor}"/></svg>`};
-JAN.colcanos=k=>{const c=COLK[k],s=colSt(k);s.cn||=colCanosIni(c);const{ok}=canosAgua(s.cn);let h=`<p>Os canos de vapor estão desencaixados. Toque nas peças para girá-las. Leve o vapor da <b>entrada</b> (seta azul, à esquerda) até a <b>porta</b> (seta dourada, à direita) para abrir o cofre.</p><div style="display:flex;align-items:center;justify-content:center;gap:4px;margin:8px 0"><div style="display:flex;flex-direction:column;gap:3px;font-size:18px">${[0,1,2,3].map(r=>`<div style="height:64px;display:grid;place-items:center">${r===1?'<b style="color:#3d8fe0;font-size:22px">▶</b>':''}</div>`).join('')}</div><div style="display:grid;grid-template-columns:repeat(4,64px);gap:3px;background:#3a2a20;padding:4px;border-radius:8px">`;
+JAN.colcanos=k=>{const c=COLK[k],s=colSt(k);s.cn||=colCanosIni(c);const{ok}=canosAgua(s.cn);let h=`<div class="puz"><p class="puzt">Os canos de vapor estão desencaixados. Toque nas peças para girá-las. Leve o vapor da <b>entrada</b> (seta azul, à esquerda) até a <b>porta</b> (seta dourada, à direita) para abrir o cofre.</p><div class="puzg" style="display:flex;align-items:center;justify-content:center;gap:4px;margin:8px 0"><div style="display:flex;flex-direction:column;gap:3px;font-size:18px">${[0,1,2,3].map(r=>`<div style="height:64px;display:grid;place-items:center">${r===1?'<b style="color:#3d8fe0;font-size:22px">▶</b>':''}</div>`).join('')}</div><div style="display:grid;grid-template-columns:repeat(4,64px);gap:3px;background:#3a2a20;padding:4px;border-radius:8px">`;
  s.cn.forEach(([b,r],i)=>{h+=`<button class="btn" data-a="colgira" data-v="${k}:${i}" style="width:64px;height:64px;min-height:64px;padding:4px;background:#6a5a4a">${svgCano(rotM(b,r),ok.has(i)?'#7fd4ff':'#c07a40')}</button>`});
- h+=`</div><div style="display:flex;flex-direction:column;gap:3px;font-size:18px">${[0,1,2,3].map(r=>`<div style="height:64px;display:grid;place-items:center">${r===2?'<b style="color:#d9a21e;font-size:22px">▶</b>':''}</div>`).join('')}</div></div>`;return['Canos de vapor',h]};
+ h+=`</div><div style="display:flex;flex-direction:column;gap:3px;font-size:18px">${[0,1,2,3].map(r=>`<div style="height:64px;display:grid;place-items:center">${r===2?'<b style="color:#d9a21e;font-size:22px">▶</b>':''}</div>`).join('')}</div></div></div>`;return['Canos de vapor',h]};
 ACOES.colgira=v=>{const[k,i]=v.split(':'),s=colSt(k);if(!s.cn)return;s.cn[+i][1]=(s.cn[+i][1]+1)%4;nota(180,.05,'square',.08);if(canosAgua(s.cn).fim){nota(120,.6,'sawtooth',.08,0,400);setTimeout(()=>{fecha();colAchou(COLK[k])},500)}};
-const gradeCam=(c,marca,clic,k)=>{const P=colCam(c);let h=`<div style="display:grid;grid-template-columns:repeat(4,58px);gap:4px;justify-content:center;background:#ff6a1a;padding:6px;border-radius:8px;margin:8px auto;width:max-content">`;
+const gradeCam=(c,marca,clic,k)=>{const P=colCam(c);let h=`<div class="puzg" style="display:grid;grid-template-columns:repeat(4,58px);gap:4px;justify-content:center;background:#ff6a1a;padding:6px;border-radius:8px;margin:8px auto;width:max-content">`;
  for(let y=0;y<5;y++)for(let x=0;x<4;x++){const no=P.findIndex(p=>p[0]===x&&p[1]===y),m=marca(x,y,no);const st=`width:58px;height:58px;min-height:58px;padding:0;border-radius:8px;font:900 18px sans-serif;background:${m.bg};color:#fff;border:3px solid #2a1a0a`;h+=clic?`<button class="btn" data-a="colpisa" data-v="${k}:${x}:${y}" style="${st}">${m.tx||''}</button>`:`<div style="${st};display:grid;place-items:center">${m.tx||''}</div>`}return h+'</div>'};
-JAN.colmural=k=>{const c=COLK[k];return['Mural de obsidiana',`<p>O mural mostra as pedras sobre a lava. As pedras pretas aguentam o peso. As outras afundam. Comece de baixo e chegue lá em cima.</p>`+gradeCam(c,(x,y,no)=>no>=0?{bg:'#2a2230',tx:no===0?'▲':''}:{bg:'#c0502a'},false)+bt('Guardar na memória','fechar','','v')]};
-JAN.colponte=k=>{const c=COLK[k],s=colSt(k);s.pc||=[];return['Pedras sobre a lava',`<p>Pise numa pedra da fileira de baixo e vá subindo, sempre para uma pedra vizinha (frente ou lado). Se errar, a pedra afunda e você volta ao começo.${colSt(k).viu?'':' <b>Dica:</b> o mural de obsidiana aqui perto mostra o caminho.'}</p>`+gradeCam(c,(x,y)=>{const i=s.pc.findIndex(p=>p[0]===x&&p[1]===y);return i>=0?{bg:'#2a2230',tx:'●'}:{bg:'#7a4a3a'}},true,k)]};
+JAN.colmural=k=>{const c=COLK[k];return['Mural de obsidiana',`<div class="puz"><p class="puzt">O mural mostra as pedras sobre a lava. As pedras pretas aguentam o peso. As outras afundam. Comece de baixo e chegue lá em cima.</p>`+gradeCam(c,(x,y,no)=>no>=0?{bg:'#2a2230',tx:no===0?'▲':''}:{bg:'#c0502a'},false)+'<div class="puzc">'+bt('Guardar na memória','fechar','','v')+'</div></div>']};
+JAN.colponte=k=>{const c=COLK[k],s=colSt(k);s.pc||=[];return['Pedras sobre a lava',`<div class="puz"><p class="puzt">Pise numa pedra da fileira de baixo e vá subindo, sempre para uma pedra vizinha (frente ou lado). Se errar, a pedra afunda e você volta ao começo.${colSt(k).viu?'':' <b>Dica:</b> o mural de obsidiana aqui perto mostra o caminho.'}</p>`+gradeCam(c,(x,y)=>{const i=s.pc.findIndex(p=>p[0]===x&&p[1]===y);return i>=0?{bg:'#2a2230',tx:'●'}:{bg:'#7a4a3a'}},true,k)+'</div>']};
 ACOES.colpisa=v=>{const[k,xs,ys]=v.split(':'),x=+xs,y=+ys,c=COLK[k],s=colSt(k),P=colCam(c);s.pc||=[];const n=s.pc.length,ult=s.pc[n-1];
  if(n===0&&y!==4){aviso('Comece pela fileira de baixo.');return}if(ult&&Math.abs(ult[0]-x)+Math.abs(ult[1]-y)!==1){aviso('Só dá para pisar numa pedra vizinha.');return}if(s.pc.some(p=>p[0]===x&&p[1]===y))return;
  if(P.some(p=>p[0]===x&&p[1]===y)){s.pc.push([x,y]);nota(400+n*40,.08,'triangle',.15);if(y===0){fecha();som('pedra');colAchou(c)}}
@@ -5167,4 +5167,51 @@ ACOES.secok=id=>{const m=SECK[id];if(!m||!secPode(m))return;const e=secEst(id),p
 {const g0=garrafaTick;let sT=0;garrafaTick=function(dt){g0(dt);if(!G||!jogando)return;sT-=dt;if(sT>0)return;sT=2;for(const m of SEC)if(secVisivel(m)&&!secEst(m.id).f)secBase(m)}}
 
 </script>
+<style id="paisagem">
+.puz{display:contents}
+/* ===== Celular deitado: só telas de toque, deitadas e baixas (não afeta computador nem tablet) ===== */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:540px){
+ #hud{flex-direction:row!important;flex-wrap:nowrap!important;justify-content:center!important;align-items:center!important;gap:6px!important;padding-top:max(4px,env(safe-area-inset-top,0px))!important;zoom:.78}
+ #hud .linha{flex-wrap:nowrap!important;gap:4px!important}
+ #hud .linha:empty{display:none}
+ #joy{bottom:max(18px,env(safe-area-inset-bottom,0px))!important;left:max(22px,env(safe-area-inset-left,0px))!important;width:112px!important;height:112px!important}
+ #knob{left:30px!important;top:30px!important}
+ #acao{bottom:max(22px,env(safe-area-inset-bottom,0px))!important;right:max(22px,env(safe-area-inset-right,0px))!important;max-width:32%!important}
+ #acao2{bottom:96px!important;right:max(22px,env(safe-area-inset-right,0px))!important;max-width:32%!important}
+ #acao3{bottom:152px!important;right:max(22px,env(safe-area-inset-right,0px))!important;max-width:32%!important}
+ #barra{left:50%!important;right:auto!important;transform:translateX(-50%);width:auto!important;max-width:none!important;grid-template-columns:repeat(2,118px)!important;background:none!important;padding:0 0 max(8px,env(safe-area-inset-bottom,0px))!important;pointer-events:none}
+ #barra button{pointer-events:auto;min-height:44px!important;font-size:15px!important}
+ #barra img{width:24px!important;height:24px!important}
+ #lado{top:52px!important}
+ #avisos{top:52px!important}
+ #tut{top:48px!important;width:min(420px,56%)!important}
+ #tut:not([hidden])~#avisos{top:116px!important}
+ #veu:not([hidden])~#avisos{top:auto!important;bottom:6px!important}
+ #alto{top:48px!important}
+ #obra,#edit{bottom:max(60px,calc(env(safe-area-inset-bottom,0px) + 52px))!important;width:min(420px,60%)!important;gap:6px!important;z-index:4}
+ #obra p,#edit p{font-size:12px!important}
+ /* janelas mais largas e baixas */
+ #veu{padding:6px max(10px,env(safe-area-inset-right,0px)) 6px max(10px,env(safe-area-inset-left,0px))!important}
+ #janela{max-width:min(780px,100%)!important}
+ #janela header{padding:6px 10px 6px 16px!important}
+ #janela header h2{font-size:19px!important}
+ #jx{width:34px!important;height:34px!important;min-height:34px!important;font-size:15px!important}
+ #corpo{margin:6px!important;padding:10px!important}
+ .mgrid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))!important;gap:8px!important}
+ .mbtn{min-height:80px!important;padding:8px 4px 6px!important;font-size:13px!important;gap:4px!important}
+ .mbtn img{width:38px!important;height:38px!important}
+ /* tela inicial lado a lado */
+ #menu{flex-direction:row!important;justify-content:center!important;align-items:center!important;gap:5vw;padding:12px max(20px,env(safe-area-inset-right,0px)) 12px max(20px,env(safe-area-inset-left,0px))!important}
+ #menu .placa{margin-top:28px!important;padding:12px 20px 12px!important}
+ #menu h1{font-size:clamp(34px,13vh,60px)!important}
+ #menu nav{gap:10px!important;width:min(280px,42vw)!important;padding:12px!important}
+ #menu .btn{min-height:46px!important;font-size:16px!important}
+ /* puzzles de grade: grade à esquerda, texto e controles à direita */
+ .puz{display:grid!important;grid-template-columns:auto 1fr;grid-template-areas:"g t" "g c";gap:6px 16px;align-items:center}
+ .puzt{grid-area:t;align-self:end}.puzc{grid-area:c;align-self:start}
+ .puzg{grid-area:g;zoom:.74;margin:0!important}
+ /* cenas */
+ #cena{padding:0 12px 10px!important}#cena p{min-height:0!important;font-size:15px!important;margin-bottom:8px!important}
+}
+</style>
 </body></html>
