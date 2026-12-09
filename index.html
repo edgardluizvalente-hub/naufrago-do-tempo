@@ -140,6 +140,42 @@ h2{font-size:22px}h3{font-size:16px;color:var(--bambu);margin-top:6px}
 #menu #mcont{background:linear-gradient(#a8e888,#6fc24c);animation:pul2 1.6s infinite}
 #menu #mjogar{background:linear-gradient(#ffe08a,#f0b429)}
 #menu #mmulti{background:linear-gradient(#bfe6ff,#5aa8e0)}
+#menu #mmulti.convite{animation:mpconv 1.2s ease-in-out infinite}
+@keyframes mpconv{50%{transform:scale(1.04)}}
+.mpbox{display:flex;flex-direction:column;gap:12px}
+.mpbox p,.mpbox small,.mpbox b{font-family:Nunito,system-ui,sans-serif}
+.mptx{font-size:15px;line-height:1.45;margin:0}
+.mpst{margin:0;padding:8px 10px;border-radius:10px;background:#fff1c9;border:2px solid #e0a82e;color:#6b3a06;font-weight:800;font-size:15px}
+.mpsec{display:flex;gap:10px;align-items:flex-start;margin-top:6px}
+.mpsec .mpn{flex:none;width:30px;height:30px;border-radius:50%;background:#3a200e;color:#ffe08a;display:grid;place-items:center;font:800 16px Nunito,sans-serif}
+.mpsec b{display:block;font:800 18px/1.2 Nunito,sans-serif;color:#3a200e}
+.mpsec small{display:block;font-size:13.5px;line-height:1.35;color:#6b4a2a;margin-top:2px}
+.mpcard{display:flex;flex-direction:column;gap:10px;background:linear-gradient(#fffaf0,#fff3dc);border:2px solid #d9b97a;border-radius:12px;padding:12px;box-shadow:0 3px 0 #c9a56a;color:#3a200e}
+.mpcab{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mpcab b{font:800 18px Nunito,sans-serif}
+.mpvagas{flex:none;font:800 13px Nunito,sans-serif;padding:3px 9px;border-radius:20px;background:#dff3d4;color:#2b5e1c;border:2px solid #7cbf5c}
+.mpvagas.cheia{background:#fde3dc;color:#8a2412;border-color:#e08a70}
+.mpcodl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mpcodt{font:800 13px Nunito,sans-serif;color:#6b4a2a;margin-bottom:-6px}.mpcodl{flex-wrap:nowrap!important}
+.mpcodl .mpcp{min-height:36px;padding:4px 12px;font-size:14px;margin-left:auto}
+.mpjog{font-size:13.5px;color:#6b4a2a;line-height:1.35}
+.mpcod{display:inline-flex;gap:6px}
+.mpcod i{font-style:normal;font:800 26px/1 "Nunito",system-ui,sans-serif;width:36px;height:44px;display:grid;place-items:center;background:#fff;border:2px solid #3a200e;border-radius:8px;box-shadow:0 3px 0 #c9a56a;color:#1d1208}
+.mpcod.g i{font-size:36px;width:52px;height:62px;border-width:3px}
+.mpcentro{align-items:center;text-align:center}
+.mpcentro small{font-size:14px;color:#6b4a2a;line-height:1.35}
+.mpbts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.mpin{font:800 32px/1 Nunito,system-ui,sans-serif;letter-spacing:.35em;text-align:center;text-transform:uppercase;padding:10px 0 10px .35em;border:3px solid #3a200e;border-radius:10px;background:#fff;color:#1d1208;width:100%;box-sizing:border-box}
+.mpin::placeholder{color:#c9b59a;letter-spacing:.35em}
+#mpselo{position:absolute;top:calc(env(safe-area-inset-top,0px) + 118px);right:max(8px,env(safe-area-inset-right,0px));z-index:4;display:flex;align-items:center;gap:6px;padding:4px 8px;min-height:42px;border-radius:12px;opacity:.95}
+#mpselo img{width:22px;height:22px}
+#mpselo span{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
+#mpselo small{font:800 10px Nunito,sans-serif;opacity:.8}
+#mpselo b{font:800 17px Nunito,sans-serif;letter-spacing:.12em}
+#mpselo em{font:800 13px Nunito,sans-serif;font-style:normal;background:#3a200e;color:#ffe08a;border-radius:8px;padding:3px 6px}
+.emcena #mpselo{visibility:hidden}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:540px){#mpselo{top:max(58px,calc(env(safe-area-inset-top,0px) + 58px))!important}}
+
 #menu .btn.s{background:linear-gradient(#fffaf0,#f0dcb0)}
 #lpring{position:absolute;width:64px;height:64px;transform:translate(-50%,-50%);pointer-events:none;z-index:7;filter:drop-shadow(0 3px 0 #0006)}
 #edit .btn{display:flex;align-items:center}
@@ -819,7 +855,7 @@ h+=princMisHtml()+ilhaMisHtml();h+='<h3>Missões de hoje</h3>';diarias().l.forEa
 comercio(){let h=abas(G.era<3?['Trocar']:['Vender','Comprar sementes','Comprar itens','Trocar']);if(aba==='Trocar')h+=trocaUI();else if(aba==='Comprar itens')h+=lojaUI();else if(aba==='Vender')for(const k in RES){if(!RES[k].p||!G.inv[k]&&!['madeira','pedra','frutas'].includes(k))continue;const q=G.inv[k];h+=linha(k,`${RES[k].n} (${q})`,`${RES[k].p} moedas cada`,bt('Vender 1','vender',k+':1','',q<1)+bt('Vender tudo','vender',k+':999','s',q<1))}else for(const k in CULT){const c=CULT[k],bl=G.nivel<c.niv;if(c.raro)continue;h+=linha('s_'+k,`${c.n} (${G.inv['s_'+k]} sementes)`,`${c.semente} moedas · cresce em ${c.t} s · rende ${c.q}, venda ${c.preco} cada`,bl?bt('Nível '+c.niv,'x','','s',true):bt('Comprar 1','comprar',k+':1','v',G.inv.moedas<c.semente||G.inv['s_'+k]>=limite())+bt('Comprar 5','comprar',k+':5','s',G.inv.moedas<c.semente*5||G.inv['s_'+k]+5>limite()))}return['Comércio',h]},
 mapa(){return['Mapa da ilha',`<div class="mapwrap"><canvas id="mapa" width="1120" height="554"></canvas></div><p style="font-size:13px">Arraste o mapa para os lados e para baixo para ver as outras ilhas. Toque no mapa para pôr uma bandeirinha; toque nela de novo para tirar. Pontos azuis: moradores. Brancos: criação. Marrons: animais selvagens.</p><div class="legenda"><span><i style="background:#e5232a"></i>Você</span><span><i style="background:#2a8a3a"></i>Árvores</span><span><i style="background:#a9b0b7"></i>Rochas</span><span><i style="background:#e08a3c"></i>Minérios</span><span><i style="background:#ffb0c0"></i>Conchas</span><span><i style="background:#c9e45a"></i>Fibra</span><span><i style="background:#ff2a2a88"></i>Perigo</span></div><p>${G.obras.filter(o=>!OBRAS[o.tipo].livre&&o.tipo!=='cerca').length} construções · população ${G.moradores.length}/${capacidade()}</p><p>Regiões do continente: Floresta (nordeste), Montanhas (leste), Planície (sul) e Costa Distante (sudeste), cada uma com vegetação, animais e cor de solo próprios (lobos e veados na floresta, cabras selvagens nas montanhas, caranguejos na costa). Cobre e estanho aparecem longe da praia inicial.</p>`]},
 config(){let h=`<label class="campo">Volume <input id="c_vol" type="range" min="0" max="1" step="0.05" value="${cfg.vol}"></label><label class="campo">Música <input id="c_mus" type="checkbox" ${cfg.musica?'checked':''}></label><label class="campo">Sons dos animais <input id="c_anim" type="range" min="0" max="1" step="0.05" value="${cfg.animais??.3}"></label><label class="campo">Efeitos sonoros <input id="c_ef" type="checkbox" ${cfg.efeitos?'checked':''}></label><div class="campo"><span>Gráficos</span>${bt(cfg.qualidade==='alta'?'Alta qualidade':'Leves (celular fraco)','qual','','s')}</div><label class="campo">Modo daltônico <input id="c_dalt" type="checkbox" ${cfg.dalt?'checked':''}></label><label class="campo">Escuridão da noite <input id="c_noite" type="range" min="0.25" max="1" step="0.05" value="${cfg.noite??1}"></label><div class="campo"><span>Tamanho do texto</span>${bt({1:'Normal',1.15:'Grande',1.3:'Muito grande'}[cfg.texto||1],'texto','','s')}</div><h3>Controles</h3><p>Celular: joystick para andar, botão verde para interagir com o que está perto, dois dedos para zoom (com zoom, arraste um dedo para olhar o mapa; ao andar a câmera volta) e segurar o dedo numa construção para mover ou excluir.<br>Computador: WASD ou setas, E ou espaço para interagir, roda do mouse para zoom, Esc fecha.</p>`;
-if(jogando)h+=`<h3>Partida</h3>${MP.on?bt('Sala '+MP.codigo+' · jogadores','mpinfo','','v'):''}${bt('Salvar agora','salvar','','v')}${bt('Mudar visual do personagem','visual','','s')}${bt('Trocar de ilha','trocar','','s')}${bt('Fazer backup da ilha','fazerbackup','','s')}${(G.papag||[]).map((p,i)=>`<label class="campo">Papagaio ${i+1} <input id="c_pap" data-i="${i}" maxlength="12" value="${String(p.nome).replace(/[<>&"]/g,'')}" style="font:inherit;font-weight:800;border:2px solid #c9a56a;border-radius:8px;padding:6px;max-width:140px"></label>${bt('Soltar','soltarpap',i,'r')}`).join('')}<p id="stsave">${statusSave()}</p>${bt('Voltar ao centro da ilha','centro','','s')}${bt('Menu principal','menu','','s')}${aba==='reset'?'<p><b>Apagar a ilha atual e começar do zero?</b></p>'+bt('Sim, apagar tudo','reset','','r')+bt('Não, manter','aba','','s'):bt('Reiniciar partida','aba','reset','r')}`;return['Configurações',h]},
+if(jogando)h+=`<h3>Partida</h3>${MP.on?bt('Sala e código ('+MP.codigo+')','mpinfo','','v'):''}${bt('Salvar agora','salvar','','v')}${bt('Mudar visual do personagem','visual','','s')}${bt('Trocar de ilha','trocar','','s')}${bt('Fazer backup da ilha','fazerbackup','','s')}${(G.papag||[]).map((p,i)=>`<label class="campo">Papagaio ${i+1} <input id="c_pap" data-i="${i}" maxlength="12" value="${String(p.nome).replace(/[<>&"]/g,'')}" style="font:inherit;font-weight:800;border:2px solid #c9a56a;border-radius:8px;padding:6px;max-width:140px"></label>${bt('Soltar','soltarpap',i,'r')}`).join('')}<p id="stsave">${statusSave()}</p>${bt('Voltar ao centro da ilha','centro','','s')}${bt('Menu principal','menu','','s')}${aba==='reset'?'<p><b>Apagar a ilha atual e começar do zero?</b></p>'+bt('Sim, apagar tudo','reset','','r')+bt('Não, manter','aba','','s'):bt('Reiniciar partida','aba','reset','r')}`;return['Configurações',h]},
 creditos(){return['Créditos','<p><b>Náufrago do Tempo</b></p><p>Ideia e direção do jogo: você.<br>Programação, pixel art, sons e música: criados com Claude.</p><p>Estilo visual inspirado nas imagens de referência enviadas. Todos os desenhos são gerados pelo próprio jogo.</p>']},
 criar0(){const sw=(k,lista)=>lista.map((c,i)=>`<button class="btn" data-a="crset" data-v="${k}:${i}" aria-pressed="${CR[k]===i}" style="width:44px;height:44px;min-height:44px;padding:0;background:${c};${CR[k]===i?'outline:4px solid #f0b429;outline-offset:2px':''}" aria-label="Opção ${i+1}"></button>`).join('');const esc=v=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 return['Nova ilha',`<p>Personalize seu personagem antes de começar.</p><label class="campo">Seu nome <input id="cr_nome" maxlength="20" value="${esc(CR.nome)}" placeholder="Opcional" style="font:inherit;font-weight:800;border:2px solid #c9a56a;border-radius:8px;padding:6px;max-width:170px"></label><label class="campo">Nome da ilha <input id="cr_ilha" maxlength="24" value="${esc(CR.ilha)}" style="font:inherit;font-weight:800;border:2px solid #c9a56a;border-radius:8px;padding:6px;max-width:170px"></label><h3>Tom de pele</h3><div style="display:flex;gap:10px;flex-wrap:wrap">${sw('pele',PELES_J)}</div><h3>Cor do cabelo</h3><div style="display:flex;gap:10px;flex-wrap:wrap">${sw('cab',CAB_J)}</div><h3>Penteado</h3><div class="abas">${['Curto','Longo','Coque'].map((n,i)=>`<button class="btn" data-a="crset" data-v="est:${i}" aria-pressed="${CR.est===i}">${n}</button>`).join('')}</div>`+bt('Começar aventura','criarok','','v')]},
@@ -5411,7 +5447,7 @@ async function mpEntra(id,novoPes){if(MP.carregando)return;MP.carregando=true;MP
     const g=mpJunta(s.mundo||{},pes);g.nome=s.nome;comeca(g);mpFotoTudo();MP.carregando=false;
     await mpConecta();
     setTimeout(()=>{if(MP.on&&!MP.pronto&&!MP.espera){MP.host=true;mpFotoTudo();mpPronto();aviso('Não foi possível falar com os outros jogadores agora. Você está jogando e a ilha continua salva.')}},8000);
-    if(novoPes){iniciaCena('abertura',()=>aviso(`Bem-vindo à ${s.nome}! Você está jogando com amigos.`))}else aviso(`Você entrou em ${s.nome} (código ${s.codigo}).`)}
+    if(novoPes){const cri=MP.mostraCodigo;MP.mostraCodigo=false;iniciaCena('abertura',()=>{aviso(`Bem-vindo à ${s.nome}! Você está jogando com amigos.`);if(cri&&MP.on)abre('mpinfo')})}else aviso(`Você entrou em ${s.nome} (código ${s.codigo}).`)}
   catch(e){MP.carregando=false;MP.on=false;MP.status=mpErroTxt(e);if(jogando)mostraMenu();abre('mpsalas')}}
 async function mpSai(){if(!MP.on)return;const ps=[];try{ps.push(mpSalvaPessoal(true));if(MP.host)ps.push(mpSalvaMundo(true))}catch(e){}/* os dados já foram copiados acima; a partir daqui G pode mudar */const ch=MP.ch,sb=MP.sb;MP.ch=null;MP.on=false;MP.sub=false;MP.pronto=false;MP.host=false;MP.outros={};MP.online=[];try{await Promise.all(ps)}catch(e){}try{if(ch){await ch.untrack().catch(()=>{});await sb.removeChannel(ch)}}catch(e){}}
 function mpPessoalNovo(vis){const g=novo();g.vis=vis;if(INICIO)g.p={x:INICIO[0]*T+8,y:INICIO[1]*T+8};g.tut=99;const p=mpPessoalDe(normaliza(g));p.t=Date.now();return p}
@@ -5419,32 +5455,48 @@ function mpPessoalNovo(vis){const g=novo();g.vis=vis;if(INICIO)g.p={x:INICIO[0]*
 /* ---------- telas ---------- */
 const mpEsc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mpCampo=(id,lb,v,ml,ph)=>`<label class="campo">${lb} <input id="${id}" maxlength="${ml}" value="${mpEsc(v)}" ${ph?`placeholder="${ph}"`:''} autocapitalize="characters" style="font:inherit;font-weight:800;border:2px solid #c9a56a;border-radius:8px;padding:6px;max-width:170px;text-transform:uppercase"></label>`;
-JAN.mpsalas=()=>{if(!SBS)return['Jogar com amigos','<p>Para jogar com amigos você precisa de uma conta. Assim cada um guarda o próprio progresso dentro da ilha compartilhada.</p>'+bt('Entrar ou criar conta','abrirconta','','v')];
-  let h='<p>Jogue na mesma ilha com até 4 pessoas. Construções, baús e moradores são de todos; moedas, inventário, missões e talismãs são de cada um.</p>';
-  if(MP.status)h+=`<p style="color:#ffd257"><b>${MP.status}</b></p>`;
-  if(!MP.lista){h+='<p>Procurando suas salas…</p>';mpRpc('minhas_salas',{}).then(l=>{MP.lista=l||[];if(aberta&&aberta.nome==='mpsalas')desenhaJanela()}).catch(e=>{MP.lista=[];MP.status=mpErroTxt(e);if(aberta&&aberta.nome==='mpsalas')desenhaJanela()})}
-  else if(MP.lista.length){h+='<h3>Suas salas</h3>';for(const s of MP.lista)h+=linha('pop',`${s.nome} · código ${s.codigo}`,`${s.membros} de 4 jogadores`,bt('Entrar','mpentrarid',s.id,'v',MP.carregando))}
-  h+='<h3>Entrar com código</h3>'+mpCampo('mp_cod','Código da sala',MP.cod||'',4,'Ex.: KTRB')+bt('Entrar na sala','mpentrarcod','','v',MP.carregando);
-  h+='<h3>Criar sala</h3><p>Escolha uma das suas ilhas. Ela vira a ilha compartilhada; a sua ilha solo continua salva do jeito que está.</p>';
-  for(let i=1;i<=3;i++)if(saves[i])h+=linha('mapa',nomeSlot(i),`Era: ${ERAS[saves[i].era|0]?ERAS[saves[i].era|0].n:'?'} · dia ${saves[i].dias||1}`,bt('Criar sala','mpcriar',i,'s',MP.carregando));
-  if(![1,2,3].some(i=>saves[i]))h+='<p>Você ainda não tem ilhas. Comece um jogo solo primeiro e depois crie a sala a partir dele.</p>';
-  return['Jogar com amigos',h]};
+const mpCod=(c,g)=>`<span class="mpcod${g?' g':''}" aria-label="Código ${[...String(c||'')].join(' ')}">${[...String(c||'')].map(l=>`<i>${mpEsc(l)}</i>`).join('')}</span>`;
+const mpSec=(n,t,d)=>`<div class="mpsec"><span class="mpn">${n}</span><div><b>${t}</b>${d?`<small>${d}</small>`:''}</div></div>`;
+JAN.mpsalas=()=>{if(!SBS)return['Jogar com amigos','<p class="mptx">Para jogar com amigos você precisa de uma conta. Assim cada um guarda o próprio progresso dentro da ilha compartilhada.</p>'+bt('Entrar ou criar conta','abrirconta','','v')];
+  let h='<div class="mpbox"><p class="mptx">Jogue na mesma ilha com até 4 pessoas. As construções, os baús e os moradores são de todos. Moedas, inventário, missões e talismãs são de cada um.</p>';
+  if(MP.status)h+=`<p class="mpst">${mpEsc(MP.status)}</p>`;
+  if(!MP.lista){h+='<p class="mptx">Procurando suas salas…</p>';mpRpc('minhas_salas',{}).then(l=>{MP.lista=l||[];if(aberta&&aberta.nome==='mpsalas')desenhaJanela()}).catch(e=>{MP.lista=[];MP.status=mpErroTxt(e);if(aberta&&aberta.nome==='mpsalas')desenhaJanela()})}
+  else if(MP.lista.length){h+=mpSec('★','Suas salas','Toque em Entrar para continuar de onde parou.');
+    for(const s of MP.lista){const n=+s.membros||0,cheia=n>=4,jog=(s.jogadores||[]).map(mpEsc).join(', ');
+      h+=`<div class="mpcard"><div class="mpcab"><b>${mpEsc(s.nome)}</b><span class="mpvagas${cheia?' cheia':''}">${n} de 4${cheia?' · cheia':''}</span></div>
+        <small class="mpcodt">Código da sala</small><div class="mpcodl">${mpCod(s.codigo)}<button class="btn s mpcp" data-a="mpcopiar" data-v="${mpEsc(s.codigo)}">Copiar</button></div>
+        ${jog?`<small class="mpjog">Jogadores: ${jog}</small>`:''}
+        ${bt('Entrar nesta sala','mpentrarid',s.id,'v',MP.carregando)}</div>`}}
+  h+=mpSec(MP.lista&&MP.lista.length?'1':'1','Entrar na sala de um amigo','Peça o código de 4 letras a quem criou a sala e digite aqui.');
+  h+=`<div class="mpcard"><input id="mp_cod" class="mpin" maxlength="4" value="${mpEsc(MP.cod||'')}" placeholder="ABCD" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Código da sala">${bt('Entrar na sala','mpentrarcod','','v',MP.carregando)}</div>`;
+  h+=mpSec('2','Criar uma sala nova','A sala é uma ilha nova, separada das suas ilhas solo. Você escolhe o nome, cria seu personagem e começa do zero. Depois é só mandar o código para os amigos.');
+  h+=bt('Criar sala nova','mpcriar','','v',MP.carregando);
+  return['Jogar com amigos',h+'</div>']};
+ACOES.mpcopiar=c=>{c=String(c||MP.codigo||'');const ok=()=>aviso(`Código ${c} copiado.`);try{navigator.clipboard.writeText(c).then(ok,()=>aviso(`O código é ${c}.`))}catch(e){aviso(`O código é ${c}.`)}};
+ACOES.mpcompartilhar=()=>{const c=MP.codigo,url=location.origin+location.pathname+'?sala='+c,txt=`Vem jogar comigo no Náufrago do Tempo! Abra o link e entre com o código ${c}.`;
+  if(navigator.share)navigator.share({title:'Náufrago do Tempo',text:txt,url}).catch(()=>{});else{try{navigator.clipboard.writeText(txt+' '+url).then(()=>aviso('Convite copiado. Cole numa conversa para seus amigos.'))}catch(e){aviso(`O código é ${c}.`)}}};
+ACOES.mpvoltasalas=()=>{CR.mpnova=0;abre('mpsalas')};
 ACOES.mpentrarid=id=>{MP.status='';mpEntra(id)};
-ACOES.mpentrarcod=async()=>{const el=document.getElementById('mp_cod');const c=String(el?el.value:MP.cod||'').trim().toUpperCase();MP.cod=c;if(!/^[A-Z]{4}$/.test(c)){MP.status='O código tem 4 letras.';desenhaJanela();return}
+ACOES.mpentrarcod=async()=>{const el=document.getElementById('mp_cod');const c=String(el?el.value:MP.cod||'').toUpperCase().replace(/[^A-Z]/g,'');MP.cod=c;if(!/^[A-Z]{4}$/.test(c)){MP.status='O código tem 4 letras.';desenhaJanela();return}if(/[IO]/.test(c)){MP.status='Os códigos não usam as letras I nem O. Confira com seu amigo: talvez seja L ou C.';desenhaJanela();return}
   MP.carregando=true;MP.status='Entrando…';desenhaJanela();
   try{const r=await mpRpc('sala_entrar',{p_codigo:c,p_nome_jog:'',p_vis:{}});MP.carregando=false;MP.status='';MP.lista=null;await mpEntra(r.id)}catch(e){MP.carregando=false;MP.status=mpErroTxt(e);desenhaJanela()}};
-ACOES.mpcriar=async i=>{i=+i;const s=saves[i];if(!s)return;MP.carregando=true;MP.status='Criando a sala…';desenhaJanela();
-  try{const g=normaliza(JSON.parse(JSON.stringify(s)));const pes=mpPessoalDe(g);pes.t=Date.now();g.musRel=[...((g.col&&g.col.it)||[])];const r=await mpRpc('sala_criar',{p_nome:g.nome||'Ilha',p_mundo:mpMundoDe(g),p_pessoal:pes,p_vis:g.vis||{},p_nome_jog:(g.vis&&g.vis.nome)||''});
-    MP.carregando=false;MP.lista=null;MP.status='';await mpEntra(r.id);if(MP.on)setTimeout(()=>abre('mpinfo'),600)}
-  catch(e){MP.carregando=false;MP.status=mpErroTxt(e);desenhaJanela()}};
+ACOES.mpcriar=()=>{MP.status='';CR={pele:2,cab:1,est:0,nome:'',ilha:'',edit:0,mp:0,mpnova:1};abre('criar')};
+ACOES.mpnovaok=async()=>{if(MP.carregando)return;const n=document.getElementById('cr_nome'),il=document.getElementById('cr_ilha');if(n)CR.nome=n.value;if(il)CR.ilha=il.value;
+  const vis={pele:CR.pele|0,cab:CR.cab|0,est:CR.est|0,nome:String(CR.nome||'').trim().slice(0,20)};const nomeSala=String(CR.ilha||'').trim().slice(0,24)||'Ilha dos amigos';
+  const g=novo();g.nome=nomeSala;g.vis=vis;if(INICIO)g.p={x:INICIO[0]*T+8,y:INICIO[1]*T+8};g.tut=99;const gn=normaliza(g);gn.musRel=[];
+  const pes=mpPessoalDe(gn);pes.t=Date.now();
+  MP.carregando=true;MP.status='Criando a sala…';desenhaJanela();
+  try{const r=await mpRpc('sala_criar',{p_nome:nomeSala,p_mundo:mpMundoDe(gn),p_pessoal:pes,p_vis:vis,p_nome_jog:vis.nome});
+    MP.carregando=false;MP.lista=null;MP.status='';CR.mpnova=0;MP.mostraCodigo=true;fecha();await mpEntra(r.id,pes)}
+  catch(e){MP.carregando=false;MP.status=mpErroTxt(e);CR.mpnova=0;abre('mpsalas')}};
 ACOES.mpcriaok=async()=>{const n=document.getElementById('cr_nome');if(n)CR.nome=n.value;const vis={pele:CR.pele|0,cab:CR.cab|0,est:CR.est|0,nome:String(CR.nome||'').trim().slice(0,20)};const id=CR.mp;CR.mp=0;
   const pes=mpPessoalNovo(vis);try{await mpRpc('sala_salvar_pessoal',{p_sala:id,p_pessoal:pes,p_vis:vis,p_nome_jog:vis.nome})}catch(e){MP.status=mpErroTxt(e);abre('mpsalas');return}fecha();mpEntra(id,pes)};
 JAN.mpinfo=()=>{if(!MP.on)return['Sala',''];const on=MP.online.length?MP.online:[{n:MP.nome,o:MP.ordem,u:MP.uid}];
-  let h=`<p>Código da sala: <b style="font-size:22px;letter-spacing:4px">${MP.codigo}</b><br>Passe esse código para os amigos entrarem (até 4 pessoas).</p>`;
+  let h=`<div class="mpbox"><div class="mpcard mpcentro"><small>Código da sala</small>${mpCod(MP.codigo,1)}<small>Passe esse código para os amigos entrarem (até 4 pessoas).</small><div class="mpbts">${bt('Copiar código','mpcopiar',MP.codigo,'s')}${bt('Convidar amigos','mpcompartilhar','','v')}</div></div>`;
   if(MP.status)h+=`<p style="color:#ffd257"><b>${MP.status}</b></p>`;
   h+='<h3>Na ilha agora</h3>'+on.map(x=>linha('pop',(x.n||'Jogador')+(x.u===MP.uid?' (você)':''),x===on[0]?'Anfitrião: cuida da hora, do clima e dos moradores':'Jogando',' ')).join('');
   h+='<p style="font-size:12px;opacity:.85">Quando todos saem, a ilha fica pausada e continua de onde parou.</p>';
-  h+=bt('Sair para o menu','mpvoltamenu','','s')+bt('Deixar a sala de vez','mpdeixar','','r');return['Jogar com amigos',h]};
+  h+=bt('Sair para o menu','mpvoltamenu','','s')+bt('Deixar a sala de vez','mpdeixar','','r');return['Jogar com amigos',h+'</div>']};
 ACOES.mpinfo=()=>abre('mpinfo');
 ACOES.mpvoltamenu=async()=>{fecha();await mpSai();mostraMenu()};
 ACOES.mpdeixar=()=>abre('mpdeixar');
@@ -5504,6 +5556,13 @@ function mpColMus(){const c=colEst();if(!MP||!MP.on)return c;return{...c,it:mpCo
 function mpMusSincroniza(){if(!MP.on)return;const u=mpColUniao();if(u.length!==(G.musRel||[]).length)G.musRel=u}
 {const ca=colAchou;colAchou=function(c){const r=ca.apply(this,arguments);try{mpMusSincroniza()}catch(e){}return r}}
 $('#mmulti').onclick=()=>{audio();MP.status='';MP.lista=null;abre('mpsalas')};
+{const q=new URLSearchParams(location.search).get('sala');if(q&&/^[A-Za-z]{4}$/.test(q)){MP.cod=q.toUpperCase();const mm=$('#mmulti');if(mm)mm.classList.add('convite');}}
+/* selo da sala no jogo: mostra o código e quantos estão online */
+function mpSelo(){let b=document.getElementById('mpselo');if(!MP.on||!jogando){if(b)b.hidden=true;return}
+  if(!b){b=document.createElement('button');b.id='mpselo';b.className='btn s';b.onclick=()=>{audio();abre('mpinfo')};$('#jogo').appendChild(b)}
+  const n=Math.max(1,(MP.online||[]).length),t=`${img('pop','')}<span><small>Sala</small><b>${mpEsc(MP.codigo)}</b></span><em>${n}/4</em>`;
+  if(b._t!==t){b.innerHTML=t;b._t=t;b.setAttribute('aria-label',`Sala ${[...MP.codigo].join(' ')}, ${n} de 4 jogadores. Toque para ver o código e convidar.`)}b.hidden=false}
+setInterval(mpSelo,700);
 
 /* ===================== COLEÇÃO DE RELÍQUIAS (puzzles nas ilhas) ===================== */
 const SIMB=['☀','☾','★','✿','♆','▲'],SIMBN=['Sol','Lua','Estrela','Flor','Tridente','Montanha'];
@@ -6011,13 +6070,13 @@ JAN.criar=function(){const esc=v=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&am
  const sw=(k,lista,ord)=>(ord||lista.map((_,i)=>i)).map(i=>`<button class="btn" data-a="crset" data-v="${k}:${i}" aria-pressed="${CR[k]===i}" style="width:40px;height:40px;min-height:40px;padding:0;background:${lista[i]};${CR[k]===i?'outline:4px solid #f0b429;outline-offset:2px':''}" aria-label="Opção ${i+1}"></button>`).join('');
  const campo=(id,lb,v,ml,ph)=>`<label class="campo">${lb} <input id="${id}" maxlength="${ml}" value="${esc(v)}" ${ph?`placeholder="${ph}"`:''} style="font:inherit;font-weight:800;border:2px solid #c9a56a;border-radius:8px;padding:6px;max-width:170px"></label>`;
  setTimeout(()=>{if(!crLoop)crPrev()},0);
- const ed=!!CR.edit,emp=!!CR.mp;return[ed?'Mudar visual':emp?'Seu personagem':'Nova ilha',`<p>${ed?'Troque o visual quando quiser. Nada é perdido: casa, itens e progresso continuam iguais.':'Personalize seu personagem antes de começar. Cada escolha aparece no boneco.'}</p>
+ const ed=!!CR.edit,emp=!!CR.mp,nova=!!CR.mpnova;return[ed?'Mudar visual':emp?'Seu personagem':nova?'Nova sala':'Nova ilha',`<p>${ed?'Troque o visual quando quiser. Nada é perdido: casa, itens e progresso continuam iguais.':'Personalize seu personagem antes de começar. Cada escolha aparece no boneco.'}</p>
  <div style="position:sticky;top:-2px;z-index:3;background:#f6ecd2;padding:4px 0 2px;margin:0 -4px;box-shadow:0 6px 8px -6px #0004"><canvas id="crprev" width="420" height="216" aria-label="Prévia do personagem" style="width:100%;max-width:400px;height:min(232px,30vh);display:block;margin:0 auto;image-rendering:pixelated;border-radius:12px;border:3px solid #c9a56a;background:#e0cb94"></canvas>
  <p style="text-align:center;font-size:12px;margin:0 0 6px">À esquerda, o boneco andando; à direita, as quatro vistas do boneco.</p></div>${bt('Sortear visual','crsorte','','s')}
- ${campo('cr_nome','Seu nome',CR.nome,20,'Opcional')}${ed||emp?'':campo('cr_ilha','Nome da ilha',CR.ilha,24)}
+ ${campo('cr_nome','Seu nome',CR.nome,20,'Opcional')}${ed||emp?'':campo('cr_ilha',nova?'Nome da sala':'Nome da ilha',CR.ilha,24,nova?'Ilha dos amigos':'')}
  <h3>Penteado</h3><div class="abas">${PENT.map((n,i)=>`<button class="btn" data-a="crset" data-v="est:${i}" aria-pressed="${CR.est===i}">${n}</button>`).join('')}</div>
  <h3>Cor do cabelo</h3><div style="display:flex;gap:9px;flex-wrap:wrap">${sw('cab',CAB_J,[3,0,1,4,2,5,6,7,8])}</div>
- <h3>Tom de pele</h3><div style="display:flex;gap:9px;flex-wrap:wrap">${sw('pele',PELES_J,[4,0,1,2,5,3,6])}</div>`+(ed?bt('Salvar visual','visok','','v')+bt('Cancelar','viscancela','','s'):(emp?bt('Entrar na ilha','mpcriaok','','v'):bt('Começar aventura','criarok','','v')))]};
+ <h3>Tom de pele</h3><div style="display:flex;gap:9px;flex-wrap:wrap">${sw('pele',PELES_J,[4,0,1,2,5,3,6])}</div>`+(ed?bt('Salvar visual','visok','','v')+bt('Cancelar','viscancela','','s'):(emp?bt('Entrar na ilha','mpcriaok','','v'):nova?bt('Criar sala e começar','mpnovaok','','v',MP.carregando)+bt('Voltar','mpvoltasalas','','s'):bt('Começar aventura','criarok','','v')))]};
 ACOES.visual=()=>{const v=G.vis||{};CR={pele:v.pele|0,cab:v.cab|0,est:v.est|0,nome:v.nome||'',ilha:G.nome||'',edit:1};abre('criar')};
 ACOES.viscancela=()=>{CR.edit=0;abre('config')};
 ACOES.visok=()=>{const n=document.getElementById('cr_nome');if(n)CR.nome=n.value;G.vis=Object.assign(G.vis||{},{pele:CR.pele|0,cab:CR.cab|0,est:CR.est|0,nome:String(CR.nome||'').trim().slice(0,20)});CR.edit=0;salvar(true);fecha();aviso('Visual atualizado!')};
