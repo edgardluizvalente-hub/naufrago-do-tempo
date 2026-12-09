@@ -139,6 +139,7 @@ h2{font-size:22px}h3{font-size:16px;color:var(--bambu);margin-top:6px}
 #menu .btn{font-size:19px;min-height:56px;border-radius:14px;box-shadow:0 5px 0 var(--tinta),inset 0 2px 0 #fff8}
 #menu #mcont{background:linear-gradient(#a8e888,#6fc24c);animation:pul2 1.6s infinite}
 #menu #mjogar{background:linear-gradient(#ffe08a,#f0b429)}
+#menu #mmulti{background:linear-gradient(#bfe6ff,#5aa8e0)}
 #menu .btn.s{background:linear-gradient(#fffaf0,#f0dcb0)}
 #lpring{position:absolute;width:64px;height:64px;transform:translate(-50%,-50%);pointer-events:none;z-index:7;filter:drop-shadow(0 3px 0 #0006)}
 #edit .btn{display:flex;align-items:center}
@@ -162,7 +163,7 @@ h2{font-size:22px}h3{font-size:16px;color:var(--bambu);margin-top:6px}
   <div id="lado" hidden></div>
   <nav id="barra" hidden></nav>
   <div id="menu"><div class="placa"><h1>Náufrago<span>do Tempo</span></h1><p>Construa uma civilização. Encontre o caminho de volta.</p></div>
-    <nav><button class="btn v" id="mcont" hidden>CONTINUAR</button><button class="btn" id="mjogar" disabled>CARREGANDO…</button><button class="btn s" id="mconf">CONFIGURAÇÕES</button><button class="btn s" id="mcred">CRÉDITOS</button></nav></div>
+    <nav><button class="btn v" id="mcont" hidden>CONTINUAR</button><button class="btn" id="mjogar" disabled>CARREGANDO…</button><button class="btn" id="mmulti">JOGAR COM AMIGOS</button><button class="btn s" id="mconf">CONFIGURAÇÕES</button><button class="btn s" id="mcred">CRÉDITOS</button></nav></div>
   <div id="tut" hidden><div><small id="tutp"></small><p id="tutt"></p></div><button id="tutx" class="btn s">Pular</button></div>
   <div id="veu" hidden><div id="janela" role="dialog" aria-modal="true"><header><h2 id="jtit"></h2><button class="btn r" id="jx" aria-label="Fechar">X</button></header><div id="corpo"></div></div></div>
   <div id="avisos" aria-live="polite"></div>
@@ -727,7 +728,7 @@ Rr(s.porta*T-1,s.base*T,18,11,OUT);Rr(s.porta*T,s.base*T,16,10,'#6e3b1c');Rr(s.p
 
 const poe=m=>{const img_=S['mv_'+m.tipo];D(img_,m.x*T,m.y*T+(MOVEIS[m.tipo].parede?-3:0))};
 dentro.mov.filter(m=>MOVEIS[m.tipo].tapete||MOVEIS[m.tipo].parede).forEach(poe);
-const l=dentro.mov.filter(m=>!MOVEIS[m.tipo].tapete&&!MOVEIS[m.tipo].parede).map(m=>[(m.y+MOVEIS[m.tipo].h)*T-5,()=>poe(m)]);l.push([DORM&&DORM.m?(DORM.m.y+2)*T-4:SENT?(SENT.m.y+MOVEIS[SENT.m.tipo].h)*T-4:Q.y,()=>DORM&&DORM.m?deitado(DORM.m):SENT?sentado(SENT.m):pessoa(Q.x,Q.y,J.dir,J.fase,J.anda,'#c9805a','#c9805a',true,false)]);if(typeof morSala==='function')for(const m of morSala())l.push([m.sy,()=>pessoa(m.sx,m.sy,m.sDir||'baixo',t*8+m.cor,!!m.sAnda,CAMISAS[m.cor],PELES[m.cor%3],false,false,m.cor)]);l.sort((a,b)=>a[0]-b[0]).forEach(a=>a[1]());
+const l=dentro.mov.filter(m=>!MOVEIS[m.tipo].tapete&&!MOVEIS[m.tipo].parede).map(m=>[(m.y+MOVEIS[m.tipo].h)*T-5,()=>poe(m)]);l.push([DORM&&DORM.m?(DORM.m.y+2)*T-4:SENT?(SENT.m.y+MOVEIS[SENT.m.tipo].h)*T-4:Q.y,()=>DORM&&DORM.m?deitado(DORM.m):SENT?sentado(SENT.m):pessoa(Q.x,Q.y,J.dir,J.fase,J.anda,'#c9805a','#c9805a',true,false)]);if(MP&&MP.on)mpListaSala(l);if(typeof morSala==='function')for(const m of morSala())l.push([m.sy,()=>pessoa(m.sx,m.sy,m.sDir||'baixo',t*8+m.cor,!!m.sAnda,CAMISAS[m.cor],PELES[m.cor%3],false,false,m.cor)]);l.sort((a,b)=>a[0]-b[0]).forEach(a=>a[1]());
 for(const m of dentro.mov)if(m.tipo==='fogao')marcaCozinha(m.x*T+8,m.y*T-2,m.cz);
 if(obra){const d=MOVEIS[obra.tipo],ok=!validaMovel(obra.tipo,obra.x,obra.y);R(obra.x*T,obra.y*T,d.w*T,d.h*T,ok?CB('#53ff4a77','#56b4e988'):CB('#ff2d1c88','#e69f00aa'));ctx.globalAlpha=.7;poe(obra);ctx.globalAlpha=1}
 else if(!SENT){const m=movelPerto();if(m){const d=MOVEIS[m.tipo];ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.strokeRect(m.x*T+.5,m.y*T+.5,d.w*T-1,d.h*T-1)}}
@@ -737,7 +738,7 @@ let ladoAnt='';
 function ladoUI(){const b=(a,ic,n,cls='s')=>`<button class="btn ${cls}" data-l="${a}">${img(ic,'')}${n}</button>`;const h=dentro?b('moveis','mv_cadeira','Mobiliar','v')+b('oficina','martelo','Oficina')+b('sair','casaico','Sair da casa'):'';if(h!==ladoAnt){ladoAnt=h;$('#lado').classList.toggle('so-ico',!dentro);$('#lado').innerHTML=h}}
 
 /* ---------- eventos ---------- */
-function evento(){const op=['mercador','pedido','achado','visitante','festa','chuva','descoberta'];const e=op[Math.random()*op.length|0];
+function evento(){const op=['mercador','pedido','achado','visitante','festa','chuva','descoberta'];const e=op[Math.random()*op.length|0];if(mpNaoHost()&&(e==='visitante'||e==='chuva'||e==='festa'))return;
 if(e==='mercador'){const m=30+G.nivel*10;aviso(`Um comerciante passou pela praia e deixou ${premio(m)}.`);som('moeda')}
 else if(e==='pedido'&&G.moradores.length){const k=['frutas','madeira','pedra'][Math.random()*3|0],q=4+(Math.random()*5|0);G.pedido={k,q,m:G.moradores[Math.random()*G.moradores.length|0].n,paga:q*RES[k].p*2};aviso(`${G.pedido.m} fez um pedido. Veja em Missões.`)}
 else if(e==='visitante'&&G.moradores.length<capacidade()){chegada=0;aviso('Um visitante chegou à praia procurando abrigo.')}
@@ -753,7 +754,7 @@ function iniciaObra(tipo){fecha();if(dentro)sai();const d=OBRAS[tipo];const px=G
 function atualizaObra(){$('#obra').hidden=!obra;if(typeof editUI==='function'&&EDIT)$('#edit').hidden=!!obra;$('#acao').hidden=true;$('#ook').textContent=obra&&(obra.interior||obra.mover)?'Colocar aqui':'Construir aqui';if(!obra)return;
 if(obra.interior){const e=validaMovel(obra.tipo,obra.x,obra.y);$('#obratxt').textContent=e?e+'. Toque em outro ponto.':MOVEIS[obra.tipo].n+': toque no cômodo para mover.';$('#ook').disabled=!!e||!G.mov[obra.tipo];return}const d=OBRAS[obra.tipo],e=valida(obra.tipo,obra.x,obra.y),din=!!obra.mover||pode(custoObra(d.custo));$('#obratxt').innerHTML=e?e+'. Toque em outro ponto.':!din?'Faltam recursos: '+Object.entries(custoObra(d.custo)).map(([k,v])=>`${v} ${RES[k].n.toLowerCase()}`).join(', '):`${d.n}: toque no mapa para mover.`;$('#ook').disabled=!!e||!din}
 function confirma(){if(!obra)return;if(obra.mover){const o=obra.mover;if(valida(o.tipo,obra.x,obra.y))return atualizaObra();o.x=obra.x;o.y=obra.y;delete o.movendo;reindexa();afastaRecursos(o);som('obra');poeira((o.x+OBRAS[o.tipo].w/2)*T,(o.y+OBRAS[o.tipo].h)*T,'#f7dc98',16);obra=null;atualizaObra();if(EDIT){EDIT.sel=o;editUI()}suja(true);return}if(obra.interior){if(validaMovel(obra.tipo,obra.x,obra.y)||!G.mov[obra.tipo])return atualizaObra();G.mov[obra.tipo]--;dentro.mov.push({tipo:obra.tipo,x:obra.x,y:obra.y});poeira((obra.x+.5)*T,(obra.y+1)*T,'#f7dc98',14);som('obra');xp(6);obra=null;atualizaObra();suja(true);return}
-const d=OBRAS[obra.tipo],cu=custoObra(d.custo);if(valida(obra.tipo,obra.x,obra.y)||!pode(cu))return atualizaObra();paga(cu);uso('martelo');const o={id:G.prox++,tipo:obra.tipo,x:obra.x,y:obra.y,lvl:obra.tipo==='casajogador'?1:0};if(o.tipo==='casa'||o.tipo==='casajogador')o.mov=[];if(o.tipo==='canteiro')o.f={};if(o.tipo==='rua')o.rl=ruaNv();G.obras.push(o);reindexa();afastaRecursos(o);conta('b_'+o.tipo);xp(d.xp);som('obra');poeira((o.x+d.w/2)*T,(o.y+d.h)*T,'#f7dc98',24);o.nasce=1;J.acao={t:0,d:.8,som:G.ferr.martelo?'martelo':'obra',fim:()=>{}};if(o.tipo==='casa')chegada=3;
+const d=OBRAS[obra.tipo],cu=custoObra(d.custo);if(valida(obra.tipo,obra.x,obra.y)||!pode(cu))return atualizaObra();paga(cu);uso('martelo');const o={id:mpNovoId(),tipo:obra.tipo,x:obra.x,y:obra.y,lvl:obra.tipo==='casajogador'?1:0};if(o.tipo==='casa'||o.tipo==='casajogador')o.mov=[];if(o.tipo==='canteiro')o.f={};if(o.tipo==='rua')o.rl=ruaNv();G.obras.push(o);reindexa();afastaRecursos(o);conta('b_'+o.tipo);xp(d.xp);som('obra');poeira((o.x+d.w/2)*T,(o.y+d.h)*T,'#f7dc98',24);o.nasce=1;J.acao={t:0,d:.8,som:G.ferr.martelo?'martelo':'obra',fim:()=>{}};if(o.tipo==='casa')chegada=3;
 if(['caminho','cerca','flores','canteiro','rua'].includes(o.tipo)){obra.x+=1;atualizaObra();$('#obratxt').textContent+=' Cancelar para encerrar.'}else{obra=null;atualizaObra()}suja(true)}
 function demole(o){devolveCoz(o);for(const m of o.mov||[])devolveCoz(m);const d=OBRAS[o.tipo];const custo={...d.custo};if(o.tipo==='casa')for(let i=1;i<=o.lvl;i++)for(const k in CASAS[i].custo)custo[k]=(custo[k]||0)+CASAS[i].custo[k];for(const k in custo)ganha(k,custo[k]/2|0);for(const m of o.mov||[]){G.mov[m.tipo]=(G.mov[m.tipo]||0)+1;for(const k in m.itens||{})ganha(k,m.itens[k])}G.obras=G.obras.filter(x=>x!==o);if(o.tipo==='casa'){const sai=[];for(const m of G.moradores.filter(m=>m.casa===o.id)){const c=G.obras.find(c=>c.tipo==='casa'&&c!==o&&G.moradores.filter(x=>x.casa===c.id).length<CASAS[c.lvl].cap);if(c){m.casa=c.id;m.r=null}else sai.push(m)}G.moradores=G.moradores.filter(m=>!sai.includes(m));setTimeout(()=>aviso(sai.length?`${sai.length} morador(es) partiram por falta de casa. Os outros se mudaram.`:'Os moradores se mudaram para outras casas.'),400)}for(const k in G.inv)if(!semLimite(k))G.inv[k]=Math.min(G.inv[k],Math.max(limite(),0));reindexa();aviso(`${d.n} removido. Metade do custo voltou.`);suja(true);fecha()}
 
@@ -818,7 +819,7 @@ h+=princMisHtml()+ilhaMisHtml();h+='<h3>Missões de hoje</h3>';diarias().l.forEa
 comercio(){let h=abas(G.era<3?['Trocar']:['Vender','Comprar sementes','Comprar itens','Trocar']);if(aba==='Trocar')h+=trocaUI();else if(aba==='Comprar itens')h+=lojaUI();else if(aba==='Vender')for(const k in RES){if(!RES[k].p||!G.inv[k]&&!['madeira','pedra','frutas'].includes(k))continue;const q=G.inv[k];h+=linha(k,`${RES[k].n} (${q})`,`${RES[k].p} moedas cada`,bt('Vender 1','vender',k+':1','',q<1)+bt('Vender tudo','vender',k+':999','s',q<1))}else for(const k in CULT){const c=CULT[k],bl=G.nivel<c.niv;if(c.raro)continue;h+=linha('s_'+k,`${c.n} (${G.inv['s_'+k]} sementes)`,`${c.semente} moedas · cresce em ${c.t} s · rende ${c.q}, venda ${c.preco} cada`,bl?bt('Nível '+c.niv,'x','','s',true):bt('Comprar 1','comprar',k+':1','v',G.inv.moedas<c.semente||G.inv['s_'+k]>=limite())+bt('Comprar 5','comprar',k+':5','s',G.inv.moedas<c.semente*5||G.inv['s_'+k]+5>limite()))}return['Comércio',h]},
 mapa(){return['Mapa da ilha',`<div class="mapwrap"><canvas id="mapa" width="1120" height="554"></canvas></div><p style="font-size:13px">Arraste o mapa para os lados e para baixo para ver as outras ilhas. Toque no mapa para pôr uma bandeirinha; toque nela de novo para tirar. Pontos azuis: moradores. Brancos: criação. Marrons: animais selvagens.</p><div class="legenda"><span><i style="background:#e5232a"></i>Você</span><span><i style="background:#2a8a3a"></i>Árvores</span><span><i style="background:#a9b0b7"></i>Rochas</span><span><i style="background:#e08a3c"></i>Minérios</span><span><i style="background:#ffb0c0"></i>Conchas</span><span><i style="background:#c9e45a"></i>Fibra</span><span><i style="background:#ff2a2a88"></i>Perigo</span></div><p>${G.obras.filter(o=>!OBRAS[o.tipo].livre&&o.tipo!=='cerca').length} construções · população ${G.moradores.length}/${capacidade()}</p><p>Regiões do continente: Floresta (nordeste), Montanhas (leste), Planície (sul) e Costa Distante (sudeste), cada uma com vegetação, animais e cor de solo próprios (lobos e veados na floresta, cabras selvagens nas montanhas, caranguejos na costa). Cobre e estanho aparecem longe da praia inicial.</p>`]},
 config(){let h=`<label class="campo">Volume <input id="c_vol" type="range" min="0" max="1" step="0.05" value="${cfg.vol}"></label><label class="campo">Música <input id="c_mus" type="checkbox" ${cfg.musica?'checked':''}></label><label class="campo">Sons dos animais <input id="c_anim" type="range" min="0" max="1" step="0.05" value="${cfg.animais??.3}"></label><label class="campo">Efeitos sonoros <input id="c_ef" type="checkbox" ${cfg.efeitos?'checked':''}></label><div class="campo"><span>Gráficos</span>${bt(cfg.qualidade==='alta'?'Alta qualidade':'Leves (celular fraco)','qual','','s')}</div><label class="campo">Modo daltônico <input id="c_dalt" type="checkbox" ${cfg.dalt?'checked':''}></label><label class="campo">Escuridão da noite <input id="c_noite" type="range" min="0.25" max="1" step="0.05" value="${cfg.noite??1}"></label><div class="campo"><span>Tamanho do texto</span>${bt({1:'Normal',1.15:'Grande',1.3:'Muito grande'}[cfg.texto||1],'texto','','s')}</div><h3>Controles</h3><p>Celular: joystick para andar, botão verde para interagir com o que está perto, dois dedos para zoom (com zoom, arraste um dedo para olhar o mapa; ao andar a câmera volta) e segurar o dedo numa construção para mover ou excluir.<br>Computador: WASD ou setas, E ou espaço para interagir, roda do mouse para zoom, Esc fecha.</p>`;
-if(jogando)h+=`<h3>Partida</h3>${bt('Salvar agora','salvar','','v')}${bt('Mudar visual do personagem','visual','','s')}${bt('Trocar de ilha','trocar','','s')}${bt('Fazer backup da ilha','fazerbackup','','s')}${(G.papag||[]).map((p,i)=>`<label class="campo">Papagaio ${i+1} <input id="c_pap" data-i="${i}" maxlength="12" value="${String(p.nome).replace(/[<>&"]/g,'')}" style="font:inherit;font-weight:800;border:2px solid #c9a56a;border-radius:8px;padding:6px;max-width:140px"></label>${bt('Soltar','soltarpap',i,'r')}`).join('')}<p id="stsave">${statusSave()}</p>${bt('Voltar ao centro da ilha','centro','','s')}${bt('Menu principal','menu','','s')}${aba==='reset'?'<p><b>Apagar a ilha atual e começar do zero?</b></p>'+bt('Sim, apagar tudo','reset','','r')+bt('Não, manter','aba','','s'):bt('Reiniciar partida','aba','reset','r')}`;return['Configurações',h]},
+if(jogando)h+=`<h3>Partida</h3>${MP.on?bt('Sala '+MP.codigo+' · jogadores','mpinfo','','v'):''}${bt('Salvar agora','salvar','','v')}${bt('Mudar visual do personagem','visual','','s')}${bt('Trocar de ilha','trocar','','s')}${bt('Fazer backup da ilha','fazerbackup','','s')}${(G.papag||[]).map((p,i)=>`<label class="campo">Papagaio ${i+1} <input id="c_pap" data-i="${i}" maxlength="12" value="${String(p.nome).replace(/[<>&"]/g,'')}" style="font:inherit;font-weight:800;border:2px solid #c9a56a;border-radius:8px;padding:6px;max-width:140px"></label>${bt('Soltar','soltarpap',i,'r')}`).join('')}<p id="stsave">${statusSave()}</p>${bt('Voltar ao centro da ilha','centro','','s')}${bt('Menu principal','menu','','s')}${aba==='reset'?'<p><b>Apagar a ilha atual e começar do zero?</b></p>'+bt('Sim, apagar tudo','reset','','r')+bt('Não, manter','aba','','s'):bt('Reiniciar partida','aba','reset','r')}`;return['Configurações',h]},
 creditos(){return['Créditos','<p><b>Náufrago do Tempo</b></p><p>Ideia e direção do jogo: você.<br>Programação, pixel art, sons e música: criados com Claude.</p><p>Estilo visual inspirado nas imagens de referência enviadas. Todos os desenhos são gerados pelo próprio jogo.</p>']},
 criar0(){const sw=(k,lista)=>lista.map((c,i)=>`<button class="btn" data-a="crset" data-v="${k}:${i}" aria-pressed="${CR[k]===i}" style="width:44px;height:44px;min-height:44px;padding:0;background:${c};${CR[k]===i?'outline:4px solid #f0b429;outline-offset:2px':''}" aria-label="Opção ${i+1}"></button>`).join('');const esc=v=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 return['Nova ilha',`<p>Personalize seu personagem antes de começar.</p><label class="campo">Seu nome <input id="cr_nome" maxlength="20" value="${esc(CR.nome)}" placeholder="Opcional" style="font:inherit;font-weight:800;border:2px solid #c9a56a;border-radius:8px;padding:6px;max-width:170px"></label><label class="campo">Nome da ilha <input id="cr_ilha" maxlength="24" value="${esc(CR.ilha)}" style="font:inherit;font-weight:800;border:2px solid #c9a56a;border-radius:8px;padding:6px;max-width:170px"></label><h3>Tom de pele</h3><div style="display:flex;gap:10px;flex-wrap:wrap">${sw('pele',PELES_J)}</div><h3>Cor do cabelo</h3><div style="display:flex;gap:10px;flex-wrap:wrap">${sw('cab',CAB_J)}</div><h3>Penteado</h3><div class="abas">${['Curto','Longo','Coque'].map((n,i)=>`<button class="btn" data-a="crset" data-v="est:${i}" aria-pressed="${CR.est===i}">${n}</button>`).join('')}</div>`+bt('Começar aventura','criarok','','v')]},
@@ -4324,7 +4325,7 @@ function desenhaProv(){const W0=LW(),H0=LH(),mp=pSalaD().mapa,lw=mp[0].length*16
   if(B.trava>0){ctx.fillStyle='#40c8ff';ctx.font='bold 8px "Pixelify Sans",monospace';ctx.textAlign='center';ctx.fillText('TRAVADO '+Math.ceil(B.trava)+'s',B.x,sy-2);for(let q=0;q<2;q++){const a=t*3+q*3;ctx.fillStyle='rgba(160,230,255,.8)';ctx.fillRect(B.x+Math.cos(a)*24,B.y-50+Math.sin(a)*8,2,2)}}
   else{ctx.globalCompositeOperation='lighter';luzP(B.x,B.y-59+bob,18,'rgba(255,120,40,A)',.35);luzP(B.x,B.y-46+bob,14,'rgba(255,170,60,A)',.25);ctx.globalCompositeOperation='source-over'}
   if(B.slam>0){const k_=Math.max(0,1-B.slam/.72);ctx.strokeStyle=cfg.dalt?`rgba(240,228,66,${.6+k_*.4})`:`rgba(255,64,32,${.5+k_*.5})`;ctx.lineWidth=cfg.dalt?2:1;ctx.beginPath();ctx.ellipse(B.x,B.y,38*k_+6,(38*k_+6)*.45,0,0,7);ctx.stroke()}}])}
- lst.push([PROV.y,()=>{if(PROV.inv>0&&((t*20)|0)%2)return;pessoa(PROV.x,PROV.y,J.dir,J.fase,J.anda,'#c9805a','#c9805a',true,false)}]);
+ if(MP&&MP.on)mpListaProv(lst);lst.push([PROV.y,()=>{if(PROV.inv>0&&((t*20)|0)%2)return;pessoa(PROV.x,PROV.y,J.dir,J.fase,J.anda,'#c9805a','#c9805a',true,false)}]);
  lst.sort((a,b)=>a[0]-b[0]).forEach(a=>a[1]());
  if(PROV.sw>0){const f={dir:[1,0],esq:[-1,0],cima:[0,-1],baixo:[0,1]}[J.dir],a0=Math.atan2(f[1],f[0]);ctx.strokeStyle='#ffffff';ctx.lineWidth=2;ctx.globalAlpha=PROV.sw/.16;ctx.beginPath();ctx.arc(PROV.x,PROV.y-8,14,a0-1.1,a0+1.1);ctx.stroke();ctx.globalAlpha=1}
  for(const a of PROV.aneis||[]){ctx.strokeStyle=`rgba(230,220,200,${a.v/.45})`;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(a.x,a.y,a.r,a.r*.42,0,0,7);ctx.stroke()}
@@ -4969,7 +4970,7 @@ for(const I of ILHAS)if(I.bw)lista.push([I.bw[1]*T+6,()=>desBarco(I.bw[0]*T-12,I
 for(const a of bichos)if(vivo(a))lista.push([a.y,()=>desBicho(a)]);for(const c of CORPOS.slice())lista.push([c.y,()=>desCorpo(c)]);if(G.saco)lista.push([G.saco.y,desSaco]);
 for(const m of G.moradores)if(!m.em&&(m.tarefa==='padeiro'||m.tarefa==='ferreiro'))lista.push([m.y+.01,()=>desOficio(m)]);for(const m of G.moradores)if(!m.em)lista.push([m.y,()=>{pessoa(m.x,m.y,m.dir||'baixo',t*8+m.cor,m.anda,CAMISAS[m.cor],PELES[m.cor%3],false,!!(m.mt&&!m.anda&&(!m.r||!m.r.length))&&m.tarefa!=='padeiro',m.cor);if(jogando&&(m.feliz??60)<35){R(m.x+6,m.y-31,4,5,OUT);R(m.x+7,m.y-30,2,3,'#7fb0ff')}if(jogando&&m.tarefa!=='livre')ctx.drawImage(IC[TAREFAS[m.tarefa].req||'inventario'],Math.round(m.x)-5,Math.round(m.y)-35,10,10)}]);
 if(jogando){DEST.forEach((d,i)=>{if(!destOk(i)&&!ocup[d.y*W+d.x])lista.push([d.y*T+12,()=>{const sp=S[d.k];D(sp,d.x*T+8-lw(sp)/2,d.y*T+14-lh(sp))}])});for(const g of garrafasVis())lista.push([g.y*T+10,()=>{D(S.garrafa,g.x*T+2,g.y*T+6+Math.round(Math.sin(t*2)));const by=g.y*T-6-Math.abs(Math.sin(t*3))*2;R(g.x*T+6,by,4,4,'#fff6b0')}])}if(jogando){const ap=ancPos();if(ap)lista.push([ap.y*T+12,()=>{const x=ap.x*T+8,y=ap.y*T+12;pessoa(x,y,'baixo',0,false,'#8a6a9a','#d9a070',false,false,0);R(x-5,y-24,10,2,'#e8e8f0');R(x-4,y-17,8,5,'#f4f4fa');R(x-2,y-12,4,2,'#f4f4fa');R(x+7,y-18,2,19,'#8a5a2c');const c=histCap();if(c<HIST.length){const by=y-34-Math.abs(Math.sin(t*3))*2,pr=HIST[c].ok();R(x-3,by,7,9,OUT);R(x-2,by+1,5,7,pr?'#ffe14d':'#fbeecb');ctx.fillStyle=OUT;ctx.font='7px monospace';ctx.textAlign='center';ctx.fillText(pr?'!':'?',x+.5,by+7)}}])}for(const mk of G.marcas||[])lista.push([mk.y,()=>{D(S.marca,mk.x-2,mk.y-14);ctx.fillStyle='#fff';ctx.font='6px monospace';ctx.textAlign='center';ctx.fillText(mk.n,mk.x+4,mk.y-8)}]);if(mercAqui()){lista.push([MERC.y*T+14,()=>{D(S.mercador,MERC.x*T-24,MERC.y*T-30);pessoa(MERC.x*T+8,MERC.y*T+4,'baixo',0,false,'#9a5bd6','#c9905a',false,false,3)}]);lista.push([(MERC.y+1)*T+10,()=>D(S.navio,MERC.x*T-24,(MERC.y+1)*T-28+Math.round(Math.sin(t*1.5)))])}
-if(jogando&&typeof colObjs==='function')for(const o of colObjs())lista.push([o.y*T+13,()=>desCP(o,t)]);if(jogando)lista.push([G.p.y,()=>pessoa(G.p.x,G.p.y,J.dir,J.fase,J.anda,'#c9805a','#c9805a',true,!!J.acao)]);
+if(jogando&&typeof colObjs==='function')for(const o of colObjs())lista.push([o.y*T+13,()=>desCP(o,t)]);if(jogando&&MP&&MP.on)mpListaFora(lista);if(jogando)lista.push([G.p.y,()=>pessoa(G.p.x,G.p.y,J.dir,J.fase,J.anda,'#c9805a','#c9805a',true,!!J.acao)]);
 lista.sort((a,b)=>a[0]-b[0]).forEach(a=>a[1]());
 if(jogando){if(J.acao&&J.acao.alvo){const a=J.acao.alvo,k=J.acao.t/J.acao.d,x=G.p.x+(a.x-G.p.x)*k,y=G.p.y-10+(a.y-G.p.y+5)*k;if(J.acao.arma==='lanca'){ctx.strokeStyle='#6b3f1f';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-(a.x-G.p.x)*.25,y-(a.y-G.p.y)*.25);ctx.stroke();R(x-1,y-1,3,3,'#e6ecf0')}else if(!ARMAS[J.acao.arma]){R(x-2,y-2,4,4,OUT);R(x-1,y-1,2,2,'#c3cad0')}}
 if(J.acao){if(J.acao.rega)for(let i=0;i<8;i++)R(G.p.x+(J.dir==='esq'?-14:6)+i,G.p.y-14+((t*40+i*5)%16),1,2,'#7fd4ff');R(G.p.x-11,G.p.y-31,22,5,OUT);R(G.p.x-10,G.p.y-30,20*J.acao.t/J.acao.d,3,'#7ee05f')}
@@ -5293,6 +5294,217 @@ desenhaCena=function(){const s=CENA&&CENAS[CENA.nome][CENA.i];if(!s||!CN_NOVAS.h
  ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(0,0,cw,10);ctx.fillRect(0,ch-10,cw,10)};
 
 
+
+/* ===================== MULTIPLAYER COOPERATIVO (até 4 jogadores na mesma ilha) =====================
+   Mundo compartilhado (construções, moradores, era, hora, clima, árvores, caça, pesquisas, museu) fica na
+   tabela salas; o progresso de cada jogador (inventário, moedas, missões, talismãs, relíquias...) fica em
+   sala_membros. Movimento e mudanças do mundo trafegam pelo Supabase Realtime (canal privado "sala:<id>").
+   Um jogador online (o de menor ordem) é o anfitrião: ele simula hora, clima, chegada de moradores,
+   felicidade, pesquisas e salva o mundo. Com a sala vazia o mundo fica pausado. */
+const MP_CDN='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const MP_MUNDO=['nome','obras','moradores','era','dias','relogio','clima','climaT','arv','cd','cs','caca','ruaNv','pesq','prox','musRel'];
+const MP_DIFF=['nome','obras','moradores','era','arv','cd','cs','caca','ruaNv','pesq','prox','musRel'];
+const MP_FILTRO=new Set(['r','nasce','mt','mw','busca','movendo']);
+const MP_MOR_LOCAL=new Set(['x','y','cic','mt','r','anda','dir','pausa','em','mw','busca','sx','sy','sDir','sAnda']);
+const MP_DIRS=['baixo','cima','esq','dir'];
+var MP={on:false,sala:null,codigo:'',nomeSala:'',uid:null,ordem:0,nome:'',host:false,sb:null,ch:null,sub:false,pronto:false,
+  outros:{},membros:[],online:[],base:{},bau:{},envT:0,ultP:'',hbT:0,salvoMundoT:0,salvoPesT:0,ultMundo:'',ultPes:'',
+  espera:null,fila:[],status:'',caiuT:0,erroT:0,tokT:0,mudaReindexa:false,carregando:false,obT:0};
+function mpNaoHost(){return !!(MP&&MP.on&&!MP.host)}
+function mpNovoId(){if(!MP||!MP.on)return G.prox++;MP.ultId=Math.max((MP.ultId||0)+4,Date.now()*4+((MP.ordem-1)&3));return MP.ultId}
+const mpErroTxt=e=>{const m=String(e&&e.message||e||'');return m.includes('sala_cheia')?'Essa sala já tem 4 jogadores.':m.includes('sala_inexistente')?'Não existe sala com esse código.':m.includes('limite_salas')?'Você já criou 5 salas. Saia de uma antes de criar outra.':m.includes('nao_membro')?'Você não faz parte dessa sala.':m.includes('sem_itens')?'O baú não tem essa quantidade.':m.includes('mundo_grande')?'A ilha ficou grande demais para salvar.':m.includes('Failed to fetch')||m.includes('NetworkError')?'Sem conexão com a internet.':'Não deu certo: '+m.slice(0,80)};
+async function mpRpc(f,args){const tok=await sbToken();return sbReq('/rest/v1/rpc/'+f,{method:'POST',body:args||{}},tok)}
+
+/* ---------- dividir e juntar o estado ---------- */
+function mpLimpo(v){return JSON.parse(JSON.stringify(v,(k,x)=>MP_FILTRO.has(k)?undefined:x))}
+function mpMundoDe(g){const m={};for(const k of MP_MUNDO)if(g[k]!==undefined)m[k]=g[k];return mpLimpo(m)}
+function mpPessoalDe(g){const p={};for(const k in g)if(!MP_MUNDO.includes(k))p[k]=g[k];return mpLimpo(p)}
+function mpJunta(mundo,pes){const g={...pes};for(const k of MP_MUNDO)if(mundo[k]!==undefined)g[k]=mundo[k];return g}
+/* desloca horários absolutos (ms desde 1970) para o mundo "pausar" enquanto ninguém joga */
+function mpDesloca(o,d){if(!d||!o||typeof o!=='object')return;for(const k in o){const v=o[k];if(typeof v==='number'){if(v>1.5e12&&v<2.6e12)o[k]=v+d}else if(v&&typeof v==='object')mpDesloca(v,d)}}
+
+/* ---------- diferenças do mundo (o que mudou desde o último envio) ---------- */
+const mpChaveSub=(k,x)=>k==='obras'?String(x.id):k==='moradores'?String(x.n):null;
+function mpSerMor(m){const o={};for(const k in m)if(!MP_MOR_LOCAL.has(k)&&!MP_FILTRO.has(k))o[k]=m[k];return JSON.stringify(o)}
+function mpSerSub(k,x){return k==='moradores'?mpSerMor(x):JSON.stringify(x,(kk,vv)=>MP_FILTRO.has(kk)?undefined:vv)}
+function mpFoto(k){const v=G[k];if(k==='obras'||k==='moradores'){const m=new Map();for(const x of v||[])m.set(mpChaveSub(k,x),mpSerSub(k,x));return{t:'l',m}}
+  if(v&&typeof v==='object'&&!Array.isArray(v)){const m=new Map();for(const s in v)m.set(s,JSON.stringify(v[s]));return{t:'o',m}}return{t:'v',s:JSON.stringify(v===undefined?null:v)}}
+function mpFotoTudo(){MP.base={};for(const k of MP_DIFF)MP.base[k]=mpFoto(k)}
+function mpDiferencas(){const ops=[];for(const k of MP_DIFF){const a=MP.base[k],b=mpFoto(k);
+  if(!a||a.t!==b.t||b.t==='v'){if(!a||a.t!==b.t||a.s!==b.s)ops.push([k,null,G[k]===undefined?null:mpLimpaV(k,G[k])]);MP.base[k]=b;continue}
+  for(const[s,j]of b.m)if(a.m.get(s)!==j)ops.push([k,s,JSON.parse(j)]);for(const s of a.m.keys())if(!b.m.has(s))ops.push([k,s]);MP.base[k]=b}return ops}
+const mpLimpaV=(k,v)=>JSON.parse(JSON.stringify(v,(kk,vv)=>MP_FILTRO.has(kk)?undefined:vv));
+function mpAplica(op){const[k,s]=op,del=op.length<3,v=op[2];
+  if(s===null){const ant=G[k];G[k]=v;MP.base[k]=mpFoto(k);mpEfeito(k,ant);return}
+  if(k==='obras'||k==='moradores'){G[k]||=[];const L=G[k],i=L.findIndex(x=>mpChaveSub(k,x)===s);
+    if(del){if(i>=0){const x=L[i];L.splice(i,1);if(k==='obras'&&dentro===x){try{sai()}catch(e){dentro=null}}}}
+    else if(i>=0){const x=L[i];for(const kk of Object.keys(x))if(!(k==='moradores'&&MP_MOR_LOCAL.has(kk))&&!MP_FILTRO.has(kk)&&!(kk in v))delete x[kk];for(const kk in v)if(!(k==='moradores'&&MP_MOR_LOCAL.has(kk)))x[kk]=v[kk]}
+    else{const x={...v};if(k==='moradores'){const c=G.obras.find(o=>o.id===x.casa);let p=null;try{p=c&&beirada(c)}catch(e){}if(x.x==null){x.x=p?p[0]*T+8:G.p.x;x.y=p?p[1]*T+8:G.p.y}}L.push(x)}
+    if(k==='obras')MP.mudaReindexa=true}
+  else{G[k]||={};if(del)delete G[k][s];else G[k][s]=v;if(k==='arv'){const n=nos[+s];if(n){if(del){n.x=n.ox??n.x;n.y=n.oy??n.y}else{n.x=v[0];n.y=v[1]}}MP.mudaReindexa=true}}
+  const b=MP.base[k];if(b&&b.m){if(del)b.m.delete(s);else{const x=k==='obras'||k==='moradores'?G[k].find(y=>mpChaveSub(k,y)===s):G[k][s];b.m.set(s,k==='obras'||k==='moradores'?mpSerSub(k,x):JSON.stringify(x))}}else MP.base[k]=mpFoto(k)}
+function mpEfeito(k,ant){if(k==='era'&&G.era!==ant){G.feitas=[];G.mb={...G.st};aviso(`A ilha chegou a uma nova era: ${ERAS[G.era]?ERAS[G.era].n:''}! Suas missões foram renovadas.`);som('nivel')}}
+function mpFimAplica(){if(MP.mudaReindexa){MP.mudaReindexa=false;try{reindexa()}catch(e){}}}
+
+/* ---------- conexão em tempo real ---------- */
+async function mpConecta(){if(!MP.sb){const m=await import(MP_CDN);MP.sb=m.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},realtime:{params:{eventsPerSecond:10}}})}
+  await MP.sb.realtime.setAuth(await sbToken());MP.tokT=Date.now();
+  const ch=MP.sb.channel('sala:'+MP.sala,{config:{private:true,broadcast:{self:false,ack:false},presence:{key:MP.uid}}});MP.ch=ch;
+  ch.on('broadcast',{event:'m'},({payload})=>mpRecebe(payload));
+  ch.on('presence',{event:'sync'},()=>mpPresenca());
+  ch.subscribe(async(st)=>{if(ch!==MP.ch)return;if(st==='SUBSCRIBED'){const voltou=MP.pronto&&MP.caiuT;MP.sub=true;MP.caiuT=0;MP.status='';try{await ch.track(mpMeuPerfil())}catch(e){}if(voltou)setTimeout(()=>{if(!MP.on)return;const ops=mpDiferencas();if(ops.length)mpEnvia({o:ops});if(!MP.host){MP.espera=setTimeout(()=>mpRecarregaMundo(),5000);mpEnvia({k:'pede'})}},600)}
+    else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'||st==='CLOSED'){MP.sub=false;if(!MP.caiuT)MP.caiuT=Date.now();MP.status='Reconectando à sala…'}})}
+const mpMeuPerfil=()=>({n:MP.nome,o:MP.ordem,vis:G.vis,eq:{roupa:G.roupa,rdAt:G.rdAt,arm:G.arm,esc:G.esc},t:Date.now()});
+function mpEnvia(pl){if(!MP.ch||!MP.sub)return false;pl.u=MP.uid;try{MP.ch.send({type:'broadcast',event:'m',payload:pl})}catch(e){return false}return true}
+function mpPresenca(){if(!MP.ch)return;const st=MP.ch.presenceState(),on=[];for(const key in st){const p=st[key]&&st[key][0];if(p)on.push({u:key,n:p.n,o:p.o,vis:p.vis,eq:p.eq})}
+  const antes=new Set(MP.online.map(x=>x.u));MP.online=on.sort((a,b)=>a.o-b.o);const eu=on.find(x=>x.u===MP.uid);
+  for(const x of on)if(x.u!==MP.uid){const o=MP.outros[x.u]||(MP.outros[x.u]={x:G.p.x,y:G.p.y,tx:G.p.x,ty:G.p.y,dir:'baixo',fase:0,anda:false,visto:false});o.n=x.n;o.vis=x.vis;o.eq=x.eq;o.on=true;if(!antes.has(x.u)&&MP.pronto)aviso(`${x.n||'Um jogador'} entrou na ilha.`)}
+  for(const u in MP.outros)if(!on.some(x=>x.u===u)){if(MP.outros[u].on&&MP.pronto)aviso(`${MP.outros[u].n||'Um jogador'} saiu da ilha.`);delete MP.outros[u]}
+  if(!eu)return;const h=on[0]&&on[0].u===MP.uid,era=MP.host;MP.host=h;
+  if(!MP.pronto){mpPrimeiraPresenca(on);return}
+  if(h&&!era){aviso('Você agora é o anfitrião da ilha.');mpSalvaMundo(true)}
+  if(h&&on.some(x=>!antes.has(x.u)&&x.u!==MP.uid))mpSalvaMundo(true,true)}
+/* ao entrar: sozinho = retoma o mundo pausado; acompanhado = pega o mundo mais recente com o anfitrião */
+function mpPrimeiraPresenca(on){if(MP.espera)return;
+  if(on.length<=1){const d=Math.max(0,Date.now()-MP.salvoEm);if(d>2000){for(const k of MP_MUNDO)if(k!=='relogio')mpDesloca({v:G[k]},d)}mpFotoTudo();MP.host=true;mpPronto();mpSalvaMundo(true);return}
+  MP.host=false;MP.espera=setTimeout(()=>mpRecarregaMundo(),5000)}
+async function mpRecarregaMundo(){clearTimeout(MP.espera);MP.espera='ok';if(MP.pronto){const ops=mpDiferencas();if(ops.length)mpEnvia({o:ops})}try{const r=await mpRpc('sala_carregar',{p_sala:MP.sala});mpTrocaMundo(r.sala.mundo);MP.bau=r.sala.bau||{}}catch(e){}mpFotoTudo();mpPronto()}
+function mpTrocaMundo(mundo){for(const k of MP_MUNDO)if(mundo[k]!==undefined){if(k==='obras'){const id=dentro&&dentro.id;G.obras=mundo.obras;if(id){const c=G.obras.find(o=>o.id===id);dentro=c||null}}else if(k==='moradores'){const ant=new Map(G.moradores.map(m=>[m.n,m]));G.moradores=mundo.moradores.map(m=>{const a=ant.get(m.n);if(a)for(const kk of MP_MOR_LOCAL)if(a[kk]!==undefined)m[kk]=a[kk];return m})}else G[k]=mundo[k]}
+  for(const n of nos){n.x=n.ox??n.x;n.y=n.oy??n.y}for(const i in G.arv||{})if(nos[i]){nos[i].x=G.arv[i][0];nos[i].y=G.arv[i][1]}try{reindexa()}catch(e){}}
+function mpPronto(){MP.pronto=true;try{mpMusSincroniza()}catch(e){}for(const p of MP.fila)mpRecebe(p);MP.fila=[];mpFimAplica();atualizaHud();if(MP.outros&&Object.keys(MP.outros).length)aviso(`Na ilha agora: ${Object.values(MP.outros).map(o=>o.n||'jogador').join(', ')}.`)}
+function mpRecebe(pl){if(!pl||pl.u===MP.uid)return;if(!MP.pronto&&pl.k!=='salvo'){MP.fila.push(pl);return}
+  const o=MP.outros[pl.u]||(MP.outros[pl.u]={x:0,y:0,tx:0,ty:0,dir:'baixo',fase:0,anda:false,visto:false,on:true});
+  if(pl.p){const[x,y,d,a,den,ac,qx,qy,pv,ps_,px,py]=pl.p;o.provK=pv||0;o.provS=ps_||0;if(pv){if(o.px==null||o.provS!==ps_){o.px=px;o.py=py}o.ptx=px;o.pty=py}else o.px=null;o.tx=x;o.ty=y;if(!o.visto||Math.hypot(o.x-x,o.y-y)>200){o.x=x;o.y=y;o.visto=true}o.dir=MP_DIRS[d]||'baixo';o.anda=!!a;o.den=den||0;o.acao=!!ac;o.qtx=qx;o.qty=qy;if(o.qx==null||!o.den){o.qx=qx;o.qy=qy}o.prov=!!pv;o.t=performance.now()}
+  if(pl.k==='bh')mpProvRecebe(pl);
+  if(pl.o){for(const op of pl.o)try{mpAplica(op)}catch(e){console.warn('op',e)}mpFimAplica()}
+  if(pl.h&&!MP.host){const h=pl.h;if(h.di>G.dias){G.dias=h.di;mpNovoDia()}G.relogio=h.rl;if(h.cl&&h.cl!==G.clima){const a=G.clima;G.clima=h.cl;mpAvisoClima(a)}G.climaT=h.ct}
+  if(pl.k==='salvo'&&MP.espera&&MP.espera!=='ok')mpRecarregaMundo();
+  if(pl.k==='pede'&&MP.host)mpSalvaMundo(true,true);
+  if(pl.k==='bau'){MP.bau=pl.b||{};if(aberta&&aberta.nome==='mpbau')desenhaJanela()}
+  if(pl.k==='recarrega'&&MP.pronto)mpRecarregaMundo()}
+function mpNovoDia(){aviso('Amanheceu! Dia '+G.dias+'.'+((G.dias-1)%5===0?' Começou: '+EST[estacao()]+'.':''));try{festDia()}catch(e){}if(G.era>=3&&G.dias>=3&&G.dias%4===0)setTimeout(()=>aviso('Um mercador viajante chegou à praia sul! Ele fica até o fim da tarde.'),2500)}
+function mpAvisoClima(a){if(G.clima==='chuva')aviso('Começou a chover. As plantações estão sendo regadas.');else if(G.clima==='neve')aviso('Está nevando! As plantas crescem mais devagar no inverno.');else if(a==='chuva'||a==='neve')aviso('O tempo abriu.')}
+
+/* ---------- laço: a cada 250 ms manda posição + mudanças; anfitrião manda a hora a cada 2 s ---------- */
+function mpTick(dt){if(!MP.on||!jogando)return;mpProvTick();
+  for(const u in MP.outros){const o=MP.outros[u],k=Math.min(1,dt*10);o.x+=(o.tx-o.x)*k;o.y+=(o.ty-o.y)*k;if(o.qtx!=null){o.qx+=(o.qtx-o.qx)*k;o.qy+=(o.qty-o.qy)*k}if(o.px!=null&&o.ptx!=null){o.px+=(o.ptx-o.px)*k;o.py+=(o.pty-o.py)*k}if(o.anda)o.fase+=dt*9;else o.fase=0}
+  if(MP.sub&&Date.now()-MP.tokT>20*60000){MP.tokT=Date.now();sbToken().then(t=>MP.sb.realtime.setAuth(t)).catch(()=>{})}
+  if(MP.caiuT&&Date.now()-MP.caiuT>12000&&MP.host){MP.host=false}
+  MP.envT-=dt;if(MP.envT>0||!MP.pronto)return;MP.envT=.25;
+  const pl={},d=MP_DIRS.indexOf(J.dir),den=dentro?dentro.id:0,p=[Math.round(G.p.x),Math.round(G.p.y),d<0?0:d,J.anda?1:0,den,J.acao?1:0,den?Math.round(Q.x):0,den?Math.round(Q.y):0,typeof PROV!=='undefined'&&PROV?PROV.k:0,typeof PROV!=='undefined'&&PROV?PROV.s:0,typeof PROV!=='undefined'&&PROV?Math.round(PROV.x):0,typeof PROV!=='undefined'&&PROV?Math.round(PROV.y):0],ps=p.join(',');
+  if(ps!==MP.ultP){pl.p=p;MP.ultP=ps}
+  const ops=MP.sub||MP.online.length<=1?mpDiferencas():[];if(ops.length)pl.o=ops;
+  if(MP.host){MP.hbT-=.25;if(MP.hbT<=0&&MP.online.length>1){MP.hbT=2;pl.h={rl:+G.relogio.toFixed(5),di:G.dias,cl:G.clima,ct:Math.round(G.climaT||0)}}}
+  if(pl.p||pl.o||pl.h){if(pl.o&&JSON.stringify(pl.o).length>90000){delete pl.o;mpSalvaMundo(true).then(()=>mpEnvia({k:'recarrega'}))}if(MP.online.length>1)mpEnvia(pl)}
+  MP.salvoMundoT-=.25;MP.salvoPesT-=.25;if(MP.host&&MP.salvoMundoT<=0)mpSalvaMundo();if(MP.salvoPesT<=0)mpSalvaPessoal()}
+async function mpSalvaMundo(forca,avisar){if(!MP.on||!MP.host||!MP.pronto)return;MP.salvoMundoT=20;const m=mpMundoDe(G),j=JSON.stringify(m);if(!forca&&j===MP.ultMundo)return;
+  try{const r=await mpRpc('sala_salvar_mundo',{p_sala:MP.sala,p_mundo:m});MP.ultMundo=j;MP.salvoEm=Date.now();if(avisar)mpEnvia({k:'salvo',v:r&&r.versao})}catch(e){MP.salvoMundoT=5;console.warn('salvar mundo',e)}}
+async function mpSalvaPessoal(forca){if(!MP.on||!MP.pronto)return;MP.salvoPesT=15;G.t=Date.now();G.dentro=dentro?dentro.id:null;G.q=dentro?{x:Q.x,y:Q.y}:null;const p=mpPessoalDe(G),j=JSON.stringify(p);if(!forca&&j===MP.ultPes)return;
+  try{await mpRpc('sala_salvar_pessoal',{p_sala:MP.sala,p_pessoal:p,p_vis:G.vis,p_nome_jog:MP.nome});MP.ultPes=j;ultimoOk=Date.now();pendente=false}catch(e){MP.salvoPesT=5;console.warn('salvar pessoal',e)}}
+
+/* ---------- entrar, criar e sair ---------- */
+async function mpEntra(id,novoPes){if(MP.carregando)return;MP.carregando=true;MP.status='Carregando a ilha…';desenhaJanela();
+  try{const r=await mpRpc('sala_carregar',{p_sala:id});const s=r.sala,eu=r.eu;
+    let pes=novoPes||eu.pessoal;if(!pes){MP.carregando=false;CR={pele:2,cab:1,est:0,nome:eu.nome||'',ilha:s.nome,edit:0,mp:id};abre('criar');return}
+    if(pes.t){const d=Math.max(0,Date.now()-pes.t);if(d>2000)mpDesloca(pes,d)}
+    Object.assign(MP,{on:true,sala:s.id,codigo:s.codigo,nomeSala:s.nome,uid:SBS.uid,ordem:eu.ordem,nome:(pes.vis&&pes.vis.nome)||eu.nome||'Jogador',host:false,sub:false,pronto:false,outros:{},online:[],fila:[],espera:null,bau:s.bau||{},salvoEm:Date.parse(s.salvo_em)||Date.now(),ultMundo:'',ultPes:'',salvoMundoT:20,salvoPesT:15,caiuT:0,status:'',membros:r.membros});
+    const g=mpJunta(s.mundo||{},pes);g.nome=s.nome;comeca(g);mpFotoTudo();MP.carregando=false;
+    await mpConecta();
+    setTimeout(()=>{if(MP.on&&!MP.pronto&&!MP.espera){MP.host=true;mpFotoTudo();mpPronto();aviso('Não foi possível falar com os outros jogadores agora. Você está jogando e a ilha continua salva.')}},8000);
+    if(novoPes){iniciaCena('abertura',()=>aviso(`Bem-vindo à ${s.nome}! Você está jogando com amigos.`))}else aviso(`Você entrou em ${s.nome} (código ${s.codigo}).`)}
+  catch(e){MP.carregando=false;MP.on=false;MP.status=mpErroTxt(e);if(jogando)mostraMenu();abre('mpsalas')}}
+async function mpSai(){if(!MP.on)return;const ps=[];try{ps.push(mpSalvaPessoal(true));if(MP.host)ps.push(mpSalvaMundo(true))}catch(e){}/* os dados já foram copiados acima; a partir daqui G pode mudar */const ch=MP.ch,sb=MP.sb;MP.ch=null;MP.on=false;MP.sub=false;MP.pronto=false;MP.host=false;MP.outros={};MP.online=[];try{await Promise.all(ps)}catch(e){}try{if(ch){await ch.untrack().catch(()=>{});await sb.removeChannel(ch)}}catch(e){}}
+function mpPessoalNovo(vis){const g=novo();g.vis=vis;if(INICIO)g.p={x:INICIO[0]*T+8,y:INICIO[1]*T+8};g.tut=99;const p=mpPessoalDe(normaliza(g));p.t=Date.now();return p}
+
+/* ---------- telas ---------- */
+const mpEsc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mpCampo=(id,lb,v,ml,ph)=>`<label class="campo">${lb} <input id="${id}" maxlength="${ml}" value="${mpEsc(v)}" ${ph?`placeholder="${ph}"`:''} autocapitalize="characters" style="font:inherit;font-weight:800;border:2px solid #c9a56a;border-radius:8px;padding:6px;max-width:170px;text-transform:uppercase"></label>`;
+JAN.mpsalas=()=>{if(!SBS)return['Jogar com amigos','<p>Para jogar com amigos você precisa de uma conta. Assim cada um guarda o próprio progresso dentro da ilha compartilhada.</p>'+bt('Entrar ou criar conta','abrirconta','','v')];
+  let h='<p>Jogue na mesma ilha com até 4 pessoas. Construções, baús e moradores são de todos; moedas, inventário, missões e talismãs são de cada um.</p>';
+  if(MP.status)h+=`<p style="color:#ffd257"><b>${MP.status}</b></p>`;
+  if(!MP.lista){h+='<p>Procurando suas salas…</p>';mpRpc('minhas_salas',{}).then(l=>{MP.lista=l||[];if(aberta&&aberta.nome==='mpsalas')desenhaJanela()}).catch(e=>{MP.lista=[];MP.status=mpErroTxt(e);if(aberta&&aberta.nome==='mpsalas')desenhaJanela()})}
+  else if(MP.lista.length){h+='<h3>Suas salas</h3>';for(const s of MP.lista)h+=linha('pop',`${s.nome} · código ${s.codigo}`,`${s.membros} de 4 jogadores`,bt('Entrar','mpentrarid',s.id,'v',MP.carregando))}
+  h+='<h3>Entrar com código</h3>'+mpCampo('mp_cod','Código da sala',MP.cod||'',4,'Ex.: KTRB')+bt('Entrar na sala','mpentrarcod','','v',MP.carregando);
+  h+='<h3>Criar sala</h3><p>Escolha uma das suas ilhas. Ela vira a ilha compartilhada; a sua ilha solo continua salva do jeito que está.</p>';
+  for(let i=1;i<=3;i++)if(saves[i])h+=linha('mapa',nomeSlot(i),`Era: ${ERAS[saves[i].era|0]?ERAS[saves[i].era|0].n:'?'} · dia ${saves[i].dias||1}`,bt('Criar sala','mpcriar',i,'s',MP.carregando));
+  if(![1,2,3].some(i=>saves[i]))h+='<p>Você ainda não tem ilhas. Comece um jogo solo primeiro e depois crie a sala a partir dele.</p>';
+  return['Jogar com amigos',h]};
+ACOES.mpentrarid=id=>{MP.status='';mpEntra(id)};
+ACOES.mpentrarcod=async()=>{const el=document.getElementById('mp_cod');const c=String(el?el.value:MP.cod||'').trim().toUpperCase();MP.cod=c;if(!/^[A-Z]{4}$/.test(c)){MP.status='O código tem 4 letras.';desenhaJanela();return}
+  MP.carregando=true;MP.status='Entrando…';desenhaJanela();
+  try{const r=await mpRpc('sala_entrar',{p_codigo:c,p_nome_jog:'',p_vis:{}});MP.carregando=false;MP.status='';MP.lista=null;await mpEntra(r.id)}catch(e){MP.carregando=false;MP.status=mpErroTxt(e);desenhaJanela()}};
+ACOES.mpcriar=async i=>{i=+i;const s=saves[i];if(!s)return;MP.carregando=true;MP.status='Criando a sala…';desenhaJanela();
+  try{const g=normaliza(JSON.parse(JSON.stringify(s)));const pes=mpPessoalDe(g);pes.t=Date.now();g.musRel=[...((g.col&&g.col.it)||[])];const r=await mpRpc('sala_criar',{p_nome:g.nome||'Ilha',p_mundo:mpMundoDe(g),p_pessoal:pes,p_vis:g.vis||{},p_nome_jog:(g.vis&&g.vis.nome)||''});
+    MP.carregando=false;MP.lista=null;MP.status='';await mpEntra(r.id);if(MP.on)setTimeout(()=>abre('mpinfo'),600)}
+  catch(e){MP.carregando=false;MP.status=mpErroTxt(e);desenhaJanela()}};
+ACOES.mpcriaok=async()=>{const n=document.getElementById('cr_nome');if(n)CR.nome=n.value;const vis={pele:CR.pele|0,cab:CR.cab|0,est:CR.est|0,nome:String(CR.nome||'').trim().slice(0,20)};const id=CR.mp;CR.mp=0;
+  const pes=mpPessoalNovo(vis);try{await mpRpc('sala_salvar_pessoal',{p_sala:id,p_pessoal:pes,p_vis:vis,p_nome_jog:vis.nome})}catch(e){MP.status=mpErroTxt(e);abre('mpsalas');return}fecha();mpEntra(id,pes)};
+JAN.mpinfo=()=>{if(!MP.on)return['Sala',''];const on=MP.online.length?MP.online:[{n:MP.nome,o:MP.ordem,u:MP.uid}];
+  let h=`<p>Código da sala: <b style="font-size:22px;letter-spacing:4px">${MP.codigo}</b><br>Passe esse código para os amigos entrarem (até 4 pessoas).</p>`;
+  if(MP.status)h+=`<p style="color:#ffd257"><b>${MP.status}</b></p>`;
+  h+='<h3>Na ilha agora</h3>'+on.map(x=>linha('pop',(x.n||'Jogador')+(x.u===MP.uid?' (você)':''),x===on[0]?'Anfitrião: cuida da hora, do clima e dos moradores':'Jogando',' ')).join('');
+  h+='<p style="font-size:12px;opacity:.85">Quando todos saem, a ilha fica pausada e continua de onde parou.</p>';
+  h+=bt('Sair para o menu','mpvoltamenu','','s')+bt('Deixar a sala de vez','mpdeixar','','r');return['Jogar com amigos',h]};
+ACOES.mpinfo=()=>abre('mpinfo');
+ACOES.mpvoltamenu=async()=>{fecha();await mpSai();mostraMenu()};
+ACOES.mpdeixar=()=>abre('mpdeixar');
+JAN.mpdeixar=()=>['Deixar a sala',`<p>Você vai sair de <b>${MP.nomeSala}</b> e liberar a vaga. Seu personagem e seus itens nesta sala serão apagados. As construções que você fez continuam na ilha.</p>`+bt('Deixar a sala','mpdeixarok','','r')+bt('Cancelar','mpinfo','','s')];
+ACOES.mpdeixarok=async()=>{const id=MP.sala;fecha();await mpSai();try{await mpRpc('sala_sair',{p_sala:id})}catch(e){}MP.lista=null;mostraMenu();aviso('Você deixou a sala.')};
+
+/* ---------- baú compartilhado (no depósito) ---------- */
+JAN.mpbau=()=>{const B=MP.bau||{},ks=Object.keys(RES).filter(k=>k!=='moedas');let h='<p>Tudo o que estiver aqui pode ser usado por qualquer jogador da ilha.</p>';
+  const tem=ks.filter(k=>B[k]>0);h+='<h3>No baú</h3>'+(tem.length?tem.map(k=>linha(k,RES[k].n,`${B[k]} no baú · você tem ${G.inv[k]||0}`,bt('Pegar 1','mpbaupega',k+':1','s',MP.bauOcup)+bt('Pegar tudo','mpbaupega',k+':'+B[k],'v',MP.bauOcup))).join(''):'<p>O baú está vazio.</p>');
+  const meu=ks.filter(k=>(G.inv[k]||0)>0);h+='<h3>Guardar do seu inventário</h3>'+(meu.length?meu.map(k=>linha(k,RES[k].n,`Você tem ${G.inv[k]}`,bt('Guardar 1','mpbauguarda',k+':1','s',MP.bauOcup)+bt('Guardar tudo','mpbauguarda',k+':'+G.inv[k],'v',MP.bauOcup))).join(''):'<p>Seu inventário está vazio.</p>');
+  return['Baú compartilhado',h]};
+async function mpBau(k,q){if(MP.bauOcup||!q)return;if(q>0&&(G.inv[k]||0)<q)return;if(q<0&&limite()-(G.inv[k]||0)<1&&!semLimite(k)){aviso('Seu inventário está cheio desse item.');return}
+  if(q<0)q=-Math.min(-q,semLimite(k)?-q:limite()-(G.inv[k]||0));MP.bauOcup=true;if(q>0)G.inv[k]-=q;desenhaJanela();
+  try{MP.bau=await mpRpc('sala_bau',{p_sala:MP.sala,p_item:k,p_delta:q})||{};if(q<0)G.inv[k]=(G.inv[k]||0)-q;mpEnvia({k:'bau',b:MP.bau});som('moeda');suja()}
+  catch(e){if(q>0)G.inv[k]+=q;aviso(mpErroTxt(e));try{MP.bau=(await mpRpc('sala_carregar',{p_sala:MP.sala})).sala.bau||{}}catch(_){}}MP.bauOcup=false;if(aberta&&aberta.nome==='mpbau')desenhaJanela()}
+ACOES.mpbaupega=v=>{const[k,q]=String(v).split(':');mpBau(k,-(+q))};
+ACOES.mpbauguarda=v=>{const[k,q]=String(v).split(':');mpBau(k,+q)};
+ACOES.mpbau=()=>abre('mpbau');
+{const jd=JAN.deposito;JAN.deposito=function(b){const r=jd.apply(this,arguments);if(MP.on&&r&&r[1])r[1]=`<p><b>Baú compartilhado:</b> guarde recursos para todos da ilha.</p>`+bt('Abrir baú compartilhado','mpbau','','v')+r[1];return r}}
+
+/* ---------- desenho dos outros jogadores ---------- */
+function mpDesJog(o,x,y){const g0={vis:G.vis,roupa:G.roupa,rdAt:G.rdAt,arm:G.arm,esc:G.esc};try{if(o.vis)G.vis=o.vis;const e=o.eq||{};G.roupa=e.roupa??-1;G.rdAt=e.rdAt??-1;G.arm=e.arm??-1;G.esc=e.esc??-1;pessoa(x,y,o.dir,o.fase,o.anda,'#c9805a','#c9805a',true,o.acao)}catch(err){}finally{Object.assign(G,g0)}
+  const n=o.n||'Jogador';ctx.font='bold 6px monospace';ctx.textAlign='center';const w=ctx.measureText(n).width+6;R(Math.round(x-w/2),Math.round(y)-46,w,9,'rgba(20,14,8,.7)');ctx.fillStyle=o.prov?'#ffb070':'#fff3c0';ctx.fillText(n,Math.round(x),Math.round(y)-39)}
+function mpListaFora(lista){if(!MP.on)return;for(const u in MP.outros){const o=MP.outros[u];if(!o.on||!o.visto||o.den)continue;lista.push([o.y,()=>mpDesJog(o,o.x,o.y)])}}
+function mpListaSala(l){if(!MP.on||!dentro)return;for(const u in MP.outros){const o=MP.outros[u];if(!o.on||!o.visto||o.den!==dentro.id||o.qx==null)continue;l.push([o.qy,()=>mpDesJog(o,o.qx,o.qy)])}}
+
+/* ---------- ligações com o jogo ---------- */
+{const s0=salvar;salvar=function(forcar){if(MP.on){mpSalvaPessoal(forcar);if(MP.host)mpSalvaMundo(forcar);return Promise.resolve('Progresso salvo na sala.')}return s0.apply(this,arguments)}}
+{const m0=mostraMenu;mostraMenu=function(){if(MP.on)mpSai();MP.lista=null;return m0.apply(this,arguments)}}
+{const f=chega;chega=function(){if(mpNaoHost()||(MP.on&&!MP.pronto))return;return f.apply(this,arguments)}}
+{const f=feliTick;feliTick=function(dt){if(mpNaoHost())return;return f.apply(this,arguments)}}
+{const f=pesqTick;pesqTick=function(dt){if(mpNaoHost())return;return f.apply(this,arguments)}}
+{const f=climaTick;climaTick=function(dt){if(mpNaoHost())return;return f.apply(this,arguments)}}
+/* moradores comem do baú compartilhado (o anfitrião cuida disso) */
+{const f=comemMoradores;comemMoradores=function(){if(!MP.on)return f.apply(this,arguments);if(!MP.host||!G.moradores.length)return;
+  const B={...MP.bau},pede={};let sem=0;for(const m of G.moradores){const k=Object.keys(COMIDA).filter(k=>(B[k]||0)>0).sort((a,b)=>COMIDA[a]-COMIDA[b])[0];if(k){B[k]--;pede[k]=(pede[k]||0)-1;m.fome=0}else{m.fome=1;sem++}}
+  (async()=>{if(Object.keys(pede).length){try{const r=await mpRpc('sala_bau_lote',{p_sala:MP.sala,p_delta:pede});MP.bau=r.bau||MP.bau;mpEnvia({k:'bau',b:MP.bau})}catch(e){}}
+   aviso(sem?`${sem} morador(es) ficaram sem comida hoje. Guardem alimentos no baú compartilhado do depósito.`:`Os moradores comeram ${G.moradores.length} alimento(s) do baú compartilhado.`)})()}}
+{const a=atualiza;atualiza=function(dt){if(MP.on&&jogando&&!CENA&&MP.pronto&&!MP.host&&G.relogio+dt/DIA>=.9995)G.relogio=Math.max(0,.9995-dt/DIA);if(MP.on&&jogando&&!CENA&&MP.pronto&&MP.host&&typeof PROV!=='undefined'&&PROV){const rl=G.relogio+dt/DIA;if(rl>=1){G.dias++;try{comemMoradores()}catch(e){}mpNovoDia()}G.relogio=rl%1}if(MP.on&&jogando&&!MP.pronto&&!CENA){mpTick(dt);return}const r=a.apply(this,arguments);if(MP.on)mpTick(dt);return r}}
+
+/* ---------- provações em grupo: vida do chefe compartilhada e escalada pelos presentes ---------- */
+const MP_PROV_HP=[1,1.6,2.2,3],MP_PROV_DN=[1,1.15,1.3,1.5];
+function mpNaProv(){if(!MP.on||typeof PROV==='undefined'||!PROV)return 1;let n=1;for(const u in MP.outros){const o=MP.outros[u];if(o.on&&o.provK===PROV.k)n++}return Math.min(4,n)}
+{const ps=provSala;provSala=function(i){const r=ps.apply(this,arguments);if(MP.on&&PROV&&PROV.boss){const n=mpNaProv(),B=PROV.boss;PROV.mpN=n;if(n>1){B.max=Math.round(B.max*MP_PROV_HP[n-1]);B.hp=B.max;provMsg(`Chefe reforçado para ${n} jogadores!`,2.4)}B._mpHp=B.hp}return r}}
+{const pd=provDano;provDano=function(dn,x,y){if(MP.on&&PROV&&PROV.mpN>1)dn=dn*MP_PROV_DN[PROV.mpN-1];return pd.call(this,dn,x,y)}}
+function mpProvTick(){if(!MP.on||typeof PROV==='undefined'||!PROV||!PROV.boss)return;const B=PROV.boss;if(B._mpHp==null){B._mpHp=B.hp;return}
+  if(B.hp<B._mpHp){const f=(B._mpHp-B.hp)/B.max;B._mpHp=B.hp;mpEnvia({k:'bh',t:PROV.k,f:+f.toFixed(4),m:B.morta?1:0})}}
+function mpProvRecebe(pl){if(typeof PROV==='undefined'||!PROV||PROV.k!==pl.t||!PROV.boss)return;const B=PROV.boss;if(B.morta||PROV.vitoria)return;
+  B.hp=Math.max(0,B.hp-pl.f*B.max);B._mpHp=B.hp;B.fl=.2;const o=MP.outros[pl.u];if(o)flutua((o.n||'Amigo')+' acertou!',B.x,B.y-70);
+  if(B.hp<=0||pl.m){B.hp=0;B._mpHp=0;B.morta=1;provVence()}}
+function mpListaProv(lst){if(!MP.on||!PROV)return;for(const u in MP.outros){const o=MP.outros[u];if(!o.on||o.provK!==PROV.k||o.provS!==PROV.s||o.px==null)continue;lst.push([o.py,()=>{ctx.globalAlpha=.85;mpDesJog(o,o.px,o.py);ctx.globalAlpha=1}])}}
+
+
+/* ---------- museu coletivo: relíquias de todos os jogadores da sala ---------- */
+function mpColUniao(){const a=colEst().it;if(!MP||!MP.on)return a;return[...new Set([...(G.musRel||[]),...a])]}
+function mpColMus(){const c=colEst();if(!MP||!MP.on)return c;return{...c,it:mpColUniao()}}
+function mpMusSincroniza(){if(!MP.on)return;const u=mpColUniao();if(u.length!==(G.musRel||[]).length)G.musRel=u}
+{const ca=colAchou;colAchou=function(c){const r=ca.apply(this,arguments);try{mpMusSincroniza()}catch(e){}return r}}
+$('#mmulti').onclick=()=>{audio();MP.status='';MP.lista=null;abre('mpsalas')};
+
 /* ===================== COLEÇÃO DE RELÍQUIAS (puzzles nas ilhas) ===================== */
 const SIMB=['☀','☾','★','✿','♆','▲'],SIMBN=['Sol','Lua','Estrela','Flor','Tridente','Montanha'];
 const CORES4=[['#e8462e','vermelha'],['#3d8fe0','azul'],['#58b93e','verde'],['#f0c419','amarela']],NOTAS4=[392,494,587,698];
@@ -5548,7 +5760,7 @@ ACOES.secok=id=>{const m=SECK[id];if(!m||!secPode(m))return;const e=secEst(id),p
 function exFixa(){if(!G||!G.obras)return;let mudou=0;
  for(const e of EXCL){if(exTem(e))continue;const I=ILHAS[e.ilha],d=OBRAS[e.k];let pos=null;
   busca:for(let r=0;r<=Math.max(I.rx,I.ry);r++)for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){if(Math.max(Math.abs(i),Math.abs(j))!==r)continue;const x=Math.round(I.cx-d.w/2)+i,y=Math.round(I.cy-d.h/2)+j;let err;try{err=valida(e.k,x,y)}catch(_){err='x'}if(!err){pos=[x,y];break busca}}
-  if(!pos)continue;const o={id:G.prox++,tipo:e.k,x:pos[0],y:pos[1],lvl:0,fixa:1};G.obras.push(o);reindexa();try{afastaRecursos(o)}catch(_){}mudou=1}
+  if(!pos)continue;const o={id:mpNovoId(),tipo:e.k,x:pos[0],y:pos[1],lvl:0,fixa:1};G.obras.push(o);reindexa();try{afastaRecursos(o)}catch(_){}mudou=1}
  if(mudou){reindexa();try{suja(true)}catch(_){}}}
 {const c0=comeca;comeca=function(){const r=c0.apply(this,arguments);try{exFixa()}catch(err){console.warn(err)}return r}}
 /* não podem ser removidas (podem ser movidas dentro da própria ilha) */
@@ -5714,7 +5926,7 @@ const museuOb=()=>G&&G.obras.find(o=>o.tipo==='museu');
 const musVis=lv=>2+lv;
 /* desenho de cada sala (uma por ilha); o estilo muda com o nível do museu */
 const MUS_CACHE={};
-function musSala(i,lv){const E=colEst(),L=COL.filter(c=>c.ilha===i),lib=i<0||G.era>=ILHAS[i].era,key=[i,lv,lib,L.map(c=>E.it.includes(c.k)?1:0).join('')].join('|');if(MUS_CACHE[key])return MUS_CACHE[key];
+function musSala(i,lv){const E=mpColMus(),L=COL.filter(c=>c.ilha===i),lib=i<0||G.era>=ILHAS[i].era,key=[i,lv,lib,L.map(c=>E.it.includes(c.k)?1:0).join('')].join('|');if(MUS_CACHE[key])return MUS_CACHE[key];
  const W=200,H=84,FY=58,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.imageSmoothingEnabled=false;
  const F=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)},hz=(x,y)=>{let q=Math.imul(x,374761393)+Math.imul(y+i*31,668265263)|0;q=Math.imul(q^q>>>13,1274126177);return((q^q>>>16)>>>0)/4294967296};
  const ac=['#3f8a2c','#2fa38a','#c8843a','#5aa0d8','#c84a2a'][i+1];
@@ -5753,7 +5965,7 @@ function musSala(i,lv){const E=colEst(),L=COL.filter(c=>c.ilha===i),lib=i<0||G.e
  if(lv>=3){for(const x of[4,...pontos.slice(1,-1),W-5]){F(x,FY+14,2,10,'#d9a92c');F(x-1,FY+13,4,2,'#f0c860')}const ps=[4,...pontos.slice(1,-1),W-5];for(let k=0;k<ps.length-1;k++){const a=ps[k]+1,b=ps[k+1]+1;for(let x=a;x<=b;x++){const t=(x-a)/(b-a);F(x,FY+15+Math.round(Math.sin(t*Math.PI)*3),1,2,'#a8202a')}}}
  if(!lib){g.fillStyle='#000000a8';g.fillRect(0,0,W,H);g.fillStyle='#fff3c0';g.font='bold 10px sans-serif';g.textAlign='center';g.fillText('Sala fechada',W/2,H/2)}
  const u=c.toDataURL();MUS_CACHE[key]=u;return u}
-JAN.museu=b=>{const E=colEst(),lv=Math.min(5,b.pl||0),p=MUSN[lv+1],tot=E.it.length;
+JAN.museu=b=>{const E=mpColMus(),lv=Math.min(5,b.pl||0),p=MUSN[lv+1],tot=E.it.length;
  let h=linha('mus'+lv,`${MUSN[lv].n} · nível ${lv+1}/6`,`${MUSN[lv].d}<br><b>${tot} de ${COL.length}</b> relíquias expostas.`+(G.era>=3?` Visitantes pagam <b>+${tot*musVis(lv)} moedas por dia</b>`:' Na Antiguidade, visitantes começam a pagar entrada.'));
  if(tot===COL.length)h+=`<p class="ctaviso"><b>Coleção completa! Todas as relíquias estão expostas.</b></p>`;
  if(p){if(G.era>=lv+1){const cu=custoObra(p.custo);h+='<h3>Melhoria disponível</h3>'+linha('mus'+(lv+1),p.n,`${p.d}<br>Salas mais bonitas e mais visitantes.<br>${custoTxt(cu)}`,bt('Melhorar','melhorarmus','','v',!pode(cu)))}else h+=`<p style="font-size:12px;opacity:.8">Próxima melhoria (${p.n}) na ${ERAS[lv+1].n}.</p>`}
@@ -5769,7 +5981,7 @@ ACOES.colvitr=()=>{const m=museuOb();if(m)return abre('enfeite',m);if(!colQtd())
 {const ca0=colAchou;colAchou=function(c){const a=colQtd(),r=ca0.apply(this,arguments);if(a===0&&colQtd()>0&&!museuOb())setTimeout(()=>aviso('Nova construção liberada: Museu das relíquias! Veja em Construir, na aba Monumentos.'),700);return r}}
 {const j0=JAN.colachou;JAN.colachou=function(k){const r=j0.call(this,k);const ins=x=>{r[1]=r[1].replace(/(<button)/,x+'$1')};if(colQtd()===1&&!museuOb())ins(`<div class="item" style="background:#e8f6dc">${img('mus0','')}<div class="info"><b>Nova construção liberada!</b><small>Museu das relíquias: o único lugar onde as relíquias ficam expostas. Construa em Construir, na aba Monumentos.</small></div></div>`);else if(museuOb())ins('<p style="font-size:13px">A relíquia foi levada para o museu.</p>');return r}}
 /* visitantes pagam entrada (só quando já existem moedas) */
-{const fd0=festDia;festDia=function(){fd0();const m=museuOb(),q=colQtd();if(!m||G.era<3||!q)return;const v=q*musVis(Math.min(5,m.pl||0));G.inv.moedas+=v;setTimeout(()=>aviso(`Visitantes no museu pagaram entrada: +${v} moedas.`),4000)}}
+{const fd0=festDia;festDia=function(){fd0();const m=museuOb(),q=MP&&MP.on?mpColUniao().length:colQtd();if(!m||G.era<3||!q)return;const v=q*musVis(Math.min(5,m.pl||0));G.inv.moedas+=v;setTimeout(()=>aviso(`Visitantes no museu pagaram entrada: +${v} moedas.`),4000)}}
 /* saves antigos: a vitrine é desmontada e devolve o material */
 {const nz0=normaliza;normaliza=function(g){const r=nz0(g);const vs=(g.obras||[]).filter(o=>o.tipo==='vitrine');if(vs.length){g.obras=g.obras.filter(o=>o.tipo!=='vitrine');g.inv.madeira=(g.inv.madeira||0)+10*vs.length;g.inv.pedra=(g.inv.pedra||0)+4*vs.length;setTimeout(()=>aviso('A vitrine foi desmontada e o material devolvido. Agora as relíquias ficam no Museu das relíquias.'),3000)}return r}}
 /* ícones dos talismãs renomeados */
@@ -5799,13 +6011,13 @@ JAN.criar=function(){const esc=v=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&am
  const sw=(k,lista,ord)=>(ord||lista.map((_,i)=>i)).map(i=>`<button class="btn" data-a="crset" data-v="${k}:${i}" aria-pressed="${CR[k]===i}" style="width:40px;height:40px;min-height:40px;padding:0;background:${lista[i]};${CR[k]===i?'outline:4px solid #f0b429;outline-offset:2px':''}" aria-label="Opção ${i+1}"></button>`).join('');
  const campo=(id,lb,v,ml,ph)=>`<label class="campo">${lb} <input id="${id}" maxlength="${ml}" value="${esc(v)}" ${ph?`placeholder="${ph}"`:''} style="font:inherit;font-weight:800;border:2px solid #c9a56a;border-radius:8px;padding:6px;max-width:170px"></label>`;
  setTimeout(()=>{if(!crLoop)crPrev()},0);
- const ed=!!CR.edit;return[ed?'Mudar visual':'Nova ilha',`<p>${ed?'Troque o visual quando quiser. Nada é perdido: casa, itens e progresso continuam iguais.':'Personalize seu personagem antes de começar. Cada escolha aparece no boneco.'}</p>
+ const ed=!!CR.edit,emp=!!CR.mp;return[ed?'Mudar visual':emp?'Seu personagem':'Nova ilha',`<p>${ed?'Troque o visual quando quiser. Nada é perdido: casa, itens e progresso continuam iguais.':'Personalize seu personagem antes de começar. Cada escolha aparece no boneco.'}</p>
  <div style="position:sticky;top:-2px;z-index:3;background:#f6ecd2;padding:4px 0 2px;margin:0 -4px;box-shadow:0 6px 8px -6px #0004"><canvas id="crprev" width="420" height="216" aria-label="Prévia do personagem" style="width:100%;max-width:400px;height:min(232px,30vh);display:block;margin:0 auto;image-rendering:pixelated;border-radius:12px;border:3px solid #c9a56a;background:#e0cb94"></canvas>
  <p style="text-align:center;font-size:12px;margin:0 0 6px">À esquerda, o boneco andando; à direita, as quatro vistas do boneco.</p></div>${bt('Sortear visual','crsorte','','s')}
- ${campo('cr_nome','Seu nome',CR.nome,20,'Opcional')}${ed?'':campo('cr_ilha','Nome da ilha',CR.ilha,24)}
+ ${campo('cr_nome','Seu nome',CR.nome,20,'Opcional')}${ed||emp?'':campo('cr_ilha','Nome da ilha',CR.ilha,24)}
  <h3>Penteado</h3><div class="abas">${PENT.map((n,i)=>`<button class="btn" data-a="crset" data-v="est:${i}" aria-pressed="${CR.est===i}">${n}</button>`).join('')}</div>
  <h3>Cor do cabelo</h3><div style="display:flex;gap:9px;flex-wrap:wrap">${sw('cab',CAB_J,[3,0,1,4,2,5,6,7,8])}</div>
- <h3>Tom de pele</h3><div style="display:flex;gap:9px;flex-wrap:wrap">${sw('pele',PELES_J,[4,0,1,2,5,3,6])}</div>`+(ed?bt('Salvar visual','visok','','v')+bt('Cancelar','viscancela','','s'):bt('Começar aventura','criarok','','v'))]};
+ <h3>Tom de pele</h3><div style="display:flex;gap:9px;flex-wrap:wrap">${sw('pele',PELES_J,[4,0,1,2,5,3,6])}</div>`+(ed?bt('Salvar visual','visok','','v')+bt('Cancelar','viscancela','','s'):(emp?bt('Entrar na ilha','mpcriaok','','v'):bt('Começar aventura','criarok','','v')))]};
 ACOES.visual=()=>{const v=G.vis||{};CR={pele:v.pele|0,cab:v.cab|0,est:v.est|0,nome:v.nome||'',ilha:G.nome||'',edit:1};abre('criar')};
 ACOES.viscancela=()=>{CR.edit=0;abre('config')};
 ACOES.visok=()=>{const n=document.getElementById('cr_nome');if(n)CR.nome=n.value;G.vis=Object.assign(G.vis||{},{pele:CR.pele|0,cab:CR.cab|0,est:CR.est|0,nome:String(CR.nome||'').trim().slice(0,20)});CR.edit=0;salvar(true);fecha();aviso('Visual atualizado!')};
