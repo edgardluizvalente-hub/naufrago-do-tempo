@@ -1066,7 +1066,7 @@ $('#barra').innerHTML=`<button data-j="menu">${img('config','')}Menu</button>`;
 $('#barra').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;audio();if(obra)cancelaObra();abre(b.dataset.j)});
 let hudAnt='';
 function atualizaHud(){if(!jogando)return;const c=(k,v,t,cheio)=>`<span class="chip${cheio?' cheio':''}" title="${t}" aria-label="${t}: ${v}">${img(k)}${v}</span>`;const food=Object.keys(CULT).reduce((s,k)=>s+G.inv[k],0)+G.inv.frutas+G.inv.cogumelo+G.inv.carne;
-const h=`<div class="linha">${G.era>=3?c('moedas',G.inv.moedas,'Moedas'):''}${['madeira','pedra','areia'].map(k=>c(k,G.inv[k],RES[k].n,G.inv[k]>=limite())).join('')}${c('alimentos',food,'Alimentos e frutas')}</div><div class="linha"><span class="chip">Nível ${G.nivel}<span id="xpbar"><div id="xpfill" style="width:${G.xp/xpNec(G.nivel)*100}%"></div></span>${G.xp}/${xpNec(G.nivel)}</span>${c('pop',G.moradores.length+'/'+capacidade(),'População')}<span class="chip">${ERAS[G.era].n}</span><span class="chip">Dia ${G.dias} · ${EST[estacao()]}${festHoje()?' · '+festHoje().n:''} · ${CLIMAS[G.clima||'sol']} · ${hora()}</span>${frioChip()}</div><div class="linha">${bar('coracao',G.sv.vida,CB('#e5483c','#d55e00'),'Vida')}${bar('comida',G.sv.fome,CB('#e8a030','#f0e442'),'Fome')}${bar('raio',G.sv.en,CB('#ffd23c','#56b4e9'),'Energia')}</div>`;if(h!==hudAnt){hudAnt=h;$('#hud').innerHTML=h}
+const h=`<div class="linha">${G.era>=3?c('moedas',G.inv.moedas,'Moedas'):''}${['madeira','pedra','areia'].map(k=>c(k,G.inv[k],RES[k].n,G.inv[k]>=limite())).join('')}${c('alimentos',food,'Alimentos e frutas')}</div><div class="linha"><span class="chip"><span class="nvt">Nível </span>${G.nivel}<span id="xpbar"><div id="xpfill" style="width:${G.xp/xpNec(G.nivel)*100}%"></div></span><span class="xpn">${G.xp}/${xpNec(G.nivel)}</span></span>${c('pop',G.moradores.length+'/'+capacidade(),'População')}<span class="chip">${ERAS[G.era].n}</span><span class="chip">Dia ${G.dias} · ${EST[estacao()]}${festHoje()?' · '+festHoje().n:''}<span class="dxc"> · ${CLIMAS[G.clima||'sol']}</span> · ${hora()}</span>${frioChip()}</div><div class="linha">${bar('coracao',G.sv.vida,CB('#e5483c','#d55e00'),'Vida')}${bar('comida',G.sv.fome,CB('#e8a030','#f0e442'),'Fome')}${bar('raio',G.sv.en,CB('#ffd23c','#56b4e9'),'Energia')}</div>`;if(h!==hudAnt){hudAnt=h;$('#hud').innerHTML=h}
 const bm=$('#barra [data-j=menu]'),p=bm.querySelector('.ponto'),tem=temResgate()||!!G.pedido||!!(REQ[G.era]&&REQ[G.era].every(q=>q[1]()>=q[2]));if(tem&&!p)bm.insertAdjacentHTML('beforeend','<i class="ponto"></i>');if(!tem&&p)p.remove()}
 
 /* ---------- entrada ---------- */
@@ -1496,7 +1496,7 @@ trofeu:mkH(16,16,(r,el)=>{r(6,14,20,14,OUT);r(7,15,18,12,'#8a5a2c');r(7,15,18,2,
 for(const k in MVH){S['mv_'+k]=MVH[k];IC['mv_'+k]=MVH[k]}for(const k in URLS)delete URLS[k];
 const TUT=[{t:'Use o joystick para andar pela ilha.',ok:()=>Math.hypot(G.p.x-TUT0.x,G.p.y-TUT0.y)>48},{t:'Chegue perto de uma árvore e toque em Cortar madeira.',ok:()=>(G.st.c_madeira||0)>=3},{t:'Agora quebre uma rocha para pegar pedra.',ok:()=>(G.st.c_pedra||0)>=2},{t:'Abra o Menu, vá em Construir e faça uma Fogueira para cozinhar.',ok:()=>(G.st.b_fogueira||0)>=1||G.obras.some(o=>o.tipo==='fogueira'),menu:1},{t:'Junte 10 madeira, 8 pedra e 4 fibra. Depois abra o Menu → Construir → Estruturas e construa a Ferraria (Bancada de pedra).',ok:()=>G.obras.some(o=>o.tipo==='ferraria')||!!G.ferr.machado,menu:1},{t:'Toque na Ferraria e fabrique um Machado. É nela que você faz ferramentas, armas, armaduras e escudos.',ok:()=>!!G.ferr.machado},{t:'Construa uma Cabana para receber moradores.',ok:()=>G.obras.some(o=>o.tipo==='casa'),menu:1},{t:'Pronto! Veja suas metas em Missões e Evolução. Bom jogo!',ok:()=>TUTT>6,menu:1}];
 let TUT0={x:0,y:0},TUTT=0,tutAnt=-1;
-function tutUI(){const el=$('#tut'),i=G&&jogando?G.tut:99;if(i>=TUT.length||dentro||aberta){el.hidden=true;$('#barra').classList.remove('pulsa');return}el.hidden=false;if(i!==tutAnt){tutAnt=i;$('#tutp').textContent=`Passo ${i+1} de ${TUT.length}`;$('#tutt').textContent=TUT[i].t;TUT0={x:G.p.x,y:G.p.y};TUTT=0;el.classList.remove('novo');void el.offsetWidth;el.classList.add('novo')}$('#barra').classList.toggle('pulsa',!!TUT[i].menu&&i<TUT.length-1)}
+function tutUI(){const el=$('#tut'),i=G&&jogando?G.tut:99;if(i>=TUT.length||dentro||aberta){el.hidden=true;$('#barra').classList.remove('pulsa');return}el.hidden=false;if(i!==tutAnt){tutAnt=i;$('#tutp').textContent=`Passo ${i+1} de ${TUT.length}`;$('#tutt').textContent=TUT[i].t;TUT0={x:G.p.x,y:G.p.y};TUTT=0;el.classList.remove('novo');void el.offsetWidth;el.classList.add('novo');el.classList.remove('mini');clearTimeout(window._tutM);window._tutM=setTimeout(()=>el.classList.add('mini'),8000)}$('#barra').classList.toggle('pulsa',!!TUT[i].menu&&i<TUT.length-1)}
 function tutTick(dt){if(!jogando||!G||G.tut>=TUT.length)return;TUTT+=dt;if(TUT[G.tut].ok()){G.tut++;if(G.tut<TUT.length){som('moeda')}suja()}tutUI()}
 $('#tutx').onclick=()=>{G.tut=99;tutUI();suja(true)};
 const temK=k=>k==='frutas'?G.inv.frutas+FRUTAS.reduce((s,f)=>s+G.inv[f],0):G.inv[k];
@@ -6839,5 +6839,37 @@ const st=document.createElement('style');st.textContent=`
 `;document.head.appendChild(st);
 })();
 
+</script>
+
+<style id="visual3">
+/* celular em pé: nível e dia na mesma faixa, tutorial menor, barra de baixo menor */
+@media (orientation:portrait){
+ #hud .linha:nth-child(2){flex-wrap:nowrap!important;gap:6px!important;padding-right:40px}
+ #hud .linha:nth-child(2) .chip{flex:none}
+ #hud .chip.v2n #xpbar{width:40px!important;flex:none}
+ #hud .chip .dxc{display:none}
+ #hud .chip .nvt{display:none}
+ #tut{width:min(360px,90%)!important;padding:5px 8px 5px 12px!important;gap:8px!important}
+ #tut p{font-size:12.5px!important}
+ #tut small{font-size:10px!important}
+ #tut .btn{min-height:28px!important;padding:2px 8px!important;font-size:11px!important}
+ #barra{grid-template-columns:repeat(2,100px)!important;gap:8px!important}
+ #barra button{min-height:38px!important;font-size:13px!important;gap:6px!important}
+ #barra button img{width:28px!important;height:28px!important}
+}
+@media (orientation:portrait) and (max-width:399px){
+ #hud .chip .xpn{display:none}
+ #hud .linha.v2s .chip>span{width:56px!important}
+ #hud .linha.v2s{gap:4px!important}
+}
+#hud .chip>span.nvt,#hud .chip>span.xpn,#hud .chip>span.dxc{width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+#tut{cursor:pointer}
+#tut.mini{width:auto!important;padding:3px 6px 3px 10px!important}
+#tut.mini #tutt{display:none}
+#tut.mini small::after{content:" · toque para ver";text-transform:none;letter-spacing:0;font-weight:700;color:#6b4a2a}
+</style>
+<script>
+setInterval(()=>{const t=document.getElementById('tut'),h=document.getElementById('hud');if(!t||t.hidden||!h)return;if(matchMedia('(orientation:portrait)').matches){const b=h.getBoundingClientRect().bottom;t.style.setProperty('top',Math.round(b+6)+'px','important')}else t.style.removeProperty('top')},400);
+document.getElementById('tut').addEventListener('click',e=>{if(e.target.closest('#tutx'))return;const t=e.currentTarget;t.classList.toggle('mini');clearTimeout(window._tutM);if(!t.classList.contains('mini'))window._tutM=setTimeout(()=>t.classList.add('mini'),8000)});
 </script>
 </body></html>
