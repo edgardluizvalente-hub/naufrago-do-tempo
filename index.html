@@ -7304,4 +7304,26 @@ window.MAPA_DEBUG={abreMapa,MV:()=>MV,zoomEm:(a,b,c)=>zoomEm(a,b,c)};
 })();
 
 </script>
-</body></html>
+<script>/* Tela de TESTE do Pix. Só entra na cópia sem login (build_pixteste.py). Remover antes de vender de verdade. */
+(function(){
+const URL_FN='https://rfbmkgtetilzvxppswic.supabase.co/functions/v1/criar-pix';
+const ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJmYm1rZ3RldGlsenZ4cHBzd2ljIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NjczNjAsImV4cCI6MjExMjI0MzM2MH0.T40bPeCXRHNNZjiDNCRLz-x6unxDZ8Gq-Vjl_Syfdq8';
+JAN.pixteste=()=>['Teste de Pix',`<div style="font:600 14px Nunito,system-ui,sans-serif;line-height:1.4">
+<p>Skin de teste: <b>R$ 1,00</b>. Gera um Pix de verdade no Mercado Pago (modo de teste da aplicação).</p>
+<input id="pxEmail" type="email" placeholder="Seu e-mail" style="width:100%;box-sizing:border-box;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #888;font:inherit">
+<button id="pxGera" style="width:100%;padding:12px;border-radius:10px;border:0;background:#2e8b57;color:#fff;font:700 15px Nunito,system-ui,sans-serif">Gerar Pix de R$ 1,00</button>
+<div id="pxRes" style="margin-top:10px;text-align:center"></div></div>`];
+function liga(){const b=document.getElementById('pxGera');if(!b||b._ok)return;b._ok=1;b.onclick=async()=>{
+ const res=document.getElementById('pxRes'),email=document.getElementById('pxEmail').value.trim();
+ if(!email.includes('@')){res.textContent='Digite um e-mail válido.';return}
+ b.disabled=true;res.textContent='Gerando...';
+ try{const r=await fetch(URL_FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:ANON,Authorization:'Bearer '+ANON},body:JSON.stringify({skin:'teste_r1',jogador:'teste-'+Math.random().toString(36).slice(2,8),email})});
+  const d=await r.json();if(!r.ok||!d.qr_code){res.textContent='Erro: '+(d.erro||r.status)+(d.detalhe?' '+JSON.stringify(d.detalhe).slice(0,200):'');b.disabled=false;return}
+  res.innerHTML=`<img alt="QR Code" style="width:200px;height:200px;image-rendering:auto" src="data:image/png;base64,${d.qr_code_base64}"><br><textarea readonly id="pxCod" style="width:100%;height:70px;font-size:11px">${d.qr_code}</textarea><br><button id="pxCopia" style="padding:8px 14px">Copiar código</button><p style="font-size:12px">Pedido ${d.order_id}</p>`;
+  document.getElementById('pxCopia').onclick=()=>{const t=document.getElementById('pxCod');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}};
+ }catch(e){res.textContent='Falha de rede.';b.disabled=false}}}
+new MutationObserver(liga).observe(document.body,{childList:true,subtree:true});
+const f=document.createElement('button');f.textContent='Testar Pix';f.style.cssText='position:fixed;left:8px;top:8px;z-index:25;padding:6px 10px;border-radius:8px;border:0;background:#2e8b57;color:#fff;font:700 12px Nunito,system-ui,sans-serif';
+f.onclick=()=>abre('pixteste');document.body.appendChild(f);
+})();
+</script></body></html>
