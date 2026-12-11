@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>Náufrago do Tempo</title>
+<title>Náufrago do Tempo</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2a1a10"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Náufrago"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <meta name="description" content="Náufrago do Tempo: construa uma civilização e encontre o caminho de volta.">
 <meta property="og:title" content="Náufrago do Tempo">
 <meta property="og:description" content="Construa uma civilização. Encontre o caminho de volta.">
@@ -7455,4 +7455,4 @@ JAN.minhasskins=()=>{if(!SK.carregou&&!skBaixando&&typeof SBS!=='undefined'&&SBS
 const mn=JAN.menu;JAN.menu=function(){const r=mn.apply(this,arguments);const ic=SKURL.espada_solar;const i=r[1].lastIndexOf('</div>');if(i>=0)r[1]=r[1].slice(0,i)+`<button class="mbtn" data-a="ir" data-v="minhasskins"><img class="" src="${SKURL.arco_elfico}" style="image-rendering:pixelated" alt="">Skins</button>`+r[1].slice(i);return[r[0],r[1]+`<button class="skbanner" data-a="ir" data-v="lojaskins"><img src="${ic}" alt=""><span>Loja de skins<small>Armas, ferramentas e casas</small></span></button>`]};
 window.SKINS_LOJA={SKD,SK,baixaSkins,_px:v=>{PX=v}};
 })();
-</script></body></html>
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}</script></body></html>
