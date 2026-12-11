@@ -1548,7 +1548,39 @@ tela.addEventListener('pointermove',e=>{if(LP&&!LP.feito&&e.pointerId===LP.pid&&
 for(const ev of['pointerup','pointercancel'])tela.addEventListener(ev,e=>{if(!LP||e.pointerId!==LP.pid)return;if(LP.feito){LP=null;return}const{x,y}=LP;lpCancel();if(ev==='pointercancel')return;LPpass=true;try{tela.dispatchEvent(new PointerEvent('pointerdown',{clientX:x,clientY:y,bubbles:true,pointerId:9999,pointerType:'mouse'}))}finally{LPpass=false}});
 S.farol=mkH(32,64,(r,el)=>{el(32,124,28,4,'#0003');r(6,104,52,22,OUT);for(let y=106;y<124;y+=6)for(let x=8+((y/6|0)%2)*6;x<56;x+=12){r(x,y,11,5,'#9aa0a6');r(x,y,11,1,'#c3cad0')}for(let i=0;i<70;i++){const y=104-i,h=Math.round(14-i*.08);r(32-h-2,y,h*2+4,1,OUT);r(32-h,y,h*2,1,((i/10|0)%2)?'#e8462e':'#f4f4f4');r(32-h,y,3,1,'#fff6');r(32+h-4,y,4,1,'#0002')}r(12,30,40,6,OUT);r(14,31,36,4,'#4a4f5b');for(let x=15;x<50;x+=5)r(x,24,2,7,'#4a4f5b');r(18,14,28,16,OUT);r(20,16,24,12,'#ffe08a');r(26,16,2,12,'#4a4f5b');r(36,16,2,12,'#4a4f5b');r(22,18,4,8,'#fff6c8');for(let y=0;y<12;y++){const h=Math.round(15-y*1.1);r(32-h-1,2+y,h*2+2,1,OUT);r(32-h,2+y,h*2,1,'#c9302a')}r(30,0,4,4,OUT);r(26,90,12,14,OUT);r(27,91,10,13,'#6e3b1c')});
 S.estatua=mkH(32,48,(r,el)=>{el(32,92,28,4,'#0003');for(const[y,w,c]of[[80,56,'#8d949c'],[72,46,'#a9b0b7'],[64,38,'#c3cad0']]){r(32-w/2-2,y-2,w+4,12,OUT);r(32-w/2,y,w,8,c);r(32-w/2,y,w,2,tom(c,.3))}r(24,66,16,5,'#f0b429');const B='#a8742a',Bc='#d8a050';r(22,24,20,42,OUT);r(24,26,16,40,B);r(25,26,4,40,Bc);r(18,30,6,22,OUT);r(19,31,4,20,B);r(40,10,6,26,OUT);r(41,11,4,24,B);r(38,2,10,10,OUT);r(40,4,6,6,'#ffd23c');r(41,5,3,3,'#fff6b0');Oe(el,32,16,7,8,B);el(30,13,3,3,Bc);r(26,44,12,4,'#8a5a18');for(const x of[25,33])r(x,60,6,6,'#8a5a18')});
-S.torre=mkH(32,72,(r,el)=>{el(32,140,28,4,'#0003');r(8,40,48,102,OUT);r(10,42,44,98,'#b5603a');for(let y=44;y<138;y+=5)for(let x=10+((y/5|0)%2)*5;x<54;x+=10){r(x,y,9,1,'#9a4e2e');r(x,y-4,1,4,'#9a4e2e')}r(10,42,4,98,'#d98558');r(48,42,6,98,'#8a3e20');Oe(el,32,62,13,13,'#fbeecb');el(32,62,10,10,'#fffaf0');for(let a=0;a<12;a++)r(32+Math.cos(a*.52)*9-1,62+Math.sin(a*.52)*9-1,2,2,'#2d1a0e');r(31,54,2,9,'#2d1a0e');r(31,61,7,2,'#2d1a0e');r(6,36,52,6,OUT);r(8,37,48,4,'#8d949c');for(let y=0;y<34;y++){const h=Math.round(26-y*.75);r(32-h-1,2+y,h*2+2,1,OUT);r(32-h,2+y,h*2,1,y%6===5?'#1c5e6b':'#2b7f8e')}r(28,18,8,10,'#2d1a0e');Oe(el,32,25,3,3,'#f0b429');r(31,0,2,4,'#f0b429');janelaH(r,20,96,8,10,'#fbeecb');janelaH(r,36,96,8,10,'#fbeecb');portaH(r,26,120,12,20,'#5a3418')});
+S.torre=mkH(32,72,(r,el)=>{const PD='#d9d1bf',PM='#bfb6a2',PE='#958c78',TJ='#b5603a',TJE='#8a3e20',TJC='#d98558',OU='#f0b429',OUE='#b37a12',CB='#3f9a8c',CBE='#2a6f66',CBC='#6cc4b2';
+el(32,141,30,3,'#0004');
+/* base de pedra com degraus */
+r(3,126,58,16,OUT);r(4,127,56,14,PM);r(4,127,56,2,PD);for(let y=131;y<141;y+=5)for(let x=4+((y/5|0)%2)*6;x<60;x+=12){r(x,y,Math.min(11,60-x),1,PE);r(x,y-4,1,4,PE)}r(54,127,6,14,PE);
+r(20,136,24,6,OUT);r(21,137,22,5,PD);r(17,139,30,3,OUT);r(18,139,28,3,PM);r(18,139,28,1,PD);
+/* corpo de tijolo */
+r(8,84,48,44,OUT);r(10,85,44,42,TJ);for(let y=87;y<126;y+=4)for(let x=10+((y/4|0)%2)*4;x<54;x+=8){r(x,y,Math.min(7,54-x),1,TJE);r(x,y-3,1,3,TJE)}r(10,85,3,42,TJC);r(49,85,5,42,TJE);
+for(let y=86;y<126;y+=8){const w=(y/8|0)%2?6:4;r(10,y,w,7,PD);r(10,y+6,w,1,PE);r(54-w,y,w,7,PM);r(54-w,y+6,w,1,PE)}
+/* janelas em arco com luz */
+for(const x of[18,38]){r(x-2,92,12,18,OUT);el(x+4,93,6,4,OUT);r(x,94,8,15,'#ffd98a');el(x+4,94,4,3,'#ffd98a');r(x,101,8,8,'#f0b04a');r(x+3,92,2,17,'#5a3418');r(x,100,8,2,'#5a3418');r(x-3,110,14,3,PD);r(x-3,112,14,1,PE)}
+/* porta com arco de pedra */
+el(32,112,10,6,OUT);r(22,112,20,16,OUT);el(32,112,8,5,PD);r(24,112,16,15,PD);el(32,113,6,4,'#5a3418');r(26,113,12,14,'#5a3418');for(let i=28;i<38;i+=3)r(i,111,1,16,'#43260f');r(26,118,12,1,'#43260f');r(34,119,2,2,OU);r(30,107,4,3,OU);
+/* faixa de pedra */
+r(5,80,54,6,OUT);r(6,81,52,4,PD);r(6,84,52,1,PE);for(let x=8;x<58;x+=6)r(x,85,3,2,PE);
+/* bloco do relógio */
+r(7,46,50,35,OUT);r(8,47,48,33,PM);r(8,47,48,2,PD);r(8,47,3,33,PD);r(52,47,4,33,PE);
+for(const [x,y] of[[11,50],[47,50],[11,72],[47,72]]){r(x,y,6,6,PE);r(x+1,y+1,4,4,PD)}
+el(32,63,17,17,OUT);el(32,63,16,16,OUE);el(32,63,15,15,OU);el(32,63,12,12,OUT);el(32,63,11,11,'#fff7e0');el(33,64,9,9,'#f3e6c4');
+for(let a=0;a<12;a++){const c=Math.cos(a*Math.PI/6),s=Math.sin(a*Math.PI/6),g=a%3===0;r(32+c*9-(g?1:.5),63+s*9-(g?1:.5),g?2:1,g?3:1,'#2d1a0e')}
+r(31,55,2,9,'#2d1a0e');r(32,62,7,2,'#2d1a0e');r(31,55,1,3,'#7a1c12');el(32,63,2,2,OU);
+/* cornija */
+r(4,41,56,6,OUT);r(5,42,54,3,'#a39b88');r(5,42,54,1,PD);for(let x=7;x<58;x+=5)r(x,45,2,2,PE);
+/* campanário com sino */
+r(11,22,42,20,OUT);r(12,23,40,18,PD);r(12,23,40,2,'#ece6d6');r(48,23,4,18,PM);
+el(32,28,11,6,OUT);r(21,28,22,14,OUT);el(32,28,10,5,'#2d1a0e');r(22,28,20,13,'#2d1a0e');
+r(31,25,2,4,'#6b4a1e');el(32,33,6,5,OUE);r(26,33,12,5,OUE);el(32,32,5,4,OU);r(27,33,10,4,OU);r(25,37,14,2,OUE);r(28,31,2,5,'#ffe9a6');el(32,40,2,1,OUE);
+r(14,25,4,16,PD);r(46,25,4,16,PM);r(11,40,42,3,OUT);r(12,40,40,2,PE);
+/* telhado de cobre */
+for(let y=0;y<20;y++){const h=Math.round(3+y*1.15);r(32-h-1,3+y,h*2+2,1,OUT);r(32-h,3+y,h*2,1,CB);r(32-h,3+y,Math.max(1,h*.6|0),1,CBC);r(32+h-(h*.5|0),3+y,h*.5|0,1,CBE);if(y%5===4)r(32-h,3+y,h*2,1,CBE)}
+r(7,22,50,2,OUT);r(8,22,48,1,CBE);
+/* pináculo e bandeirola */
+r(31,0,2,6,OUT);r(31,0,1,6,OU);el(32,4,2,2,OU);r(33,0,7,4,'#c0392b');r(33,3,5,1,'#8e2a1f');r(33,0,7,1,'#e0574a');
+});
 Object.assign(OBRAS,{farol:{n:'Farol',cat:'Monumentos',w:2,h:2,niv:1,custo:{pedra:120,madeira:80,ferro:20,moedas:600},xp:200,max:1,d:'Monumento da Antiguidade. Ilumina a costa à noite.'},estatua:{n:'Estátua do Fundador',cat:'Monumentos',w:2,h:2,niv:1,custo:{pedra:200,bronze:40,moedas:1500},xp:400,max:1,d:'Monumento medieval em homenagem a quem fundou a ilha.'},torre:{n:'Torre do Relógio',cat:'Monumentos',w:2,h:2,niv:1,custo:{pedra:250,madeira:150,ferro:80,moedas:3000},xp:800,max:1,d:'O grande monumento da Era Industrial.'}});
 Object.assign(OB_ERA,{farol:3,estatua:4,torre:5});
 const MONUS=['farol','estatua','torre'],nMonu=()=>MONUS.filter(k=>G.obras.some(o=>o.tipo===k)).length;
