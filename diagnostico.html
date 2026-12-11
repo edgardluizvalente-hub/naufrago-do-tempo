@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Diagnóstico · Náufrago do Tempo</title>
+<style>
+body{margin:0;font:16px/1.4 system-ui,sans-serif;background:#1e140c;color:#fff6dc;padding:14px}
+h1{font-size:20px;margin:4px 0 10px}
+.l{padding:9px 11px;border-radius:10px;margin:6px 0;background:#2d1a0e;border:2px solid #5a3418;word-break:break-word}
+.ok{border-color:#3f9a2e}.ruim{border-color:#c0442e}.aviso{border-color:#e0a040}
+small{display:block;opacity:.8;font-size:13px;margin-top:3px}
+button{margin-top:10px;padding:10px 14px;border-radius:10px;border:2px solid #2d1a0e;background:#ffe14d;font:700 15px system-ui}
+</style>
+</head>
+<body>
+<h1>Diagnóstico de instalação</h1>
+<div id="lista"></div>
+<button onclick="location.reload()">Testar de novo</button>
+<script>
+const L=document.getElementById('lista');
+function linha(t,cls,det){const d=document.createElement('div');d.className='l '+(cls||'');d.innerHTML=t+(det?'<small>'+det+'</small>':'');L.appendChild(d);return d}
+const ok=(t,d)=>linha('✅ '+t,'ok',d), ruim=(t,d)=>linha('❌ '+t,'ruim',d), aviso=(t,d)=>linha('⚠️ '+t,'aviso',d);
+
+let instalavel=false;
+window.addEventListener('beforeinstallprompt',e=>{instalavel=true;e.preventDefault();ok('O Chrome liberou a instalação','Evento beforeinstallprompt disparou.')});
+
+(async()=>{
+ linha('Navegador: '+navigator.userAgent.slice(0,140));
+ (window.isSecureContext?ok:ruim)('Conexão segura (https)', String(location.href));
+ (matchMedia('(display-mode: standalone)').matches?ok:aviso)('Modo app (standalone)','Se aparecer ⚠️, o site está aberto no navegador, o que é normal antes de instalar.');
+ if('serviceWorker' in navigator){
+  const reg=await navigator.serviceWorker.getRegistration();
+  (reg?ok:ruim)('Service worker registrado', reg?('Escopo: '+reg.scope):'Nenhum service worker encontrado.');
+  (navigator.serviceWorker.controller?ok:aviso)('Service worker controla esta página', navigator.serviceWorker.controller?'Sim.':'Não. Recarregue a página uma vez depois que ele for instalado.');
+  if(!reg){try{await navigator.serviceWorker.register('sw.js');ok('Tentei registrar o service worker agora','Recarregue a página para ver se ele assume.')}catch(e){ruim('Falha ao registrar o service worker',String(e))}}
+ } else ruim('Este navegador não tem service worker');
+
+ let m=null;
+ const le=document.querySelector('link[rel=manifest]');
+ try{const r=await fetch(le?le.href:'manifest.json',{cache:'no-store'});m=await r.json();ok('Manifesto carregado',r.status+' · '+(m.name||'sem nome'))}catch(e){ruim('Manifesto não carregou',String(e))}
+ if(m){
+  (m.start_url?ok:ruim)('Endereço inicial (start_url)',m.start_url||'faltando');
+  (m.display==='standalone'||m.display==='fullscreen'?ok:ruim)('Modo de exibição',m.display||'faltando');
+  const ic=m.icons||[];const tem192=ic.some(i=>/192/.test(i.sizes||'')), tem512=ic.some(i=>/512/.test(i.sizes||''));
+  (tem192&&tem512?ok:ruim)('Ícones 192 e 512 declarados',ic.map(i=>i.sizes).join(', '));
+  for(const i of ic){try{const r=await fetch(new URL(i.src,location.href),{cache:'no-store'});const b=await r.blob();(r.ok&&b.type.startsWith('image/')?ok:ruim)('Ícone '+i.src,r.status+' · '+b.type+' · '+b.size+' bytes')}catch(e){ruim('Ícone '+i.src+' não carregou',String(e))}}
+ }
+ const sw=await fetch('sw.js',{cache:'no-store'}).then(r=>r.status).catch(()=>0);
+ (sw===200?ok:ruim)('Arquivo sw.js acessível','status '+sw);
+
+ setTimeout(()=>{if(!instalavel)aviso('O Chrome ainda não liberou a instalação','Abra o menu ⋮ e veja se aparece "Instalar app". Se não aparecer, mande este print.')},4000);
+})();
+</script>
+</body>
+</html>
