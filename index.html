@@ -936,7 +936,7 @@ guia(){const T_={'Começo':[['pop','Andar e interagir','Use o joystick para anda
 'Fazenda':[['s_trigo','Hortas','Prepare a terra, plante sementes e colha. Regar corta o tempo pela metade.'],['ovos','Criação','No galinheiro, curral e estábulo: adquira animais, alimente e colete ovos, leite e lã.'],['abobora','Estações','Verão acelera as plantas; inverno deixa mais lentas. Chuva rega tudo sozinha.']],
 'Moradores':[['casaico','Casas','Cada casa abriga moradores. Melhore as casas para caber mais gente.'],['pop','Tarefas','Dê tarefas em Moradores: lenhador, minerador, coletor, agricultor ou caçador.'],['mv_cama','Conforto','Móveis dão conforto, e casas confortáveis rendem moedas.'],['mv_vaso','Felicidade','Felizes, trabalham mais rápido e rendem mais. Precisam de comida no estoque (1 por dia cada), móveis e decoração perto de casa.']],
 'Viagens':[['viagem','Cais','Construa um cais na beira da água e toque nele para viajar.'],['mapa','Ilhas','Cada ilha abre numa era e tem recursos próprios. Volte pelo barco ancorado na praia.'],['atum','Alto mar','No cais, escolha Alto mar para pescar atum, polvo, peixe-espada e o lendário peixe-dourado.'],['mapa','Marcadores','No Mapa, toque para colocar uma bandeirinha numerada. Toque nela de novo para tirar.']],
-'Comércio e itens':[['moedas','Moedas','A partir da Antiguidade a ilha usa moedas. Ganhe vendendo no Comércio, com missões, moradores felizes e visitantes do museu. Gaste em Comércio › Comprar itens, sementes e com o mercador.'],['cha','Itens de uso','Chá, bandagem, unguento, tônico, kit de reparo e outros ficam no Inventário. Toque em Usar; a descrição diz o que cada um faz.'],['moedas','Mercador viajante','Da Antiguidade em diante, a cada 4 dias de manhã, um mercador para na praia sul até o fim da tarde. Vende itens raros e talismãs só por moedas.'],['p_amuleto','Talismãs','Dão bônus permanente só por estarem com você. Não vão para o museu; o museu guarda as relíquias achadas no mapa.']],
+'Comércio e itens':[['moedas','Moedas','A partir da Antiguidade a ilha usa moedas. Ganhe vendendo no Comércio, com missões, moradores felizes e visitantes do museu. Gaste na loja do Comércio (construa em Construir › Estruturas e vá até o balcão), em sementes e com o mercador.'],['cha','Itens de uso','Chá, bandagem, unguento, tônico, kit de reparo e outros ficam no Inventário. Toque em Usar; a descrição diz o que cada um faz.'],['moedas','Mercador viajante','Da Antiguidade em diante, a cada 4 dias de manhã, um mercador para na praia sul até o fim da tarde. Vende itens raros e talismãs só por moedas.'],['p_amuleto','Talismãs','Dão bônus permanente só por estarem com você. Não vão para o museu; o museu guarda as relíquias achadas no mapa.']],
 'Evolução':[['anciao','Ancião Aruã','Converse com o ancião perto do centro da ilha inicial. Ele conta, em 7 capítulos, a lenda dos viajantes do tempo.'],['diario','Diário','Páginas do seu diário chegam em garrafas nas praias e estão escondidas nas outras ilhas. Leia em Inventário > Itens especiais.'],['evolucao','Eras','Cumpra as metas e entregue a oferenda de recursos para avançar. Vale o que está nos baús.'],['missoes','Missões','Renovam a cada era e dão recompensas. Cada ilha tem missões próprias: o quadro no canto da tela mostra as da ilha onde você está. Toque no título para encolher.'],['placar','Monumentos e placar','Farol, Estátua e Torre do Relógio somam muitos pontos no Placar da ilha.']]};
 let h=bt('Rever a cena de abertura','reverabertura','','s')+abas([...Object.keys(T_),'Animais']);if(aba==='Animais')h+=bestiario();else for(const[ic,t,d]of T_[aba])h+=linha(ic,t,d);return['Guia do jogo',h]},
 placar(){const{L,tot}=placarDe(G),ti=[...TITULOS].reverse().find(x=>tot>=x[0]),px=TITULOS.find(x=>x[0]>tot);let h=`<div class="item" style="background:linear-gradient(#fff6d8,#ffe08a)">${img('placar','')}<div class="info"><b style="font-size:22px">${tot.toLocaleString('pt-BR')} pontos</b><small>${G.nome||'Sua ilha'}: ${ti[1]}${px?` · faltam ${(px[0]-tot).toLocaleString('pt-BR')} para ${px[1]}`:' · título máximo!'}</small></div></div>`;for(const[n,v,p]of L)h+=linha('medalha',n,`${v} × ${p} = ${(v*p).toLocaleString('pt-BR')} pontos`);h+='<h3>Suas ilhas</h3>';for(let i=1;i<=NSLOT;i++)if(saves[i]){const r=placarDe(i===slot?G:saves[i]);h+=`<p>${nomeSlot(i)}: <b>${r.tot.toLocaleString('pt-BR')}</b> pontos</p>`}return['Placar da ilha',h]},
@@ -6981,7 +6981,7 @@ let ULT=null,EST=null;
 
 /* ação do botão grande */
 function iconeTxt(r){if(/^Cortar|^Derrubar/.test(r))return['machado','Cortar','verde'];if(/^(Minerar|Quebrar|Extrair|Raspar|Cavar)/.test(r))return['picareta',r.split(' ')[0],'verde'];
- if(/^Caçar/.test(r))return['espada','Caçar',''];if(/^Pescar|Lançar linha/.test(r))return['vara','Pescar','azul'];if(/^Ver casa|^Entrar/.test(r))return['porta','Entrar','verde'];
+ if(/^Caçar/.test(r))return['arco','Caçar',''];if(/^Pescar|Lançar linha/.test(r))return['vara','Pescar','azul'];if(/^Ver casa|^Entrar/.test(r))return['porta','Entrar','verde'];
  if(/^Sair/.test(r))return['sair','Sair','verm'];if(/^Falar/.test(r))return['balao','Falar',''];if(/^Usar cama/.test(r))return['cama','Dormir','azul'];
  if(/^(Subir|Descer)/.test(r))return['porta',r.split(' ')[0],''];if(/^Usar o barco|^Usar o cais/.test(r))return[IC.viagem,'Viajar','azul'];
  if(/^Fabricar|^Produzir/.test(r))return[IC.martelo,r.split(' ')[0],'verde'];if(/^Comprar|^Vender/.test(r))return['bolsa',r.split(' ')[0],'verde'];
@@ -7003,7 +7003,7 @@ window.rodaAtualiza=function(r){ULT=r;const e=calcula(r);EST=e;if(G)normMao();
   b.classList.toggle('on',G.mao===k);b.classList.toggle('falta',!tem(k));b.title=NOME[k]||'';const q=b.querySelector('.q');if(q){const n=G.inv.flecha||G.inv.flechas;q.textContent=n!=null?n:'';q.hidden=n==null}});
  const ex=!!(acaoF&&!dentro&&!ALTO&&!(e&&e.t==='Cortar'&&G.mao==='machado'));extra.hidden=!ex;if(ex&&!extra._f){extra.innerHTML=`<img src="${url(IC2.machado)}" alt="">Cortar frutífera`;extra._f=1}
  acao.hidden=!e;if(!e){dica.textContent='';return}
- const ic=typeof e.ic==='string'?IC2[e.ic]:e.ic,s=ic?url(ic):'',chave=s+'|'+e.t+'|'+e.c+'|'+(e.apag?1:0);
+ const ic=typeof e.ic==='string'?(IC2[e.ic]||IC[e.ic]||IC2.mao):e.ic,s=ic?url(ic):'',chave=s+'|'+e.t+'|'+e.c+'|'+(e.apag?1:0);
  if(acao._k!==chave){acao.innerHTML=`<img src="${s}" alt=""><b>${e.t}</b>`;acao.className='btn v'+(e.c?' '+e.c:'')+(e.apag?' apag':'');acao._k=chave}
  acao.dataset.r=e.full||e.tip||e.t;acao.title=e.full||e.t;acao.setAttribute('aria-label',e.full||e.t);dica.textContent=e.tip||''};
 acao.onclick=()=>{audio();const e=EST||calcula(ULT);if(e&&!e.apag)e.go();else if(e&&e.go)e.go()};
@@ -7089,7 +7089,7 @@ for(const ev of['pointerup','pointercancel','lostpointercapture'])joyEl.addEvent
 /* ---------- menu: 9 opções, Evolução em destaque, abas ---------- */
 const menu0=JAN.menu;
 JAN.menu=a=>{const pronta=REQ[G.era]&&REQ[G.era].every(q=>q[1]()>=q[2]);const rq=REQ[G.era]||[],feitas=rq.filter(q=>q[1]()>=q[2]).length,prox=ERAS[G.era+1];
- const L=[['inventario','Inventário','inventario'],['construir','Construir','construir'],['oficina','Oficina','martelo'],['missoes','Missões'+(temResgate()||G.pedido?' •':''),'missoes'],['mapa','Mapa','mapa'],['moradores','Moradores','pop'],['colecao','Coleção','colecao'],['comercio','Comércio','comercio'],['config','Ajustes','config']];
+ const L=[['inventario','Inventário','inventario'],['construir','Construir','construir'],['oficina','Oficina','martelo'],['missoes','Missões'+(temResgate()||G.pedido?' •':''),'missoes'],['mapa','Mapa','mapa'],['moradores','Moradores','pop'],['colecao','Coleção','colecao'],['config','Ajustes','config']];
  const ev=`<button class="mbtn mevo${pronta?' dest':''}" data-a="ir" data-v="evolucao">${img('evolucao','')}<span class="ev"><b>Evolução${pronta?' •':''}</b><small>${prox?ERAS[G.era].n+' → '+prox.n:ERAS[G.era].n+' · última era'}</small>${rq.length?`<i><u style="width:${feitas/rq.length*100}%"></u></i><small>${pronta?'Pronta para evoluir!':feitas+' de '+rq.length+' metas'} · pesquisas incluídas</small>`:''}</span></button>`;
  return['Menu','<div class="mgrid">'+ev+L.map(([k,n,ic])=>`<button class="mbtn" data-a="ir" data-v="${k}">${img(ic,'')}${n}</button>`).join('')+'</div>']};
 const GR=[[['missoes','Missões'],['conquistas','Conquistas'],['placar','Placar']],[['evolucao','Evolução'],['pesquisas','Pesquisas']],[['colecao','Coleção'],['guia','Guia']]];
@@ -7304,4 +7304,26 @@ window.MAPA_DEBUG={abreMapa,MV:()=>MV,zoomEm:(a,b,c)=>zoomEm(a,b,c)};
 })();
 
 </script>
-</body></html>
+<script>/* Tela de TESTE do Pix. Só entra na cópia sem login (build_pixteste.py). Remover antes de vender de verdade. */
+(function(){
+const URL_FN='https://rfbmkgtetilzvxppswic.supabase.co/functions/v1/criar-pix';
+const ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJmYm1rZ3RldGlsenZ4cHBzd2ljIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NjczNjAsImV4cCI6MjExMjI0MzM2MH0.T40bPeCXRHNNZjiDNCRLz-x6unxDZ8Gq-Vjl_Syfdq8';
+JAN.pixteste=()=>['Teste de Pix',`<div style="font:600 14px Nunito,system-ui,sans-serif;line-height:1.4">
+<p>Skin de teste: <b>R$ 1,00</b>. Gera um Pix de verdade no Mercado Pago (modo de teste da aplicação).</p>
+<input id="pxEmail" type="email" placeholder="Seu e-mail" style="width:100%;box-sizing:border-box;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #888;font:inherit">
+<button id="pxGera" style="width:100%;padding:12px;border-radius:10px;border:0;background:#2e8b57;color:#fff;font:700 15px Nunito,system-ui,sans-serif">Gerar Pix de R$ 1,00</button>
+<div id="pxRes" style="margin-top:10px;text-align:center"></div></div>`];
+function liga(){const b=document.getElementById('pxGera');if(!b||b._ok)return;b._ok=1;b.onclick=async()=>{
+ const res=document.getElementById('pxRes'),email=document.getElementById('pxEmail').value.trim();
+ if(!email.includes('@')){res.textContent='Digite um e-mail válido.';return}
+ b.disabled=true;res.textContent='Gerando...';
+ try{const r=await fetch(URL_FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:ANON,Authorization:'Bearer '+ANON},body:JSON.stringify({skin:'teste_r1',jogador:'teste-'+Math.random().toString(36).slice(2,8),email})});
+  const d=await r.json();if(!r.ok||!d.qr_code){res.textContent='Erro: '+(d.erro||r.status)+(d.detalhe?' '+JSON.stringify(d.detalhe).slice(0,200):'');b.disabled=false;return}
+  res.innerHTML=`<img alt="QR Code" style="width:200px;height:200px;image-rendering:auto" src="data:image/png;base64,${d.qr_code_base64}"><br><textarea readonly id="pxCod" style="width:100%;height:70px;font-size:11px">${d.qr_code}</textarea><br><button id="pxCopia" style="padding:8px 14px">Copiar código</button><p style="font-size:12px">Pedido ${d.order_id}</p>`;
+  document.getElementById('pxCopia').onclick=()=>{const t=document.getElementById('pxCod');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}};
+ }catch(e){res.textContent='Falha de rede.';b.disabled=false}}}
+new MutationObserver(liga).observe(document.body,{childList:true,subtree:true});
+const f=document.createElement('button');f.textContent='Testar Pix';f.style.cssText='position:fixed;left:8px;top:8px;z-index:25;padding:6px 10px;border-radius:8px;border:0;background:#2e8b57;color:#fff;font:700 12px Nunito,system-ui,sans-serif';
+f.onclick=()=>abre('pixteste');document.body.appendChild(f);
+})();
+</script></body></html>
