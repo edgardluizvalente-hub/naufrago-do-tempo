@@ -6846,7 +6846,7 @@ function mpListaSala(l){if(!MP.on||!dentro)return;for(const u in MP.outros){cons
 {const a=atualiza;atualiza=function(dt){if(MP.on&&jogando&&!CENA&&MP.pronto&&!MP.host&&G.relogio+dt/DIA>=.9995)G.relogio=Math.max(0,.9995-dt/DIA);if(MP.on&&jogando&&!CENA&&MP.pronto&&MP.host&&typeof PROV!=='undefined'&&PROV){const rl=G.relogio+dt/DIA;if(rl>=1){G.dias++;try{comemMoradores()}catch(e){}mpNovoDia()}G.relogio=rl%1}if(MP.on&&jogando&&!MP.pronto&&!CENA){mpTick(dt);return}const r=a.apply(this,arguments);if(MP.on)mpTick(dt);return r}}
 
 /* ---------- provações em grupo: vida do chefe compartilhada e escalada pelos presentes ---------- */
-const MP_PROV_HP=[1,1.6,2.2,3],MP_PROV_DN=[1,1.15,1.3,1.5];
+const MP_PROV_HP=[1,2,3,4],MP_PROV_DN=[1,1.15,1.3,1.5];
 function mpNaProv(){if(!MP.on||typeof PROV==='undefined'||!PROV)return 1;let n=1;for(const u in MP.outros){const o=MP.outros[u];if(o.on&&o.provK===PROV.k)n++}return Math.min(4,n)}
 {const ps=provSala;provSala=function(i){const r=ps.apply(this,arguments);if(MP.on&&PROV&&PROV.boss){const n=mpNaProv(),B=PROV.boss;PROV.mpN=n;if(n>1){B.max=Math.round(B.max*MP_PROV_HP[n-1]);B.hp=B.max;provMsg(`Chefe reforçado para ${n} jogadores!`,2.4)}B._mpHp=B.hp}return r}}
 {const pd=provDano;provDano=function(dn,x,y){if(MP.on&&PROV&&PROV.mpN>1)dn=dn*MP_PROV_DN[PROV.mpN-1];return pd.call(this,dn,x,y)}}
@@ -10657,7 +10657,7 @@ JAN[K]=()=>{const e=estado();let h='';
   h+=`<p style="font-size:13px">Peças encontradas: ${pecasTem().length}/4.</p>`;return['Ruína antiga',h+bt('Fechar','fechar','','v')]}
  if(e===3){h+=`<div class="provok">${pImg()}<div><b>O portal está calmo</b><small>O Vigia das Eras foi vencido. Uma luz dourada e tranquila passa pelo arco.</small></div></div>`;
   if(!G.fim){h+='<p><b>Vá falar com o Ancião Aruã</b>, perto do centro da ilha principal.</p>';return['Portal das Eras',h+bt('Fechar','fechar','','v')]}
-  const nv=revNv(),mx=nv>5,rg=revG(),feitos=EXCL.filter(e=>rg[e.k]).length,pronto=feitos>=4;h+=`<h3>Revanche</h3><p>Para enfrentar o Vigia de novo, primeiro vença outra vez os quatro guardiões das ilhas. Eles voltaram mais fortes. Depois, na revanche, você vai direto para o Trono do Vigia.</p><div class="provreq">${EXCL.map(e=>`<span class="${rg[e.k]?'ok':''}">${rg[e.k]?'✓':'✗'} ${PDEF[e.k].bossNome} (${OBRAS[e.k].n})</span>`).join('')}</div>`;h+=`<div class="provreq"><span class="ok">Revanches vencidas: ${G.vigRev||0}</span><span style="color:#5a3a1a">Próxima: nível ${Math.min(nv,5)}${mx?' (força máxima)':''}, ${200+25*(Math.min(nv,5)-1)} de vida, mais raios, ponteiro desde o começo e golpes mais fortes</span></div><p style="font-size:12px;opacity:.85">Se a sua vida acabar, você sai sem perder nenhum item. Prêmio: ${800+200*Math.min(nv,5)} moedas e experiência${(G.skRev||[]).includes('espada_eras')?'':', e na primeira vitória a skin Espada das Eras'}.</p>`;
+  const nv=revNv(),mx=nv>5,rg=revG(),feitos=EXCL.filter(e=>rg[e.k]).length,pronto=feitos>=4;h+=`<h3>Revanche</h3><p>Para enfrentar o Vigia de novo, primeiro vença outra vez os quatro guardiões das ilhas. Eles voltaram mais fortes. Depois, na revanche, você vai direto para o Trono do Vigia.</p><div class="provreq">${EXCL.map(e=>`<span class="${rg[e.k]?'ok':''}">${rg[e.k]?'✓':'✗'} ${PDEF[e.k].bossNome} (${OBRAS[e.k].n})</span>`).join('')}</div>`;h+=`<div class="provreq"><span class="ok">Revanches do Vigia vencidas: ${Math.min(G.vigRev||0,5)} de 5${(G.vigRev||0)<5?' (vença as 5 para liberar o final que você não escolheu)':''}</span><span style="color:#5a3a1a">Próxima: nível ${Math.min(nv,5)}${mx?' (força máxima)':''}, ${200+25*(Math.min(nv,5)-1)} de vida, mais raios, ponteiro desde o começo e golpes mais fortes</span></div><p style="font-size:12px;opacity:.85">Se a sua vida acabar, você sai sem perder nenhum item. Prêmio: ${800+200*Math.min(nv,5)} moedas e experiência${(G.skRev||[]).includes('espada_eras')?'':', e na primeira vitória a skin Espada das Eras'}.</p>`;
   return['Portal das Eras',h+bt(pronto?'Revanche contra o Vigia':`Vença os guardiões primeiro (${feitos}/4)`,'vigrev','','v',!pronto)+bt('Fechar','fechar','','')]}
  h+=`<div class="provok">${pImg()}<div><b>${e===2?'O portal está aberto':'O portal está trancado'}</b><small>A tempestade acordou o Portal das Eras. Do outro lado, o Vigia das Eras, o último e mais forte dos guardiões, guarda o caminho de volta.</small></div></div>`;
  h+='<h3>Para abrir o portal</h3>'+misHtml();
@@ -10679,7 +10679,7 @@ ACOES.vigrev=()=>{if(estado()!==3||!G.fim||EXCL.some(e=>!revG()[e.k]))return;con
 /* salas */
 PDEF[K]={mare:false,bossNome:'Vigia das Eras',salas:[
  {n:'O Corredor das Eras',crab:[[2,12],[9,12]],autom:[[2,7],[9,5]],dica:'Atravesse as quatro eras até a porta: na lava, pise só nas pedras. Cuidado com as esteiras e o gelo. Vença os inimigos da sala para destrancar a porta.',
-  mapa:['############','#####DD#####','............','vvvvovvvvovv','vvvvovvvvovv','............','>>>>>>>>>>>>','............','gggggggggggg','............','~~~~~o~~~~~~','~~o~~~~~~o~~','............','............','############']},
+  mapa:['############','#####DD#####','............','vvvvovvvvovv','vvvovvvvovvv','............','>>>>>>>>>>>>','............','gggggggggggg','............','~~~~~o~~~~~~','~~o~~~~~~o~~','............','............','############']},
  {n:'O Relógio Quebrado',fecha:1,dica:'Os ponteiros gigantes giram pelo chão: não deixe que acertem você. Golpeie as engrenagens na ordem das horas: 12, 3, 6 e 9.',
   mapa:['############','#####DD#####','............','............','............','............','............','............','............','............','............','............','............','............','############']},
  {n:'O Trono do Vigia',boss:1,dica:'Fase 1: saia dos círculos marcados antes do raio cair. Quando o escudo dourado aparecer, espere ele sumir para atacar.',
@@ -10865,6 +10865,18 @@ ACOES.provrev=k=>{const e=exDef(k);if(!e||!revOn()||!provEst()[k]||revG()[k])ret
  const oc=opcoesCaca;opcoesCaca=function(a){const l=oc.apply(this,arguments);for(const o of l)if(o.tool)o.dano+=1;return l};
  const ps=pvStats;pvStats=function(k){const r={...ps.apply(this,arguments)};if(k==='lanca')r.dano=3;if(k==='estilingue')r.dano=G.nv&&G.nv.estilingue===3?5:2;
   try{const b=k==='espada'?'espada':k,m=(window.skinMul?skinMul(b,'dano')+skinMul(b,'forca')-1:1);if(m>1.001)r.dano=Math.max(r.dano+1,Math.round(r.dano*m))}catch(e){}return r}}
+/* ===== o outro final: liberado depois de vencer as 5 revanches do Vigia ===== */
+{const outro=()=>G&&G.fim?(G.fim==='voltou'?'ficou':'voltou'):null;
+ const vistos=()=>{const v=new Set(G.finsVistos||[]);if(G.fim)v.add(G.fim);return v};
+ const libera=()=>G&&G.fim&&(G.vigRev||0)>=5;
+ const nomeF=f=>f==='voltou'?'Voltar para casa':'Ficar na ilha';
+ const j0=JAN.portaleras;JAN.portaleras=function(){const r=j0.apply(this,arguments);try{if(!libera())return r;const o=outro(),v=vistos();
+  let h='<h3>O outro final</h3>';
+  if(v.has(o))h+='<p>Você venceu todas as revanches e já viu os dois finais: <b>Voltar para casa</b> e <b>Ficar na ilha</b>. Você pode rever qualquer um deles.</p>'+bt('Rever: Voltar para casa','outrofinal','voltou','s')+bt('Rever: Ficar na ilha','outrofinal','ficou','s');
+  else h+=`<p>Você venceu as 5 revanches do Vigia das Eras! A tempestade dourada voltou. Agora você pode ver o final que não escolheu: <b>${nomeF(o)}</b>. A ilha continua salva.</p>`+bt('Ver o final: '+nomeF(o),'outrofinal',o,'v');
+  return[r[0],r[1].replace(bt('Fechar','fechar','',''),'')+h+bt('Fechar','fechar','','')]}catch(e){console.warn(e);return r}};
+ ACOES.outrofinal=f=>{if(!libera()||(f!=='voltou'&&f!=='ficou'))return;G.finsVistos=[...vistos(),f];suja(true);(f==='voltou'?ACOES.fimvoltar:ACOES.fimficar)()};
+ setInterval(()=>{try{if(!jogando||!G||typeof PROV!=='undefined'&&PROV||CENA||!libera()||G.avisoOutroFim)return;G.avisoOutroFim=1;suja(true);aviso('Você venceu todas as revanches! O final que você não escolheu foi liberado no Portal das Eras.');som('nivel')}catch(e){}},2000)}
 /* ===== moldura da planta da casa do jogador: as paredes de lado sobem até o alto da parede do fundo ===== */
 {const fp0=fundoPlanta,FPM={};fundoPlanta=function(nv,cj){const c=fp0.apply(this,arguments);const key=nv+'_'+cj;if(FPM[key]&&FPM[key].src===c)return FPM[key].out;let out=c;
  try{const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data,op=(x,y)=>d[(y*w+x)*4+3]>200;
