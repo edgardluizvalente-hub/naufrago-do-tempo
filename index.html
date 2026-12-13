@@ -6874,6 +6874,37 @@ desenhaCena=function(){const s=CENA&&CENAS[CENA.nome][CENA.i];if(!s||!CN_NOVAS.h
    Um jogador online (o de menor ordem) é o anfitrião: ele simula hora, clima, chegada de moradores,
    felicidade, pesquisas e salva o mundo. Com a sala vazia o mundo fica pausado. */
 const MP_CDN='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
+/* ===== contador de jogadores online (presença no canal 'online') ===== */
+{const css=document.createElement('style');
+ css.textContent=`#online{position:absolute;top:max(6px,env(safe-area-inset-top,0px));left:max(8px,env(safe-area-inset-left,0px));z-index:7;display:flex;align-items:center;gap:5px;height:20px;padding:0 8px 0 6px;border-radius:999px;background:#0b1a22c0;border:2px solid #2d1a0e;color:#fff;font-weight:800;font-size:12px;line-height:1;pointer-events:none;text-shadow:1px 1px 0 #000;box-shadow:0 2px 0 #0006}
+#online[hidden]{display:none}
+#online i{width:8px;height:8px;border-radius:50%;background:#3ddc4a;box-shadow:0 0 0 2px #1d6b25,0 0 6px #3ddc4a;animation:onpisca 2s infinite}
+@keyframes onpisca{50%{opacity:.5}}`;
+ document.head.appendChild(css);
+ const el=document.createElement('div');el.id='online';el.hidden=true;el.title='Jogadores online agora';el.setAttribute('aria-label','Jogadores online agora');el.innerHTML='<i></i><b>0</b>';
+ (document.getElementById('jogo')||document.body).appendChild(el);
+ const id=(()=>{try{let v=localStorage.getItem('ilha-online-id');if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('ilha-online-id',v)}return v}catch(e){return Math.random().toString(36).slice(2)}})();
+ const ON=window.ONLINE={n:0,sb:null,ch:null,tent:0,priv:true};
+ const mostra=()=>{el.querySelector('b').textContent=ON.n;el.hidden=!(ON.n>0)};
+ async function liga(){
+  try{
+   if(!ON.sb){const m=await import(MP_CDN);ON.sb=m.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'ilha-online'},realtime:{params:{eventsPerSecond:2}}})}
+   if(ON.ch){try{ON.sb.removeChannel(ON.ch)}catch(e){}ON.ch=null}
+   const ch=ON.sb.channel('online',{config:{private:ON.priv,presence:{key:id}}});ON.ch=ch;
+   ch.on('presence',{event:'sync'},()=>{if(ON.ch!==ch)return;ON.n=Object.keys(ch.presenceState()).length;mostra()});
+   ch.subscribe(async st=>{if(ON.ch!==ch)return;
+    if(st==='SUBSCRIBED'){ON.tent=0;try{await ch.track({t:Date.now()})}catch(e){}}
+    else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'){ON.n=0;mostra();
+     if(ON.priv&&st==='CHANNEL_ERROR')ON.priv=false;/* se o canal privado for recusado, tenta o público */
+     if(++ON.tent<=6)setTimeout(liga,Math.min(60000,5000*ON.tent))}});
+  }catch(e){ON.n=0;mostra();if(++ON.tent<=6)setTimeout(liga,Math.min(60000,5000*ON.tent))}
+ }
+ /* em pé, o topo é ocupado pelas barras: o contador fica logo abaixo do botão da ilha/objetivos */
+ setInterval(()=>{if(el.hidden)return;let top='';if(matchMedia('(orientation:portrait)').matches){const o=document.getElementById('obj'),h=document.getElementById('hud');
+  const ob=o&&!o.hidden?o.getBoundingClientRect():null,hb=h&&!h.hidden?h.getBoundingClientRect():null;const y=ob&&ob.height?ob.bottom+6:hb&&hb.height?hb.bottom+4:0;if(y)top=Math.round(y)+'px'}
+  if(el.style.top!==top)el.style.top=top},500);
+ setTimeout(liga,1500)}
+
 const MP_MUNDO=['nome','obras','moradores','era','dias','relogio','clima','climaT','arv','cd','cs','caca','ruaNv','pesq','prox','musRel'];
 const MP_DIFF=['nome','obras','moradores','era','arv','cd','cs','caca','ruaNv','pesq','prox','musRel'];
 const MP_FILTRO=new Set(['r','nasce','mt','mw','busca','movendo']);
