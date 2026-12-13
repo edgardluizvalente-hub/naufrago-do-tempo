@@ -1063,7 +1063,7 @@ mcompra:k=>{const o=ofertasHoje().find(o=>o.k===k);if(!o||!mercAqui())return;con
 
 texto:()=>{const L=[1,1.15,1.3];cfg.texto=L[(L.indexOf(cfg.texto||1)+1)%3];salvaCfg();aplicaTexto()},
 voltar:()=>{if(!pertoBarco()||G.p.x<W1*T)return;const c=G.obras.find(o=>o.tipo==='cais');const p_=c&&beirada(c);if(p_)G.p={x:p_[0]*T+8,y:p_[1]*T+8};else ACOES.centro();conta('viagens');som('obra');aviso('Você voltou ao continente.');fecha();suja(true)},
-crset:v=>{const[k,i]=v.split(':');if(k==='fem'){const f=+i?1:0;if(f&&!CR.fem&&(CR.est|0)===0)CR.est=1;else if(!f&&CR.fem&&(CR.est|0)===1)CR.est=0;CR.fem=f;return}CR[k]=+i},criarok:()=>criaIlha(),
+crset:v=>{const[k,i]=v.split(':');if(k==='fem'){const f=+i?1:0;CR.fem=f;{const g=PENT_G[CR.est|0];if(g!=='u'&&g!==(f?'f':'m'))CR.est=pentPadrao(f)}return}CR[k]=+i},criarok:()=>criaIlha(),
 renomear:i=>{CR.rn=nomeSlot(+i);abre('renomear',i)},
 renomearok:i=>{i=+i;const n=(CR.rn||'').trim().slice(0,24);if(!n||!saves[i])return;saves[i].nome=n;if(jogando&&i===slot){G.nome=n;salvar(true)}else{try{localStorage.setItem('ilha-save-'+i,JSON.stringify(saves[i]))}catch(e){}const ref=refSlot(i);if(ref)ref.set({json:JSON.stringify(saves[i]),t:saves[i].t}).catch(()=>{})}aviso('Nome salvo.');abre('slots');$('#mcont').textContent='CONTINUAR: '+nomeSlot(slot).toUpperCase()},
 
@@ -1239,7 +1239,11 @@ let PCTX=null,VIS_PREV=null;
 /* roupa inicial da personagem mulher, uma por era (tons de vermelho e vinho) */
 function roupaFem(O,era){const f=[{tor:'#c8384a',short:'#7a2234',sap:'#f4ecee'},{tor:'#d07a64',cinto:'#b8283a'},{tor:'#7a2a36',cinto:'#3a1a14',bracel:'#d89a40'},{tor:'#f4e2ea',faixa:'#c0304a'},{tor:'#8a2a3c',capa:'#4a1420',perna:'#4a2a2a'},{tor:'#f6f2f0',colete:'#7a2234',longa:1,perna:'#3a1a24',lenco:'#c0304a'}][era]||{};return Object.assign({},O,f)}
 /* ---------- penteados do personagem principal ---------- */
-const PENT=['Curto','Longo','Coque','Espetado','Rabo de cavalo','Raspado','Moicano','Black power','Maria-chiquinha'];
+const PENT=['Curto','Longo','Coque','Espetado','Rabo de cavalo','Raspado','Moicano','Black power','Maria-chiquinha','Social','Topete','Degradê','Chanel','Trança','Franja'];
+/* gênero de cada penteado: m = homem, f = mulher, u = os dois (mesma ordem de PENT, para não quebrar saves antigos) */
+const PENT_G=['m','f','f','m','f','m','m','u','f','m','m','m','f','f','f'];
+const pentDe=(fem,atual)=>PENT.map((n,i)=>i).filter(i=>PENT_G[i]==='u'||PENT_G[i]===(fem?'f':'m')||i===(atual|0));
+const pentPadrao=fem=>fem?1:0;
 function PEN(v,L,hl,est,O,HS,HL){if(est<3)return[L,hl];const ch=O&&O.chapeu,laco='#e8462e';
  if(est===3){const sp=v==='l'?[[-11,-62,3,5],[-6,-64,3,7],[-1,-64,3,7],[4,-62,3,5]]:[[-12,-61,3,4],[-7,-64,3,7],[-2,-65,4,8],[3,-64,3,7],[8,-61,3,4]];if(ch)return[L,hl];return[L.concat(sp),hl.concat(sp.map(([a,b])=>[a+1,b+1,1,2,HL]))]}
  if(est===4){if(v==='c')return[L.concat([[-3,-50,6,4],[-2,-46,5,15],[-1,-31,3,3]]),hl.concat([[-3,-49,6,2,laco],[0,-44,1,12,HS]])];if(v==='l')return[L.concat([[-19,-51,5,4],[-21,-47,5,14],[-20,-33,3,3]]),hl.concat([[-18,-51,2,4,laco],[-19,-44,1,10,HS]])];return[L.concat([[14,-50,3,13]]),hl.concat([[14,-51,3,2,laco]])]}
@@ -1394,6 +1398,67 @@ bzPen=function(r,v,est,k,g,chapeu){if(!est||est<1||est>8)return bzPen0.apply(thi
  else if(est===8){/* Maria-chiquinha */
   const tr=[];if(!lado)tr.push([hx0-2,-1],[hx1+2,1]);else tr.push([tras>0?hx1+1:hx0-1,tras]);
   for(const[px,sd]of tr){const py=fy0+9;for(let j=-7;j<=8;j++){const w=j<-4?2:j<3?3:j<6?2:1;for(let i=-w;i<=w;i++){const x=px+i+(j>2?sd:0);fio(x,py+j,py-7,py+8)}}laco(px-2,px+2,py-8)}}};
+BZC.clear()}
+/* ===== penteados por gênero: novos estilos 9 a 14 ===== */
+{const bzPen1=bzPen;
+bzPen=function(r,v,est,k,g,chapeu){if(est<9||est>14)return bzPen1.apply(this,arguments);
+ const hx0=g.h[0]+BZX,hx1=g.h[1]+BZX,hy0=g.h[2]+BZY,fx0=g.f[0]+BZX,fx1=g.f[1]+BZX,fy0=g.f[2]+BZY,nr=g.nr+BZY;
+ const at=(i,j)=>i>=0&&i<BZW&&j>=0&&j<BZH?j*BZW+i:-1,set=(i,j,ro,lv)=>{const q=at(i,j);if(q>=0){r[q]=ro;v[q]=lv}};
+ const lado=k===1||k===3,costas=k===2,tras=k===1?1:-1,cx=lado?(hx0+hx1)/2:(fx0+fx1)/2;
+ const cara=(q,j)=>{if(costas)return false;if(lado&&((q%BZW)-cx)*tras>2&&r[q]!==4)return false;return j<nr&&(r[q]===3||r[q]===4||r[q]===12||(r[q]===1&&j>fy0))};
+ const fio=(i,j,top,bot,ro)=>{const q=at(i,j);if(q<0||cara(q,j))return;const s=((i+Math.floor((j-top)/6))%3+3)%3;let lv=s===0?1:2;
+  if(j-top>=1&&j-top<=4&&s===2)lv=3;if(bot-j<=1)lv=1;r[q]=ro||2;v[q]=lv};
+ const massa=(a,b,top,bot,passo,fundo)=>{for(let i=a;i<=b;i++){const p=((i-a)%passo),fim=bot-(p===0?0:p===1?fundo:Math.max(1,fundo-1));for(let j=top;j<=fim;j++)fio(i,j,top,fim)}};
+ const laco=(x0,x1,y)=>{for(let i=x0;i<=x1;i++){set(i,y,14,i===x0||i===x1?0:1);set(i,y+1,14,0)}};
+ const topo=i=>{for(let j=0;j<BZH;j++){const q=j*BZW+i;if(r[q]&&r[q]!==0)return j}return BZH};
+ /* corte liso e arredondado por cima da cabeça (mesma ideia do Raspado), com cabelo no lugar da pele raspada */
+ const liso=(opc)=>{const rx=lado?(hx1-hx0)/2-3:(fx1-fx0)/2,cy=fy0+4,ry=cy-(hy0+8)+(opc.alto||0),fr=opc.franja;
+  for(let j=0;j<BZH;j++)for(let i=0;i<BZW;i++){const q=j*BZW+i;if(r[q]!==2&&!(r[q]===1&&j<fy0))continue;const dx=(i-cx)/rx,inside=j<cy?dx*dx+((j-cy)/ry)**2<=1:Math.abs(i-cx)<=rx;
+   if(!inside||j>=nr-1){r[q]=j>=nr-2&&Math.abs(i-cx)<rx-3?3:0;v[q]=0;continue}
+   const lateral=lado&&(i-cx)*tras>1,cab=costas||j<fy0+fr||lateral;
+   if(cab){const raspa=opc.degrade&&j>=fy0-1&&(costas||lateral||Math.abs(i-cx)>rx-4);
+    if(raspa){r[q]=13;v[q]=((i*5+j*3)%11===0)?0:1}
+    else{r[q]=2;const jt=j-(hy0+2);v[q]=jt<=1?1:(jt<=4&&((i+j)%3===0))?3:((i*3+j)%7===0)?1:2}}
+   else{r[q]=3;v[q]=1}}};
+ if(chapeu&&est===10)est=9;
+ /* volume extra sobre o corte liso: h(i,d,fr) dá a altura em cada coluna; depois desenha o contorno escuro em volta */
+ const volume=(h)=>{const rx=lado?(hx1-hx0)/2-3:(fx1-fx0)/2,cols=[];
+  for(let i=Math.round(cx-rx+1);i<=Math.round(cx+rx-1);i++){const t0=topo(i),d=i-cx,fr=lado?(cx-i)*tras:d,lim=Math.max(1,Math.round(rx-Math.abs(i-cx))+1),hh=Math.min(h(i,d,fr),lim+2);cols.push([i,t0,hh])}
+  for(const[i,t0,hh]of cols)for(let j=t0-hh;j<t0;j++)set(i,j,2,j===t0-hh?3:(j<=t0-hh+1&&(i+j)%2===0)?3:((i*2+j)%5===0?1:2)) };
+ const contorno=()=>{const q2=[];for(let j=1;j<fy0+3;j++)for(let i=1;i<BZW-1;i++){const q=j*BZW+i;if(r[q])continue;if(r[q-1]===2||r[q+1]===2||r[q-BZW]===2||r[q+BZW]===2)q2.push(q)}for(const q of q2){r[q]=1;v[q]=0}};
+ if(est===9){/* Social: liso, risca lateral e topo penteado para o lado */
+  liso({franja:2,alto:1});
+  volume((i,d,fr)=>lado?(fr>-2?3:2):costas?2:(d>-3?3:1));
+  if(!lado&&!costas){const px=Math.round(cx-3);for(let j=topo(px)-1;j<=fy0+1;j++){const q=at(px,j);if(q>=0&&r[q]===2)v[q]=0}
+   for(let i=px+1;i<=px+Math.round((fx1-fx0)/2)-1;i++){const q=at(i,fy0+1);if(q>=0&&r[q]===2)v[q]=1}}
+  else if(lado){for(let i=Math.round(cx-3);i<=Math.round(cx+2);i++){const q=at(i,topo(i)+1);if(q>=0&&r[q]===2)v[q]=0}}
+  contorno()}
+ else if(est===10){/* Topete: liso com um topete alto jogado para a frente */
+  liso({franja:2,alto:1});
+  volume((i,d,fr)=>costas?3:lado?(fr>=0?Math.min(9,4+Math.round(fr*.9)):3):Math.max(3,9-Math.round(Math.abs(d+2)*1.1)));
+  contorno()}
+ else if(est===11){/* Degradê: lados e nuca raspados, topo reto e alto */
+  liso({franja:2,degrade:1,alto:1});
+  const rx=lado?(hx1-hx0)/2-3:(fx1-fx0)/2;
+  volume((i,d,fr)=>Math.abs(i-cx)<rx-3?5:3);
+  contorno()}
+ else if(est===12){/* Chanel: cabelo na altura do queixo, liso */
+  bzPen1.call(this,r,v,0,k,g,chapeu);
+  if(costas)massa(hx0,hx1,hy0+6,nr+3,3,2);
+  else if(lado){const a=tras>0?Math.round(cx):hx0+1,b=tras>0?hx1-1:Math.round(cx);massa(a,b,fy0-1,nr+3,3,2)}
+  else{massa(hx0-1,hx0+4,fy0,nr+3,2,2);massa(hx1-4,hx1+1,fy0,nr+3,2,2)}}
+ else if(est===13){/* Trança: uma trança comprida jogada no ombro */
+  bzPen1.call(this,r,v,0,k,g,chapeu);
+  const tr=(bx,y0,len)=>{for(let n=0;n<len;n++){const j=y0+n,w=n>len-4?1:2,pad=(Math.floor(n/2)%2);for(let i=-w;i<=w;i++){const q=at(bx+i,j);if(q<0)continue;r[q]=2;v[q]=i===-w||i===w?0:(i===0?(pad?3:1):(pad?(i<0?1:2):(i<0?2:1)))}}laco(bx-2,bx+2,y0+len)};
+  if(costas)tr(Math.round((hx0+hx1)/2),nr-6,19);
+  else if(lado)tr(tras>0?hx1-2:hx0+2,nr-7,19);
+  else{massa(hx1-3,hx1+1,fy0+1,nr-3,2,1);tr(hx1-1,nr-4,17)}}
+ else if(est===14){/* Franja: cabelo longo com franja reta */
+  bzPen1.call(this,r,v,1,k,g,chapeu);
+  if(!costas){const y0=fy0+1,y1=fy0+3;
+   for(let j=y0;j<=y1;j++)for(let i=0;i<BZW;i++){const q=at(i,j);if(q<0||r[q]!==3)continue;if(lado&&(i-cx)*tras>3&&j<y1)continue;
+    if(j===y1&&((i*7)%3===0||i%4===1))continue;r[q]=2;v[q]=j===y0?2:j===y1?1:((i+j)%3===0?1:3-((i%2)?1:0))}}}
+};
 BZC.clear()}
 
 let BZ_ON=true;
@@ -7550,7 +7615,7 @@ JAN.criar=function(){const esc=v=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&am
  <p style="text-align:center;font-size:12px;margin:0 0 6px">À esquerda, o boneco andando; à direita, as quatro vistas do boneco.</p></div>${bt('Sortear visual','crsorte','','s')}
  <h3>Personagem</h3><div class="abas"><button class="btn" data-a="crset" data-v="fem:0" aria-pressed="${!CR.fem}">Homem</button><button class="btn" data-a="crset" data-v="fem:1" aria-pressed="${!!CR.fem}">Mulher</button></div>
  ${campo('cr_nome','Seu nome',CR.nome,20,'Opcional')}${ed||emp?'':campo('cr_ilha',nova?'Nome da sala':'Nome da ilha',CR.ilha,24,nova?'Ilha dos amigos':'')}
- <h3>Penteado</h3><div class="abas">${PENT.map((n,i)=>`<button class="btn" data-a="crset" data-v="est:${i}" aria-pressed="${CR.est===i}">${n}</button>`).join('')}</div>
+ <h3>Penteado</h3><div class="abas">${pentDe(CR.fem,CR.est).map(i=>`<button class="btn" data-a="crset" data-v="est:${i}" aria-pressed="${CR.est===i}">${PENT[i]}</button>`).join('')}</div>
  <h3>Cor do cabelo</h3><div style="display:flex;gap:9px;flex-wrap:wrap">${sw('cab',CAB_J,[3,0,1,4,2,5,6,7,8])}</div>
  <h3>Tom de pele</h3><div style="display:flex;gap:9px;flex-wrap:wrap">${sw('pele',PELES_J,[4,0,1,2,5,3,6])}</div>`+(ed?bt('Salvar visual','visok','','v')+bt('Cancelar','viscancela','','s'):(emp?bt('Entrar na ilha','mpcriaok','','v'):nova?bt('Criar sala e começar','mpnovaok','','v',MP.carregando)+bt('Voltar','mpvoltasalas','','s'):bt('Começar aventura','criarok','','v')))]};
 ACOES.visual=()=>{const v=G.vis||{};CR={pele:v.pele|0,cab:v.cab|0,est:v.est|0,fem:v.fem?1:0,nome:v.nome||'',ilha:G.nome||'',edit:1};abre('criar')};
@@ -7580,7 +7645,7 @@ function crPrev(){const c=document.getElementById('crprev');if(!c){crLoop=0;retu
   ['baixo','dir','cima','esq'].forEach((dd,i)=>{const col=lin===1?i:i%2,row=lin===1?0:i>>1,nc=lin===1?4:2,nr=lin;um(dd,0,false,Math.round(meio+rw*(col+.5)/nc),Math.round(top+alt*(row+1)/nr-2*dpr),s2)})}finally{VIS_PREV=null}
  g.fillStyle='#8a6a3a55';g.fillRect(meio,Math.round(H*.24),Math.max(1,Math.round(dpr)),H-Math.round(H*.28));
  const tx=real?'Tamanho no jogo':'Vistas do boneco',fz=Math.round(10*dpr);g.font=`800 ${fz}px system-ui,sans-serif`;g.textAlign='center';const lw=g.measureText(tx).width+fz,lx=Math.round(meio+rw/2);g.fillStyle='#fff6dcdd';g.fillRect(Math.round(lx-lw/2),Math.round(H*.205-fz),Math.round(lw),Math.round(fz*1.5));g.fillStyle='#5a3a1a';g.fillText(tx,lx,Math.round(H*.205+fz*.15))}
-ACOES.crsorte=()=>{CR.pele=Math.random()*PELES_J.length|0;CR.cab=Math.random()*9|0;CR.est=Math.random()*PENT.length|0};
+ACOES.crsorte=()=>{CR.pele=Math.random()*PELES_J.length|0;CR.cab=Math.random()*9|0;const l=pentDe(CR.fem,-1);CR.est=l[Math.random()*l.length|0]};
 
 </script>
 <style id="paisagem">
