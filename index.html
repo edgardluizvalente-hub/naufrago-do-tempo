@@ -6645,7 +6645,7 @@ desenhaCena=function(){const s=CENA&&CENAS[CENA.nome][CENA.i];if(!s||!CN_NOVAS.h
    sala_membros. Movimento e mudanças do mundo trafegam pelo Supabase Realtime (canal privado "sala:<id>").
    Um jogador online (o de menor ordem) é o anfitrião: ele simula hora, clima, chegada de moradores,
    felicidade, pesquisas e salva o mundo. Com a sala vazia o mundo fica pausado. */
-const MP_CDN='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const MP_CDN='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
 const MP_MUNDO=['nome','obras','moradores','era','dias','relogio','clima','climaT','arv','cd','cs','caca','ruaNv','pesq','prox','musRel'];
 const MP_DIFF=['nome','obras','moradores','era','arv','cd','cs','caca','ruaNv','pesq','prox','musRel'];
 const MP_FILTRO=new Set(['r','nasce','mt','mw','busca','movendo']);
@@ -6691,7 +6691,7 @@ function mpEfeito(k,ant){if(k==='era'&&G.era!==ant){G.feitas=[];G.mb={...G.st};a
 function mpFimAplica(){if(MP.mudaReindexa){MP.mudaReindexa=false;try{reindexa()}catch(e){}}}
 
 /* ---------- conexão em tempo real ---------- */
-async function mpConecta(){if(!MP.sb){const m=await import(MP_CDN);MP.sb=m.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},realtime:{params:{eventsPerSecond:10}}})}
+async function mpConecta(){if(!MP.sb){const m=await import(MP_CDN);MP.sb=m.createClient(SB_URL,SB_KEY,{accessToken:()=>sbToken(),realtime:{params:{eventsPerSecond:10}}})}
   await MP.sb.realtime.setAuth(await sbToken());MP.tokT=Date.now();
   const ch=MP.sb.channel('sala:'+MP.sala,{config:{private:true,broadcast:{self:false,ack:false},presence:{key:MP.uid}}});MP.ch=ch;
   ch.on('broadcast',{event:'m'},({payload})=>mpRecebe(payload));
