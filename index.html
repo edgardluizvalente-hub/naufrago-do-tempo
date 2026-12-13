@@ -6656,7 +6656,7 @@ var MP={on:false,sala:null,codigo:'',nomeSala:'',uid:null,ordem:0,nome:'',host:f
   espera:null,fila:[],status:'',caiuT:0,erroT:0,tokT:0,mudaReindexa:false,carregando:false,obT:0};
 function mpNaoHost(){return !!(MP&&MP.on&&!MP.host)}
 function mpNovoId(){if(!MP||!MP.on)return G.prox++;MP.ultId=Math.max((MP.ultId||0)+4,Date.now()*4+((MP.ordem-1)&3));return MP.ultId}
-const mpErroTxt=e=>{const m=String(e&&e.message||e||'');return m.includes('sala_cheia')?'Essa sala já tem 4 jogadores.':m.includes('sala_inexistente')?'Não existe sala com esse código.':m.includes('limite_salas')?'Você já criou 5 salas. Saia de uma antes de criar outra.':m.includes('nao_membro')?'Você não faz parte dessa sala.':m.includes('sem_itens')?'O baú não tem essa quantidade.':m.includes('mundo_grande')?'A ilha ficou grande demais para salvar.':m.includes('Failed to fetch')||m.includes('NetworkError')?'Sem conexão com a internet.':'Não deu certo: '+m.slice(0,80)};
+const mpErroTxt=e=>{const m=String(e&&e.message||e||'');return m.includes('sala_cheia')?'Essa sala já tem 4 jogadores.':m.includes('sala_inexistente')?'Não existe sala com esse código.':m.includes('limite_salas')?'Você já criou 5 salas. Saia de uma antes de criar outra.':m.includes('nao_criador')?'Só quem criou a sala pode apagá-la.':m.includes('sala_nao_existe')?'Essa sala já foi apagada.':m.includes('nao_membro')?'Você não faz parte dessa sala.':m.includes('sem_itens')?'O baú não tem essa quantidade.':m.includes('mundo_grande')?'A ilha ficou grande demais para salvar.':m.includes('Failed to fetch')||m.includes('NetworkError')?'Sem conexão com a internet.':'Não deu certo: '+m.slice(0,80)};
 async function mpRpc(f,args){const tok=await sbToken();return sbReq('/rest/v1/rpc/'+f,{method:'POST',body:args||{}},tok)}
 
 /* ---------- dividir e juntar o estado ---------- */
@@ -6751,7 +6751,7 @@ async function mpEntra(id,novoPes){if(MP.carregando)return;MP.carregando=true;MP
   try{const r=await mpRpc('sala_carregar',{p_sala:id});const s=r.sala,eu=r.eu;
     let pes=novoPes||eu.pessoal;if(!pes){MP.carregando=false;CR={pele:2,cab:1,est:0,nome:eu.nome||'',ilha:s.nome,edit:0,mp:id};abre('criar');return}
     if(pes.t){const d=Math.max(0,Date.now()-pes.t);if(d>2000)mpDesloca(pes,d)}
-    Object.assign(MP,{on:true,sala:s.id,codigo:s.codigo,nomeSala:s.nome,uid:SBS.uid,ordem:eu.ordem,nome:(pes.vis&&pes.vis.nome)||eu.nome||'Jogador',host:false,sub:false,pronto:false,outros:{},online:[],fila:[],espera:null,bau:s.bau||{},salvoEm:Date.parse(s.salvo_em)||Date.now(),ultMundo:'',ultPes:'',salvoMundoT:20,salvoPesT:15,caiuT:0,status:'',membros:r.membros});
+    Object.assign(MP,{on:true,sala:s.id,codigo:s.codigo,nomeSala:s.nome,uid:SBS.uid,ordem:eu.ordem,nome:(pes.vis&&pes.vis.nome)||eu.nome||'Jogador',host:false,sub:false,pronto:false,outros:{},online:[],fila:[],espera:null,bau:s.bau||{},salvoEm:Date.parse(s.salvo_em)||Date.now(),ultMundo:'',ultPes:'',salvoMundoT:20,salvoPesT:15,caiuT:0,status:'',membros:r.membros,criador:!!(SBS&&s.criador&&s.criador===SBS.uid)});
     const g=mpJunta(s.mundo||{},pes);g.nome=s.nome;comeca(g);mpFotoTudo();MP.carregando=false;
     await mpConecta();
     setTimeout(()=>{if(MP.on&&!MP.pronto&&!MP.espera){MP.host=true;mpFotoTudo();mpPronto();aviso('Não foi possível falar com os outros jogadores agora. Você está jogando e a ilha continua salva.')}},8000);
@@ -6774,7 +6774,7 @@ JAN.mpsalas=()=>{if(!SBS)return['Jogar com amigos','<p class="mptx">Para jogar c
       h+=`<div class="mpcard"><div class="mpcab"><b>${mpEsc(s.nome)}</b><span class="mpvagas${cheia?' cheia':''}">${n} de 4${cheia?' · cheia':''}</span></div>
         <small class="mpcodt">Código da sala</small><div class="mpcodl">${mpCod(s.codigo)}<button class="btn s mpcp" data-a="mpcopiar" data-v="${mpEsc(s.codigo)}">Copiar</button></div>
         ${jog?`<small class="mpjog">Jogadores: ${jog}</small>`:''}
-        ${bt('Entrar nesta sala','mpentrarid',s.id,'v',MP.carregando)}</div>`}}
+        ${bt('Entrar nesta sala','mpentrarid',s.id,'v',MP.carregando)}${s.criador?bt('Apagar sala','mpapagar',s.id,'r',MP.carregando):''}</div>`}}
   h+=mpSec(MP.lista&&MP.lista.length?'1':'1','Entrar na sala de um amigo','Peça o código de 4 letras a quem criou a sala e digite aqui.');
   h+=`<div class="mpcard"><input id="mp_cod" class="mpin" maxlength="4" value="${mpEsc(MP.cod||'')}" placeholder="ABCD" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Código da sala">${bt('Entrar na sala','mpentrarcod','','v',MP.carregando)}</div>`;
   h+=mpSec('2','Criar uma sala nova','A sala é uma ilha nova, separada das suas ilhas solo. Você escolhe o nome, cria seu personagem e começa do zero. Depois é só mandar o código para os amigos.');
@@ -6804,13 +6804,34 @@ JAN.mpinfo=()=>{if(!MP.on)return['Sala',''];const on=MP.online.length?MP.online:
   if(MP.status)h+=`<p style="color:#ffd257"><b>${MP.status}</b></p>`;
   h+='<h3>Na ilha agora</h3>'+on.map(x=>linha('pop',(x.n||'Jogador')+(x.u===MP.uid?' (você)':''),x===on[0]?'Anfitrião: cuida da hora, do clima e dos moradores':'Jogando',' ')).join('');
   h+='<p style="font-size:12px;opacity:.85">Quando todos saem, a ilha fica pausada e continua de onde parou.</p>';
-  h+=bt('Sair para o menu','mpvoltamenu','','s')+bt('Deixar a sala de vez','mpdeixar','','r');return['Jogar com amigos',h+'</div>']};
+  h+=bt('Sair para o menu','mpvoltamenu','','s')+bt('Deixar a sala de vez','mpdeixar','','r')+(MP.criador?bt('Apagar sala','mpapagar',MP.sala,'r'):'');return['Jogar com amigos',h+'</div>']};
 ACOES.mpinfo=()=>abre('mpinfo');
 ACOES.mpvoltamenu=async()=>{fecha();await mpSai();mostraMenu()};
 ACOES.mpdeixar=()=>abre('mpdeixar');
 JAN.mpdeixar=()=>['Deixar a sala',`<p>Você vai sair de <b>${MP.nomeSala}</b> e liberar a vaga. Seu personagem e seus itens nesta sala serão apagados. As construções que você fez continuam na ilha.</p>`+bt('Deixar a sala','mpdeixarok','','r')+bt('Cancelar','mpinfo','','s')];
 ACOES.mpdeixarok=async()=>{const id=MP.sala;fecha();await mpSai();try{await mpRpc('sala_sair',{p_sala:id})}catch(e){}MP.lista=null;mostraMenu();aviso('Você deixou a sala.')};
 
+
+/* ---------- apagar a sala (só o criador, com confirmação) ---------- */
+async function mpLargaCanal(){const ch=MP.ch,sb=MP.sb;MP.ch=null;MP.on=false;MP.sub=false;MP.pronto=false;MP.host=false;MP.outros={};MP.online=[];MP.criador=false;try{if(ch){await ch.untrack().catch(()=>{});await sb.removeChannel(ch)}}catch(e){}}
+async function mpExpulsoSalaApagada(msg){if(!MP.on||MP.expulsando)return;MP.expulsando=true;try{if(aberta)fecha()}catch(e){}await mpLargaCanal();MP.lista=null;MP.expulsando=false;mostraMenu();aviso(msg||'Esta sala foi apagada pelo criador.')}
+ACOES.mpapagar=id=>{if(!id)return;MP.apagarId=String(id);MP.status='';abre('mpapagar')};
+JAN.mpapagar=()=>{const id=MP.apagarId,s=(MP.lista||[]).find(x=>x.id===id),nome=s?s.nome:(MP.on&&MP.sala===id?MP.nomeSala:'esta sala'),n=s?(+s.membros||0):(MP.on&&MP.sala===id?Math.max(1,(MP.membros||[]).length):1);
+  let h=`<div class="mpbox"><div class="mpcard mpcentro"><b style="font-size:17px">Apagar ${mpEsc(nome)}?</b>
+   <small>A ilha, as construções, o baú compartilhado e os personagens de ${n>1?`todos os ${n} jogadores`:'quem estiver nela'} serão apagados para sempre.</small>
+   <small><b>Isso não pode ser desfeito.</b></small></div>`;
+  if(MP.status)h+=`<p class="mpst">${mpEsc(MP.status)}</p>`;
+  h+=`<div class="mpbts">${bt('Cancelar','mpapagarnao','','s',MP.carregando)}${bt('Sim, apagar a sala','mpapagarok','','r',MP.carregando)}</div></div>`;
+  return['Apagar sala',h]};
+ACOES.mpapagarnao=()=>{const id=MP.apagarId;MP.apagarId=null;MP.status='';if(MP.on&&MP.sala===id)abre('mpinfo');else abre('mpsalas')};
+ACOES.mpapagarok=async()=>{const id=MP.apagarId;if(!id||MP.carregando)return;const dela=MP.on&&MP.sala===id,nome=dela?MP.nomeSala:((MP.lista||[]).find(x=>x.id===id)||{}).nome||'A sala';
+  MP.carregando=true;MP.status='Apagando a sala…';desenhaJanela();
+  try{await mpRpc('sala_apagar',{p_sala:id})}catch(e){MP.carregando=false;MP.status=mpErroTxt(e);desenhaJanela();return}
+  MP.carregando=false;MP.apagarId=null;MP.status='';MP.lista=null;
+  if(dela){mpEnvia({k:'apagada'});await new Promise(r=>setTimeout(r,400));fecha();await mpLargaCanal();mostraMenu();aviso(`${nome} foi apagada.`)}
+  else{abre('mpsalas');aviso(`${nome} foi apagada.`)}};
+{const r0=mpRecebe;mpRecebe=function(pl){if(pl&&pl.k==='apagada'&&pl.u!==MP.uid){mpExpulsoSalaApagada('O criador apagou esta sala. Você voltou ao menu.');return}return r0.apply(this,arguments)}}
+{const q0=mpRpc;mpRpc=async function(f,a){try{return await q0.apply(this,arguments)}catch(e){if(MP.on&&a&&a.p_sala===MP.sala&&/^sala_(salvar_mundo|salvar_pessoal|bau)$/.test(f)&&String(e&&e.message||e).includes('nao_membro'))setTimeout(()=>mpExpulsoSalaApagada('Esta sala não existe mais. Você voltou ao menu.'),0);throw e}}}
 /* ---------- baú compartilhado (no depósito) ---------- */
 JAN.mpbau=()=>{const B=MP.bau||{},ks=Object.keys(RES).filter(k=>k!=='moedas');let h='<p>Tudo o que estiver aqui pode ser usado por qualquer jogador da ilha.</p>';
   const tem=ks.filter(k=>B[k]>0);h+='<h3>No baú</h3>'+(tem.length?tem.map(k=>linha(k,RES[k].n,`${B[k]} no baú · você tem ${G.inv[k]||0}`,bt('Pegar 1','mpbaupega',k+':1','s',MP.bauOcup)+bt('Pegar tudo','mpbaupega',k+':'+B[k],'v',MP.bauOcup))).join(''):'<p>O baú está vazio.</p>');
@@ -10949,7 +10970,7 @@ function roteiro(fin){const L=[];const a=(o)=>L.push(o);
  a({t:'h',s:'Criação, ideia e direção'});a({t:'n',s:AUTOR});a({t:'gap',h:26});
  a({t:'h',s:'História e design do jogo'});a({t:'n',s:AUTOR});a({t:'gap',h:26});
  a({t:'h',s:'Programação, pixel art, sons e música'});a({t:'n',s:'Claude'});a({t:'p',s:'inteligência artificial da Anthropic'});a({t:'gap',h:26});
- a({t:'h',s:'Testes e ajustes'});a({t:'n',s:AUTOR});a({t:'gap',h:70});
+ a({t:'h',s:'Testes e ajustes'});a({t:'n',s:AUTOR});a({t:'n',s:'Artur Gabriel'});a({t:'gap',h:70});
  a({t:'h',s:'Personagens'});a({t:'row',it:[['heroi','O Náufrago',3],['arua','Ancião Aruã',3]]});
  a({t:'p',s:'Tico, Dona Lua e Mestre Kronos'});a({t:'p',s:'os adversários do xadrez e da sinuca',c:'#8a86b0'});a({t:'gap',h:70});
  a({t:'h',s:'Os guardiões'});
